@@ -40,13 +40,16 @@ Regular anvil is primarily used for weapon fusions and welding. No custom or spe
 
 ### Global Loot Tables (vanilla/modded)
 
-You'll never be able to obtain guns or ammo in modded chests normally with base TaCZ, so here's a concrete example.
+You'll never be able to obtain guns or ammo in modded chests normally with base TaCZ, so here's some concrete examples.
 
-Reinforced Chest from PneumaticCraft: Repressurized
+**Reinforced Chest from PneumaticCraft: Repressurized**.
+
 <img width="563" height="564" alt="image" src="https://github.com/user-attachments/assets/5b4776bf-0d0f-4502-837c-ce76509383b9" />
 
-Of course it came with attachments
-<img width="1909" height="1079" alt="image" src="https://github.com/user-attachments/assets/4792286f-7d58-4157-b3f5-d129fcd9d7c2" />
+And it came with **custom attachments**.
+
+<img width="1883" height="867" alt="image" src="https://github.com/user-attachments/assets/9c44b3db-011b-4381-ae6d-74fc48769080" />
+
 
 ## Requirements
 
