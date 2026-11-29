@@ -22,10 +22,10 @@ Regular anvil is primarily used for weapon fusions and welding. No custom or spe
 <img width="932" height="681" alt="image" src="https://github.com/user-attachments/assets/bfaf7732-3cba-44a2-8983-d9a1a2ad45f1" />
 <img width="1882" height="974" alt="image" src="https://github.com/user-attachments/assets/9d417c3c-8b0c-451c-8bfa-13b71fb4640a" />
 
-#### Attachment + Attachment Fusion (WIP)
+#### Attachment + Attachment Fusion
 <img width="807" height="544" alt="image" src="https://github.com/user-attachments/assets/6ac030ef-fcf2-4cb8-95fb-e3d627532ba0" /> 
 
-#### Gun + Attachment Fusion (WIP)
+#### Gun + Attachment Fusion
 
 **Warning: Gun may show weird attachment positional issues when welded with Jury-Rigged (off-spec) attachments. Once an attachment fusion is welded to a gun, it is permanently attached. It cannot be detached.**
 
@@ -112,7 +112,7 @@ Early demonstration of combining weapons at the anvil and scaling base stats.
 https://www.youtube.com/watch?v=NiuoTjjG1I0&pp=0gcJCUYIAYcqIYzv
 
 ### TaCZ: Bizarre Trifecta (no edits)
-Gameplay showcase testing fused weapon setups and attachment combinations in combat. Currently, only gun-gun fusion is enabled since attachment-attachment and gun-attachment fusions are work-in-progress and highly experimental, may contain bugs. Next iterations of updates will have them enabled by default. Check announcements for updates about this sub-feature.
+Gameplay showcase testing fused weapon setups and attachment combinations in combat.
 
 https://www.youtube.com/watch?v=SygBga3-XLI
 
