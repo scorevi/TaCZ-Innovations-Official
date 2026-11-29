@@ -34,7 +34,7 @@ A standalone fletching-table station that converts surplus ammo into a chosen or
 | `loadoutExcludeBelowMultiplier` | `0.75` | Auto-targeting skips groups whose target multiplier is below this (specials stay opt-in). |
 | `ignoreInfiniteReloadGuns` | `true` | Auto-targeting skips calibers whose only carried guns are infinite-reload. |
 | `scanBackpacksAndCurios` | `true` | Count and draw from backpacks, shulkers, and Curios. |
-| `sneakSelectsBulk` | `true` | Sneak = bulk, plain = single; set `false` to invert. |
+| `sneakSelectsBulk` | `true` | Sneak = bulk, plain = single. Set `false` to invert. |
 | `allowSingle` / `allowBulk` | `true` | Enable each mode. |
 | `singleAmount` | `1` | Intended output per single step (the smallest value-honest step is used). |
 | `maxOutPerClick` | `64` | Per-output-stack ceiling. |
@@ -59,7 +59,7 @@ A standalone fletching-table station that converts surplus ammo into a chosen or
 | Key | Default | Meaning |
 |---|---:|---|
 | `loss` | `0.15` | Value burned per conversion (clamped to 0.05–0.9). |
-| `minRatio` | `0.01` | Reject conversions whose true ratio is below this; never inflated. |
+| `minRatio` | `0.01` | Reject conversions whose true ratio is below this, never inflated. |
 | `maxRatio` | `50` | Upper ratio clamp. |
 | `minOutput` / `minConsume` | `1` | Minimum step size. |
 
@@ -80,10 +80,10 @@ A standalone fletching-table station that converts surplus ammo into a chosen or
 | `materialWeightDefault` | `1` | Weight for unknown materials. |
 | `nominalStack` / `minValue` | `60` / `0.05` | Heuristic scale and floor for recipe-less ammo. |
 | `categoryBaseValue` | pistol `1`, smg `1.2`, rifle `2`, dmr `3`, mg `3`, shotgun `1.5`, sniper `6`, rpg `24`, special `8` | Heuristic base per category. |
-| `valueOverrides` | `{}` | Pin per-round values; wins over recipes and heuristics. |
+| `valueOverrides` | `{}` | Pin per-round values wins over recipes and heuristics. |
 | `categoryOverrides` | `{}` | Force a category for an ammo id. |
 | `excludeAmmoIds` / `excludeAmmoNames` | `[]` | Hard-exclude ammo by id or case-insensitive display-name substring. |
-| `allowHeuristicAmmo` | `true` | Allow recipe-less ammo to convert; `false` limits conversion to recipe-priced or overridden ammo. |
+| `allowHeuristicAmmo` | `true` | Allow recipe-less ammo to convert `false` limits conversion to recipe-priced or overridden ammo. |
 
 Default `materialWeights` (tag paths, not namespaced ids):
 
@@ -102,7 +102,7 @@ Weights are matched by full key, then tag path (`ingots/iron`), then last segmen
 
 ## How values are chosen
 
-- An ammo's per-round value comes from the pack's own `tacz:gun_smith_table_crafting` ammo recipes; when several recipes produce it, the cheapest wins.
+- An ammo's per-round value comes from the pack's own `tacz:gun_smith_table_crafting` ammo recipes. When several recipes produce it, the cheapest wins.
 - Ammo without a resolvable recipe uses the category/stack heuristic unless `allowHeuristicAmmo` is off. `valueOverrides` always wins.
 - Because tags are matched namespace-agnostically, packs using `forge:` or `c:` tags price the same.
 
@@ -110,26 +110,26 @@ Weights are matched by full key, then tag path (`ingots/iron`), then last segmen
 
 - Offhand ammo takes priority, then offhand gun, then auto-targeting.
 - Auto skips the source caliber, excluded ammo, heuristic ammo when disabled, steep groups below `loadoutExcludeBelowMultiplier`, and calibers whose only carried guns are infinite-reload. A creative all-type ammo box disables auto-targeting entirely.
-- If no caliber is below target, the preview shows the offhand hint. That is expected, not a detection failure. Overstacked backpack ammo counts fully toward reserve and can suppress auto-targeting by design; use explicit offhand targeting to convert surplus.
+- If no caliber is below target, the preview shows the offhand hint. That is expected, not a detection failure. Overstacked backpack ammo counts fully toward reserve and can suppress auto-targeting by design, use explicit offhand targeting to convert surplus.
 
 ## Reserve scope
 
 - Demand counts the main inventory, carried containers, Curios, TaCZ ammo boxes, and dummy ammo.
-- Drawing uses the main inventory, carried containers, and Curios; TaCZ ammo boxes are not drawn from.
+- Drawing uses the main inventory, carried containers, and Curios. TaCZ ammo boxes are not drawn from.
 - Overstacked (stack-upgrade) backpack ammo counts at full count, so it can mark a caliber as stocked and suppress auto-targeting for it.
 
 ## Balance guidance
 
-- `loadoutTargetMags` sets how much auto mode wants; `6` is a full loadout's worth.
+- `loadoutTargetMags` sets how much auto mode wants. `6` is a full loadout's worth.
 - Lower `loadoutExcludeBelowMultiplier` to let specials into auto-targeting, or leave it at `0.75` to keep them manual.
-- `loss` is the main dial; `0.15` is a fair default, raise it for scarcity.
-- Material-ammo such as Octarium should usually stay a crafting currency; exclude it with `excludeAmmoNames: ['octarium']`.
-- On large packs, raise `previewIntervalTicks` or set `livePreview: false`; `scanBackpacksAndCurios` adds scanning and drawing cost.
+- `loss` is the main dial. `0.15` is a fair default, raise it for scarcity.
+- Material-ammo such as Octarium (from MW Gun Pack) should usually stay a crafting currency, exclude it with `excludeAmmoNames: ['octarium']`.
+- On large packs, raise `previewIntervalTicks` or set `livePreview: false`, `scanBackpacksAndCurios` adds scanning and drawing cost.
 
 ## Compatibility and integration
 
 - Cancels fletching-table right-clicks while holding ammo. Vanilla has no fletching-table use, but a mod that repurposes it would be blocked for that interaction.
-- Server-side only; no client scripts or assets.
+- Server-side only. No client scripts or assets.
 - Works alongside kitbash, wildcard loot, and mob drops without shared state.
 - Optional Curios/Sophisticated provide reserve scanning and source drawing.
 
