@@ -97,7 +97,7 @@ And it came with **custom attachments**.
 
 ## Highlights
 
-- **Exploration rewards:** structure chests including open ones can contain usable, customized guns with varying attachments. Not all the time you get so much guns out of the bat. Bonus chests are excluded.
+- **Exploration rewards:** structure chests including open ones can contain usable, customized guns with varying attachments. Not all the time you get so much guns out of the bat.
 - **Loadout-aware ammo:** drops favor the gun in your hand and help when reserves are low. Really depends on your weapon team compositions
 - **Anvil kitbashing:** fuse guns, weld attachments onto guns, and build attachment composites now all enabled by default and individually toggleable via `CONFIG.fusionModes`.
 - **Progression:** catalysts, donor-level inheritance, level-scaled stats, and one-shot ability identity rolls. Yeah diversity let's go!
@@ -149,7 +149,7 @@ A: Not planned. Time will tell.
 
 * Q: Do you have discord server?
 
-A: None at the moment, probably will not have one I'm strictly on forums or YouTube. And I don't want to deal with so much personal messages.
+A: None at the moment, probably will not have one I'm strictly on forums or YouTube. And I don't want to deal with so much personal messages unless it's about the project.
 
 * Q: Can you add 'x' feature?
 
