@@ -16,10 +16,10 @@ Each anvil input combination is toggled independently under `CONFIG.fusionModes`
 | Key | Mode | Default |
 |---|---|---|
 | `gunGun` | A: gun + gun | `true` |
-| `gunAttachment` | B: gun + attachment weld | `false` |
-| `attachmentAttachment` | C: attachment + attachment composite | `false` |
+| `gunAttachment` | B: gun + attachment weld | `true` |
+| `attachmentAttachment` | C: attachment + attachment composite | `true` |
 
-- Only Mode A ships enabled. Modes B and C are experimental. Enable them deliberately with caution. B and C only unlock on an explicit `true`; `gunGun` stays on unless set to `false`.
+- All three modes ship enabled and are stable. Each is independently toggleable: set a key to `false` to disable that combination for your pack. Turning a combination off never affects items already made with it.
 - Mode D (cap catalysts) is gated separately by `CONFIG.catalyst.enabled`.
 - Disabling a mode only affects new anvil operations; existing fused items keep their stored data and remain catalyst-upgradable.
 
