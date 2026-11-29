@@ -112,7 +112,7 @@ Early demonstration of combining weapons at the anvil and scaling base stats.
 https://www.youtube.com/watch?v=NiuoTjjG1I0&pp=0gcJCUYIAYcqIYzv
 
 ### TaCZ: Bizarre Trifecta (no edits)
-Gameplay showcase testing fused weapon setups and attachment combinations in combat. Currently, only gun-gun fusion is enabled since attachment-attachment and gun-attachment fusions are work-in-progress and highly experimental, may contain bugs.
+Gameplay showcase testing fused weapon setups and attachment combinations in combat. Currently, only gun-gun fusion is enabled since attachment-attachment and gun-attachment fusions are work-in-progress and highly experimental, may contain bugs. Next iterations of updates will have them enabled by default. Check announcements for updates about this sub-feature.
 
 https://www.youtube.com/watch?v=SygBga3-XLI
 
