@@ -92,13 +92,14 @@ And it came with **custom attachments**.
 |---|---|
 | `tacz_wildcard_loot.js` | Adds randomized TaCZ guns, attachments, spare ammo, and rare Jury-Rigged parts to structure containers. |
 | `tacz_mob_ammo_drops.js` | Makes hostile mobs drop ammo for carried calibers, favoring held guns and low reserves. |
-| `tacz_kitbash_fusion.js` | Anvil gun fusion, opt-in attachment welding/composites, fusion-level catalysts, and level-scaled abilities. |
+| `tacz_ammo_fusion.js` | Fletching-table ammo fusion: converts surplus ammo into a chosen or currently-needed caliber at a lossy, recipe-derived rate. |
+| `tacz_kitbash_fusion.js` | Anvil gun fusion, attachment welding/composites, fusion-level catalysts, and level-scaled abilities. |
 
 ## Highlights
 
 - **Exploration rewards:** structure chests including open ones can contain usable, customized guns with varying attachments. Not all the time you get so much guns out of the bat. Bonus chests are excluded.
 - **Loadout-aware ammo:** drops favor the gun in your hand and help when reserves are low. Really depends on your weapon team compositions
-- **Anvil kitbashing:** fuse guns with ease. Welding and composites are opt-in via `CONFIG.fusionModes`. If you want to experiment the unstable one, go ahead while it's in the works.
+- **Anvil kitbashing:** fuse guns, weld attachments onto guns, and build attachment composites now all enabled by default and individually toggleable via `CONFIG.fusionModes`.
 - **Progression:** catalysts, donor-level inheritance, level-scaled stats, and one-shot ability identity rolls. Yeah diversity let's go!
 - **Pack-friendly:** rates, weights, chances, caps, catalysts, and ability gates are HIGHLY configurable. From time to time I may balance certain values out there without notice.
 
