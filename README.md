@@ -33,7 +33,7 @@ NOTICE: The configuration's baselines are adjusted with balance according to TaC
 ### Optional:
 - Sophisticated Backpacks
 - Curios API
-- GunsmithLib 7.1.3+ for **fusion abilities** 
+- GunsmithLib 7.x for **fusion abilities** 
   * Fusion and loot still work without it
  
 > [!IMPORTANT]
@@ -54,7 +54,7 @@ NOTICE: The configuration's baselines are adjusted with balance according to TaC
 - TaCZ APIs are version-sensitive, pin and test before updating a pack.
 - The scripts are independent; use any subset.
 - As indicated in the requirements. Only current and upcoming future TaCZ versions will be supported!
-- Anvil Fusion may not work with Apotheosis Modern Ragnarok due to conflicting issues in item handling.
+- Anvil Fusion may not work with Apotheosis Modern Ragnarok due to conflicting issues in the mod's item handling.
 
 ### Gun Pack Compatibility
 
