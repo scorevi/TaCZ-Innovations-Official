@@ -72,6 +72,7 @@ NOTICE: The configuration's baselines are adjusted with balance according to TaC
 - [Documentation index](docs/README.md)
 - [Player guides](docs/README.md#players)
 - [Pack creator guides](docs/README.md#pack-creators)
+- [Screenshots of Features](img/readme.md)
 
 ## Support and FAQ
 
