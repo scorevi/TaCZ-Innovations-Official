@@ -50,10 +50,11 @@ NOTICE: The configuration's baselines are adjusted with balance according to TaC
 
 ## Compatibility
 
-- Single-player and integrated-server scope; kitbash is guarded off on dedicated servers by default. No plans for multiplayer support, unless you pay me well enough to do so.
+- Single-player and integrated-server scope. Kitbash is guarded off on dedicated servers by default. No plans for multiplayer support, unless you pay me well enough to do so.
 - TaCZ APIs are version-sensitive, pin and test before updating a pack.
-- The three scripts are independent; use any subset.
+- The scripts are independent; use any subset.
 - As indicated in the requirements. Only current and upcoming future TaCZ versions will be supported!
+- Anvil Fusion may not work with Apotheosis Modern Ragnarok due to conflicting issues in item handling.
 
 ### Gun Pack Compatibility
 
