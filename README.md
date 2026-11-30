@@ -13,6 +13,16 @@ The sole reason why I made these mods is because I've been long wanted to explor
 
 Also stay tuned occasionally for new features and bug fixes, let's make quality!!
 
+## Highlights
+
+- **Exploration rewards:** structure chests including open ones can contain usable, customized guns with varying attachments. Not all the time you get so much guns out of the bat.
+- **Loadout-aware ammo:** drops favor the gun in your hand and help when reserves are low. Really depends on your weapon team compositions
+- **Anvil kitbashing:** fuse guns, weld attachments onto guns, and build attachment composites now all enabled by default and individually toggleable via `CONFIG.fusionModes`.
+- **Progression:** catalysts, donor-level inheritance, level-scaled stats, and one-shot ability identity rolls. Yeah diversity let's go!
+- **Pack-friendly:** rates, weights, chances, caps, catalysts, and ability gates are HIGHLY configurable. From time to time I may balance certain values out there without notice.
+
+NOTICE: The configuration's baselines are adjusted with balance according to TaCZ's default gun pack and configuration. So barebones and no 3rd-party gun packs. Though I tested these on other small to large modpacks like ATM and TNP LL8.
+
 ## Screenshots (not limited to)
 
 ### Anvil Kitbashing
@@ -53,7 +63,7 @@ And it came with **custom attachments**.
 
 ## Requirements
 
-- Minecraft 1.21.1 / NeoForge 21.1.x
+- Minecraft NeoForge 1.21.1
 - KubeJS 2101.7.x
 - Official TaCZ 1.21.1 (1.2.0+)
 - At least one gun pack (Note: TaCZ already includes a default pack)
@@ -66,6 +76,15 @@ And it came with **custom attachments**.
  
 > [!IMPORTANT]
 > This addon does not **depend** on the [TaCZ JS](https://www.curseforge.com/minecraft/mc-mods/tacz-js) mod, no references are mentioned.
+
+## Modules
+
+| Script | Function |
+|---|---|
+| `tacz_wildcard_loot.js` | Adds randomized TaCZ guns, attachments, spare ammo, and rare Jury-Rigged parts to structure containers. |
+| `tacz_mob_ammo_drops.js` | Makes hostile mobs drop ammo for carried calibers, favoring held guns and low reserves. |
+| `tacz_ammo_fusion.js` | Fletching-table ammo fusion: converts surplus ammo into a chosen or currently-needed caliber at a lossy, recipe-derived rate. |
+| `tacz_kitbash_fusion.js` | Anvil gun fusion, attachment welding/composites, fusion-level catalysts, and level-scaled abilities. |
 
 ## Compatibility
 
@@ -86,39 +105,6 @@ And it came with **custom attachments**.
 2. Extract and copy the `kubejs/server_scripts/*` files into your instance's `kubejs/server_scripts/` folder.
 3. Restart or run `/reload`, then check `latest.log` to make sure they loaded properly with no errors from KubeJS.
 
-## Modules
-
-| Script | Function |
-|---|---|
-| `tacz_wildcard_loot.js` | Adds randomized TaCZ guns, attachments, spare ammo, and rare Jury-Rigged parts to structure containers. |
-| `tacz_mob_ammo_drops.js` | Makes hostile mobs drop ammo for carried calibers, favoring held guns and low reserves. |
-| `tacz_ammo_fusion.js` | Fletching-table ammo fusion: converts surplus ammo into a chosen or currently-needed caliber at a lossy, recipe-derived rate. |
-| `tacz_kitbash_fusion.js` | Anvil gun fusion, attachment welding/composites, fusion-level catalysts, and level-scaled abilities. |
-
-## Highlights
-
-- **Exploration rewards:** structure chests including open ones can contain usable, customized guns with varying attachments. Not all the time you get so much guns out of the bat.
-- **Loadout-aware ammo:** drops favor the gun in your hand and help when reserves are low. Really depends on your weapon team compositions
-- **Anvil kitbashing:** fuse guns, weld attachments onto guns, and build attachment composites now all enabled by default and individually toggleable via `CONFIG.fusionModes`.
-- **Progression:** catalysts, donor-level inheritance, level-scaled stats, and one-shot ability identity rolls. Yeah diversity let's go!
-- **Pack-friendly:** rates, weights, chances, caps, catalysts, and ability gates are HIGHLY configurable. From time to time I may balance certain values out there without notice.
-
-NOTICE: The configuration's baselines are adjusted with balance according to TaCZ's default gun pack and configuration. So barebones and no 3rd-party gun packs. Though I tested these on other small to large modpacks like ATM and TNP LL8.
-
-## Showcase Videos
-
-### TaCZ: Anvil Fusion - Proof of Concept
-Early demonstration of combining weapons at the anvil and scaling base stats.
-
-https://www.youtube.com/watch?v=NiuoTjjG1I0&pp=0gcJCUYIAYcqIYzv
-
-### TaCZ: Bizarre Trifecta (no edits)
-Gameplay showcase testing fused weapon setups and attachment combinations in combat.
-
-https://www.youtube.com/watch?v=SygBga3-XLI
-
-More demonstrations and updates are posted on YouTube at [@scorevi](https://www.youtube.com/@scorevi). My uploads will be occasional, so don't expect some regular schedule :>
-
 ## Documentation (must read!)
 
 - [Documentation index](docs/README.md)
@@ -133,39 +119,7 @@ Use the GitHub issue tracker:
 
 Include Minecraft, NeoForge, KubeJS, TaCZ, and GunsmithLib versions, your gun pack/addon list, the relevant `latest.log` section, and reproduction steps.
 
-### **Frequently Asked Questions**
-
-* Q: Loading takes so much time after install (on larger packs like ATM 10, TNP LL8, etc.)
-
-A: The addon is performing a cache update via reload to make sure the global loot table loaded properly and prevent race conditions or missing intended loot. Certain scripts from the pack may prioritize their scripts first before everything else. Check `latest.log` and if it keeps on reloading, causes game to freeze for long time, report it to the Issues tracker.
-
-* Q: Will you upload this addon to **CurseForge** or Modrinth?
-
-A: At the right time, so give me a break :)
-
-* Q: Can you port this as a Java mod or do a backport?
-
-A: Not planned. Time will tell.
-
-* Q: Do you have discord server?
-
-A: None at the moment, probably will not have one I'm strictly on forums or YouTube. And I don't want to deal with so much personal messages unless it's about the project.
-
-* Q: Can you add 'x' feature?
-
-A: No, unless it is viable and innovative, and of course in-demand. And really depends on how busy I am in the real world.
-
-* Q: World bugged out or item isn't outputting, glitching or has weird UI bugs on the guns
-
-A: **Refer to the documentation first before opening an issue unless your logs show KubeJS errors.** About the guns' attachment bugging out, that's normal and expected if you welded a non-native, unsupported attachment to the gun. Anything about gun packs' weapon balancing or attachment issue, I'm off-limits. I only provide the foundation.
-
-* Q: Will it conflict with 'x' mod?
-
-A: No since it isn't a java mod, duh. If it conflicts with a pack's KubeJS script or another gun mod, be warned I may not provide support for that.
-
-* Q: When will you update this addon?
-
-A: Refer to this thread for updates: [https://github.com/scorevi/TaCZ-Innovations-Official/discussions](https://github.com/scorevi/TaCZ-Innovations-Official/discussions/1)
+[Frequently Asked Questions, read first](docs/FAQ.md)
 
 ## License
 
@@ -179,7 +133,6 @@ Copyright (c) 2026-2027 SP SCOREVI. All rights reserved. See [LICENSE.md](LICENS
 
 ## Authors
 - @scorevi (lead developer, no one else)
-- AI tools for the repetitive, boring detail stuff!
 
 ## AI Usage Disclosure
 
