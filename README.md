@@ -83,7 +83,7 @@ Use the GitHub issue tracker:
 Include Minecraft, NeoForge, KubeJS, TaCZ, and GunsmithLib versions, your gun pack/addon list, the relevant `latest.log` section, and reproduction steps.
 
 Before you proceed in making an issue, visit the FAQ first.
-[Frequently Asked Questions](docs/FAQ.md)
+[Frequently Asked Questions](FAQ.md)
 
 ## License
 
