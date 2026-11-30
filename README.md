@@ -1,6 +1,6 @@
 # TaCZ Innovations
 
-<img width="574" height="350" alt="th_b" src="https://github.com/user-attachments/assets/41627499-9068-47b8-ab4f-23d92bda477f" />
+<p align="center"><img width="574" height="350" alt="th_b" src="https://github.com/user-attachments/assets/41627499-9068-47b8-ab4f-23d92bda477f" /></p>
 
 **An addon containing unconventional prototype mods for Timeless and Classics Zero (TaCZ), powered by KubeJS.**
 
@@ -8,7 +8,7 @@ What started as a **personal** mod of mine, now a highly modular bundle of mods 
 
 It adds TaCZ guns and attachments to structure loot from all kinds of vanilla and modded structures existing in your pack with balance, keep your arsenal supplied with ammo on the go, and turns the anvil into a kitbashing / welding bench with fusion levels, catalysts, and level-scaled abilities. Yeah who actually makes the regular anvil do something beyond it's intended job?! You serious?!
 
-### Why I've built this 
+## Why I've built this 
 The sole reason why I made these mods is because I've been long wanted to explore untapped, a bit unconventional capabilities of TaCZ that can be adapted anywhere with various gunpacks, where in it actually improves the gun and attachment stats natively without going onto extremes or traditional crafting recipes, **have its own identity** and avoiding that generic feeling, something the mainstream addons existing in the modding platforms are lacking. Although, you can have the progressive feeling back by levering a switch in the config.
 
 Also stay tuned occasionally for new features and bug fixes, let's make quality!!
@@ -29,23 +29,25 @@ NOTICE: The configuration's baselines are adjusted with balance according to TaC
 Regular anvil is primarily used for weapon fusions and welding. No custom or specialized workbench is required.
 
 #### <ins>Gun + Gun Fusion</ins>
-<img width="932" height="681" alt="image" src="https://github.com/user-attachments/assets/bfaf7732-3cba-44a2-8983-d9a1a2ad45f1" />
-<img width="1882" height="974" alt="image" src="https://github.com/user-attachments/assets/9d417c3c-8b0c-451c-8bfa-13b71fb4640a" />
+<img width="750" alt="image" src="https://github.com/user-attachments/assets/bfaf7732-3cba-44a2-8983-d9a1a2ad45f1" />
+<img width="750" alt="image" src="https://github.com/user-attachments/assets/9d417c3c-8b0c-451c-8bfa-13b71fb4640a" />
 
 #### <ins>Attachment + Attachment Fusion</ins>
-<img width="807" height="544" alt="image" src="https://github.com/user-attachments/assets/6ac030ef-fcf2-4cb8-95fb-e3d627532ba0" /> 
+<img width="750" alt="image" src="https://github.com/user-attachments/assets/6ac030ef-fcf2-4cb8-95fb-e3d627532ba0" /> 
 
 #### <ins>Gun + Attachment Fusion</ins>
 
-**Warning: Gun may show weird attachment positional issues when welded with Jury-Rigged (off-spec) attachments. Once an attachment fusion is welded to a gun, it is permanently attached. It cannot be detached.**
+**Warning:** Gun may show weird attachment positional issues when welded with Jury-Rigged (off-spec) attachments. Once an attachment fusion is welded to a gun, it is permanently attached. It cannot be detached.
 
-**Jury-rigged welded gun:**
+**Jury-rigged** welded gun:
 
-<img width="712" height="574" alt="image" src="https://github.com/user-attachments/assets/e4814366-bf2c-4161-9008-0feda3dd4c23" />
+<img width="750" alt="image" src="https://github.com/user-attachments/assets/e4814366-bf2c-4161-9008-0feda3dd4c23" />
 
-**Normal attachment welded gun:**
-<img width="837" height="523" alt="image" src="https://github.com/user-attachments/assets/2ff76a72-c12b-44b1-ade1-e3a708edb414" />
-<img width="1250" height="707" alt="image" src="https://github.com/user-attachments/assets/41a79efd-f5b2-4d37-8e4f-f518d968af2b" />
+**Normal** welded gun:
+
+<img width="750" alt="image" src="https://github.com/user-attachments/assets/2ff76a72-c12b-44b1-ade1-e3a708edb414" />
+
+<img width="750" alt="image" src="https://github.com/user-attachments/assets/41a79efd-f5b2-4d37-8e4f-f518d968af2b" />
 
 
 ### Global Loot Tables (vanilla/modded)
@@ -54,11 +56,11 @@ You'll never be able to obtain guns or ammo in modded chests normally with base 
 
 **Reinforced Chest from PneumaticCraft: Repressurized**.
 
-<img width="563" height="564" alt="image" src="https://github.com/user-attachments/assets/5b4776bf-0d0f-4502-837c-ce76509383b9" />
+<img width="750" alt="image" src="https://github.com/user-attachments/assets/5b4776bf-0d0f-4502-837c-ce76509383b9" />
 
 And it came with **custom attachments**.
 
-<img width="1883" height="867" alt="image" src="https://github.com/user-attachments/assets/9c44b3db-011b-4381-ae6d-74fc48769080" />
+<img width="750" alt="image" src="https://github.com/user-attachments/assets/9c44b3db-011b-4381-ae6d-74fc48769080" />
 
 
 ## Requirements
@@ -119,7 +121,8 @@ Use the GitHub issue tracker:
 
 Include Minecraft, NeoForge, KubeJS, TaCZ, and GunsmithLib versions, your gun pack/addon list, the relevant `latest.log` section, and reproduction steps.
 
-[Frequently Asked Questions, read first](docs/FAQ.md)
+Before you proceed in making an issue, visit the FAQ first.
+[Frequently Asked Questions](docs/FAQ.md)
 
 ## License
 
