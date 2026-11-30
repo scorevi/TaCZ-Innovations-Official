@@ -28,14 +28,14 @@ NOTICE: The configuration's baselines are adjusted with balance according to TaC
 ### Anvil Kitbashing
 Regular anvil is primarily used for weapon fusions and welding. No custom or specialized workbench is required.
 
-#### Gun + Gun Fusion
+#### <ins>Gun + Gun Fusion</ins>
 <img width="932" height="681" alt="image" src="https://github.com/user-attachments/assets/bfaf7732-3cba-44a2-8983-d9a1a2ad45f1" />
 <img width="1882" height="974" alt="image" src="https://github.com/user-attachments/assets/9d417c3c-8b0c-451c-8bfa-13b71fb4640a" />
 
-#### Attachment + Attachment Fusion
+#### <ins>Attachment + Attachment Fusion</ins>
 <img width="807" height="544" alt="image" src="https://github.com/user-attachments/assets/6ac030ef-fcf2-4cb8-95fb-e3d627532ba0" /> 
 
-#### Gun + Attachment Fusion
+#### <ins>Gun + Attachment Fusion</ins>
 
 **Warning: Gun may show weird attachment positional issues when welded with Jury-Rigged (off-spec) attachments. Once an attachment fusion is welded to a gun, it is permanently attached. It cannot be detached.**
 
