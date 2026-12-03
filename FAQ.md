@@ -7,7 +7,9 @@ A: The addon is performing a cache update via reload to make sure the global loo
 ---------------------------------
 Q: Will you upload this addon to **CurseForge** or Modrinth?
 
-A: At the right time, so give me a break :)
+A: Modrinth, I'll upload it when the time is right.
+
+For CurseForge: https://www.curseforge.com/minecraft/customization/tacz-innovations
 
 ---------------------------------
 Q: Can you port this as a Java mod or do a backport?
@@ -32,7 +34,9 @@ A: **Refer to the documentation first before opening an issue unless your logs s
 ---------------------------------
 Q: Will it conflict with 'x' mod?
 
-A: No since it isn't a java mod, duh. If it conflicts with a pack's KubeJS script or another gun mod, be warned I may not provide support for that.
+A: No since it isn't a java mod, duh. If it conflicts with a pack's KubeJS script or another gun mod, be warned I may not provide support for that although I'll try to add compat whenever applicable.
+
+Warning for AMR (Apotheosis Modern Ragnarok) users, certain enchantments may conflict with the fused gun specifically _Knowledge of the Ages_. Scavenger and Looting aren't affect nor the mod's provided enchantments. 
 
 ---------------------------------
 Q: When will you update this addon?
