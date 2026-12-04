@@ -7,9 +7,7 @@ A: The addon is performing a cache update via reload to make sure the global loo
 ---------------------------------
 Q: Will you upload this addon to **CurseForge** or Modrinth?
 
-A: Modrinth, I'll upload it when the time is right.
-
-For CurseForge: https://www.curseforge.com/minecraft/customization/tacz-innovations
+A: Already available on CurseForge. Meanwhile for Modrinth, I'll upload it when the time is right.
 
 ---------------------------------
 Q: Can you port this as a Java mod or do a backport?
