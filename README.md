@@ -18,7 +18,7 @@ Now available on **[CurseForge](https://www.curseforge.com/minecraft/customizati
 - **[MODULE] Global Loot Tables:** structure chests including open ones can contain usable, customized guns with varying attachments. Not all the time you get so much guns right off the bat.
 - **[MODULE] Smart Mob Ammo Drops:** drops favor the gun in your hand and help when reserves are low. Really depends on your weapon team compositions, so may vary.
 - **[MODULE] Anvil Kitbashing:** fuse guns, weld attachments onto guns, and build attachment composites now all enabled by default and individually toggleable via `CONFIG.fusionModes`.
-  - **[CORE] Weapon Progression:** catalysts, donor-level inheritance, level-scaled stats, and one-shot ability identity rolls. Make your weapons have its unique identity.
+  - **[CORE] Weapon Progression:** catalysts, donor-level inheritance, level-scaled stats, and one-shot ability identity rolls. Give every weapon its own unique identity.
 - **[MODULE] Ammo Fusion:** converts surplus ammo into a chosen or currently-needed caliber at a lossy, recipe-derived rate via the Fletching Table.
 
 NOTICE: The configurations' baselines are balanced around TaCZ's default gun pack and config. So barebones and no 3rd-party gun packs. Though I tested these on other small to large modpacks like ATM and TNP LL8.
