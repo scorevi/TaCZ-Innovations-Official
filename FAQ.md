@@ -35,7 +35,7 @@ Q: Will it conflict with 'x' mod?
 A: No since it isn't a java mod, duh. If it conflicts with a pack's KubeJS script or another gun mod, be warned I may not provide support for that although I'll try to add compat whenever applicable.
 
 > [!WARNING]
-> For AMR (Apotheosis Modern Ragnarok) users, certain enchantments may conflict with the fused gun specifically _Knowledge of the Ages_. Scavenger and Looting aren't affected nor the mod's provided enchantments although exercise caution.
+> For AMR (Apotheosis Modern Ragnarok) users, certain enchantments may conflict with the fused gun specifically Knowledge of the Ages causing custom payload errors. Scavenger and Looting aren't affected nor the mod's provided enchantments although exercise extreme caution. A possible compatibility is in the works, but don't expect it'll be released until AMR updates with bug fixes.
 
 ---------------------------------
 Q: When will you update this addon?
