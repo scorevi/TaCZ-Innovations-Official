@@ -1,6 +1,6 @@
 # Documentation
 
-The module configurations' baselines are balanced around TaCZ's default gun pack and config.
+The modules are highly customizable, so feel free whatever's the right balance for you or your pack. Baselines are balanced around TaCZ's default gun pack and config.
 
 ## Players
 
