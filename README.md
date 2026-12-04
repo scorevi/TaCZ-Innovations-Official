@@ -2,16 +2,16 @@
 
 <p align="center"><img width="574" height="350" alt="th_b" src="https://github.com/user-attachments/assets/41627499-9068-47b8-ab4f-23d92bda477f" /></p>
 
-**An addon containing unconventional prototype mods for Timeless and Classics Zero (TaCZ), powered by KubeJS.**
+**An addon containing unconventional QoL mods for Timeless and Classics Zero (TaCZ), powered by KubeJS.**
 
 What started as a **personal** mod of mine, now a highly modular bundle of mods for **Minecraft NeoForge 1.21.1** and **TaCZ 1.2.0+**, exclusively made for **single-player** only. 
-
-It adds TaCZ guns and respective ammo to structure loot from all kinds of vanilla and modded structures existing in your pack with balance, keep your arsenal supplied with ammo on the go, and turns the anvil into a kitbashing, welding bench with fusion levels, catalysts, and level-scaled abilities.
 
 ## Why I've built this 
 The sole reason why I made these mods is because I've been long wanted to explore untapped, a bit unconventional capabilities of TaCZ that can be adapted anywhere with various gunpacks, where in it actually improves the gun and attachment stats natively without going onto extremes or traditional crafting recipes, **have its own identity** and avoiding that generic feeling, something the mainstream addons existing in the modding platforms are lacking. Although, you can have the progressive feeling back by levering a switch in the config.
 
 Also stay tuned for new features and bug fixes via the Discussions section.
+
+Now available on **[CurseForge](https://www.curseforge.com/minecraft/customization/tacz-innovations)**! 
 
 ## Features
 
