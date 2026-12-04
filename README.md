@@ -15,14 +15,13 @@ Now available on **[CurseForge](https://www.curseforge.com/minecraft/customizati
 
 ## Features
 
-- **Global Loot Tables:** structure chests including open ones can contain usable, customized guns with varying attachments. Not all the time you get so much guns out of the bat.
-- **Loadout-aware mob ammo drops:** drops favor the gun in your hand and help when reserves are low. Really depends on your weapon team compositions, so may vary.
-- **Anvil Kitbashing:** fuse guns, weld attachments onto guns, and build attachment composites now all enabled by default and individually toggleable via `CONFIG.fusionModes`.
-- **Weapon Progression:** catalysts, donor-level inheritance, level-scaled stats, and one-shot ability identity rolls. Make your weapons have its unique identity.
-- **Ammo Fusion:** Converts surplus ammo into a chosen or currently-needed caliber at a lossy, recipe-derived rate via the Fletching Table.
-- **Extensive Customization:** rates, weights, chances, caps, catalysts, and ability gates are HIGHLY configurable. From time to time I may balance certain values out there without notice.
+- **[MODULE] Global Loot Tables:** structure chests including open ones can contain usable, customized guns with varying attachments. Not all the time you get so much guns out of the bat.
+- **[MODULE] Smart Mob Ammo Drops:** drops favor the gun in your hand and help when reserves are low. Really depends on your weapon team compositions, so may vary.
+- **[MODULE] Anvil Kitbashing:** fuse guns, weld attachments onto guns, and build attachment composites now all enabled by default and individually toggleable via `CONFIG.fusionModes`.
+  - **[CORE] Weapon Progression:** catalysts, donor-level inheritance, level-scaled stats, and one-shot ability identity rolls. Make your weapons have its unique identity.
+- **[MODULE] Ammo Fusion:** Converts surplus ammo into a chosen or currently-needed caliber at a lossy, recipe-derived rate via the Fletching Table.
 
-NOTICE: The configuration's baselines are adjusted with balance according to TaCZ's default gun pack and configuration. So barebones and no 3rd-party gun packs. Though I tested these on other small to large modpacks like ATM and TNP LL8.
+NOTICE: The configurations' baselines are adjusted with balance according to TaCZ's default gun pack and configuration. So barebones and no 3rd-party gun packs. Though I tested these on other small to large modpacks like ATM and TNP LL8.
 
 ## Requirements
 
@@ -40,33 +39,25 @@ NOTICE: The configuration's baselines are adjusted with balance according to TaC
 > [!IMPORTANT]
 > This addon does not **depend** on the [TaCZ JS](https://www.curseforge.com/minecraft/mc-mods/tacz-js) mod, no references are mentioned.
 
-## Modules
-
-| Script | Function |
-|---|---|
-| `tacz_wildcard_loot.js` | Adds randomized TaCZ guns, attachments, spare ammo, and rare Jury-Rigged parts to structure containers. |
-| `tacz_mob_ammo_drops.js` | Makes hostile mobs drop ammo for carried calibers, favoring held guns and low reserves. |
-| `tacz_ammo_fusion.js` | Fletching-table ammo fusion: converts surplus ammo into a chosen or currently-needed caliber at a lossy, recipe-derived rate. |
-| `tacz_kitbash_fusion.js` | Anvil gun fusion, attachment welding/composites, fusion-level catalysts, and level-scaled abilities. |
-
 ## Compatibility
 
-- Single-player and integrated-server scope. Kitbash is guarded off on dedicated servers by default. No plans for multiplayer support, unless you pay me well enough to do so.
-- TaCZ APIs are version-sensitive, pin and test before updating a pack.
-- The scripts are independent; use any subset.
-- As indicated in the requirements, only current and upcoming future TaCZ versions will be supported!
+- Single-player and integrated-server scope. No plans for multiplayer support, unless you pay me well enough to do so.
+- TaCZ APIs are version-sensitive, test before updating a pack.
+- The scripts are independent. You may use any subset.
+- Only current and upcoming future TaCZ versions will be supported!
 
 ### Gun Pack Compatibility
 
 * **Inclusions:** The release archive contains only the KubeJS scripts. Third-party TaCZ gun packs are not bundled in the download.
 * **Default support:** Works out of the box with the built-in **Timeless and Classics Zero** gun pack.
-* **Additional gun packs:** The loot tables and anvil fusion system detect loaded TaCZ firearms automatically, so any extra gun packs you add to your instance will work without extra setup.
+* **Additional gun packs:** The modules detect loaded TaCZ firearms automatically, so any extra gun packs you add to your instance will work without extra setup.
 
 ## Install
 
-1. Download the latest release '.zip' located at the right sidebar of this page.
-2. Extract and copy the `kubejs/server_scripts/*` files into your instance's `kubejs/server_scripts/` folder.
-3. Restart or run `/reload`, then check `latest.log` to make sure they loaded properly with no errors from KubeJS.
+1. **Download** the latest release from the right sidebar on this page.
+2. **Extract and merge** the contents directly into your instance's **`kubejs/`** folder (so `server_scripts/`, `client_scripts/`, etc. sit directly inside `kubejs/`).
+   * *Optional:* Remove the script files for any module you do not want to use.
+3. **Restart** your game/server or run **`/reload`** in-game to load the scripts.
 
 ## Documentation (must read!)
 
@@ -81,7 +72,7 @@ Use the GitHub issue tracker:
 
 **https://github.com/scorevi/TaCZ-Innovations-Official/issues**
 
-Include Minecraft, NeoForge, KubeJS, TaCZ, and GunsmithLib versions, your gun pack/addon list, the relevant `latest.log` section, and reproduction steps.
+Include **Minecraft**, **NeoForge**, **KubeJS**, **TaCZ**, and **Gunsmith Lib** versions, your gun pack/addon list, the relevant `latest.log` section, the **specific module/s you're having issue with** and reproduction steps.
 
 Before you proceed in making an issue, visit the FAQ first.
 [Frequently Asked Questions](FAQ.md)
