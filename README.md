@@ -7,7 +7,7 @@
 What started as a **personal** mod of mine, now a highly modular bundle of mods for **Minecraft NeoForge 1.21.1** and **TaCZ 1.2.0+**, exclusively made for **single-player** only. 
 
 ## Why I've built this 
-The sole reason why I made these mods is because I've been long wanted to explore untapped, a bit unconventional capabilities of TaCZ that can be adapted anywhere with various gunpacks, where in it actually improves the gun and attachment stats natively without going onto extremes or traditional crafting recipes, **have its own identity** and avoiding that generic feeling, something the mainstream addons existing in the modding platforms are lacking. Although, you can have the progressive feeling back by levering a switch in the config.
+The sole reason why I made these mods is because I've been long wanted to explore untapped, a bit unconventional capabilities of TaCZ that can be adapted anywhere with various gunpacks, wherein it actually improves the gun and attachment stats natively without going onto extremes or traditional crafting recipes, **giving each weapon its own identity** and avoiding that generic feeling, something the mainstream addons existing in the modding platforms are lacking. Although, you can have the progressive feeling back by levering a switch in the config.
 
 Also stay tuned for new features and bug fixes via the Discussions section.
 
@@ -15,13 +15,13 @@ Now available on **[CurseForge](https://www.curseforge.com/minecraft/customizati
 
 ## Features
 
-- **[MODULE] Global Loot Tables:** structure chests including open ones can contain usable, customized guns with varying attachments. Not all the time you get so much guns out of the bat.
+- **[MODULE] Global Loot Tables:** structure chests including open ones can contain usable, customized guns with varying attachments. Not all the time you get so much guns right off the bat.
 - **[MODULE] Smart Mob Ammo Drops:** drops favor the gun in your hand and help when reserves are low. Really depends on your weapon team compositions, so may vary.
 - **[MODULE] Anvil Kitbashing:** fuse guns, weld attachments onto guns, and build attachment composites now all enabled by default and individually toggleable via `CONFIG.fusionModes`.
   - **[CORE] Weapon Progression:** catalysts, donor-level inheritance, level-scaled stats, and one-shot ability identity rolls. Make your weapons have its unique identity.
-- **[MODULE] Ammo Fusion:** Converts surplus ammo into a chosen or currently-needed caliber at a lossy, recipe-derived rate via the Fletching Table.
+- **[MODULE] Ammo Fusion:** converts surplus ammo into a chosen or currently-needed caliber at a lossy, recipe-derived rate via the Fletching Table.
 
-NOTICE: The configurations' baselines are adjusted with balance according to TaCZ's default gun pack and configuration. So barebones and no 3rd-party gun packs. Though I tested these on other small to large modpacks like ATM and TNP LL8.
+NOTICE: The configurations' baselines are balanced around TaCZ's default gun pack and config. So barebones and no 3rd-party gun packs. Though I tested these on other small to large modpacks like ATM and TNP LL8.
 
 ## Requirements
 
@@ -57,7 +57,7 @@ NOTICE: The configurations' baselines are adjusted with balance according to TaC
 1. **Download** the latest release from the right sidebar on this page.
 2. **Extract and merge** the contents directly into your instance's **`kubejs/`** folder (so `server_scripts/`, `client_scripts/`, etc. sit directly inside `kubejs/`).
    * *Optional:* Remove the script files for any module you do not want to use.
-3. **Restart** your game/server or run **`/reload`** in-game to load the scripts.
+3. **Restart** your game or run **`/reload`** in-game to load the scripts.
 
 ## Documentation (must read!)
 
