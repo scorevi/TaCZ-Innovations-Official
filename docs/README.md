@@ -1,5 +1,7 @@
 # Documentation
 
+The module configurations' baselines are balanced around TaCZ's default gun pack and config.
+
 ## Players
 
 - [Kitbashing](players/kitbashing.md)
