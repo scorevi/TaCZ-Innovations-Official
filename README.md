@@ -33,8 +33,9 @@ NOTICE: The configurations' baselines are balanced around TaCZ's default gun pac
 ### Optional:
 - Sophisticated Backpacks
 - Curios API
-- GunsmithLib 7.x for **fusion abilities** 
+- Gunsmith Lib 7.x for **fusion abilities** 
   * Fusion and loot still work without it
+  * If you have AMR (Apotheosis Modern Ragnarok) mod, it already comes with Gunsmith Lib 7.0.1 so no further installation required.
  
 > [!IMPORTANT]
 > This addon does not **depend** on the [TaCZ JS](https://www.curseforge.com/minecraft/mc-mods/tacz-js) mod, no references are mentioned.
