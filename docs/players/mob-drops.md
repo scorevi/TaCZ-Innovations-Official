@@ -17,6 +17,7 @@ The base drop chance is `25%`.
 - Calibers you are already stockpiling are deprioritized.
 - Backpacks, shulkers, and Curios can count toward your carried guns and reserves.
 - Infinite-reload guns are treated as self-sustaining and do not hog the ammo pool.
+- A caliber stops dropping when every gun you carry of it has Apotheosis Modern Ragnarok's **Projection Magic** (it recycles its own bullets). A second gun of the same caliber without Projection Magic keeps the caliber in the pool.
 
 ## What you receive
 

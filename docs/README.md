@@ -8,6 +8,7 @@ The modules are highly customizable, so feel free whatever's the right balance f
 - [Wildcard Loot](players/wildcard-loot.md)
 - [Mob Ammo Drops](players/mob-drops.md)
 - [Ammo Fusion](players/ammo-fusion.md)
+- [Compatibility Modules](players/compatibility.md)
 
 ## Pack Creators
 
@@ -15,3 +16,4 @@ The modules are highly customizable, so feel free whatever's the right balance f
 - [Wildcard Loot](pack-creators/wildcard-loot.md)
 - [Mob Ammo Drops](pack-creators/mob-drops.md)
 - [Ammo Fusion](pack-creators/ammo-fusion.md)
+- [Compatibility Modules](pack-creators/compatibility.md)

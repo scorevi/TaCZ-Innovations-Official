@@ -20,6 +20,7 @@ Adds ammo drops on hostile mob death for calibers carried by the player. It is i
 | `heldGunWeightMultiplier` | `4.0` | Favors the held gun |
 | `heldStockedWeightMultiplier` | `1.5` | Reduced held bonus when stocked |
 | `selfSustainingWeight` | `0.0` | Excludes self-sustaining (infinite-reload) calibers by default |
+| `projectionMagicWeight` | `0.0` | Excludes a caliber only when every carried gun of it has AMR Projection Magic; `>0` keeps it at that multiplier |
 | `infiniteReloadAsSelfSustaining` | `true` | Treats infinite reload as self-sustaining |
 | `lowReserveMags` / `lowReserveWeightMultiplier` | `2.0` / `3.0` | Boosts low-reserve calibers |
 | `stockedReserveMags` / `stockedReserveStacks` / `stockedWeightMultiplier` | `12.0` / `1.5` / `0.2` | Deprioritizes stocked calibers |
