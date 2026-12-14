@@ -2,7 +2,7 @@
 
 Q: Loading takes so much time after install (on larger packs like ATM 10, TNP LL8, etc.)
 
-A: The addon is performing a cache update via reload to make sure the global loot table loaded properly and prevent race conditions or missing intended loot. Certain scripts from the pack may prioritize their scripts first before everything else. Check `latest.log` and if it keeps on reloading, causes game to freeze for long time, report it to the Issues tracker.
+A: The addon is performing a cache update via reload to make sure the global loot table loaded properly and prevent race conditions or missing intended loot. Certain scripts from the pack may prioritize their scripts first before everything else. Check `latest.log` and if it keeps on reloading, causes game to freeze for long time, report it to the Issues tracker and give the debug lines out there.
 
 ---------------------------------
 Q: Will you upload this addon to **CurseForge** or Modrinth?
@@ -12,7 +12,7 @@ A: Already available on CurseForge. Meanwhile for Modrinth, I'll upload it when 
 ---------------------------------
 Q: Can you port this as a Java mod or do a backport?
 
-A: Not planned. Time will tell.
+A: Not feasible and will never do so as it'll break the addon's modularity. For multiplayer though, time will tell.
 
 ---------------------------------
 Q: Do you have discord server?
