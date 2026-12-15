@@ -12,8 +12,15 @@ The modules are highly customizable, so feel free whatever's the right balance f
 
 ## Pack Creators
 
+- [Configuration Reference](pack-creators/config-reference.md)
 - [Kitbashing](pack-creators/kitbashing.md)
 - [Wildcard Loot](pack-creators/wildcard-loot.md)
 - [Mob Ammo Drops](pack-creators/mob-drops.md)
 - [Ammo Fusion](pack-creators/ammo-fusion.md)
 - [Compatibility Modules](pack-creators/compatibility.md)
+
+## Shared
+
+- [Glossary](glossary.md)
+- [Good to Know](good-to-know.md)
+- [Upgrading to v1.0.0](upgrading.md)
