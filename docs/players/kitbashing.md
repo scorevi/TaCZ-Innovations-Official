@@ -22,7 +22,7 @@ Kitbashing turns the anvil into a gun workshop. Put compatible items in the two 
 
 | Left | Right | Result |
 |---|---|---|
-| Gun | Gun | Transfers effective donor stats and levels into the chassis. A high-level donor carries over 75% of its fusion levels; from Fusion 10 (on the donor or chassis) or a persisted unlock, eligible donor attachments come along too. |
+| Gun | Gun | Transfers effective donor stats and levels into the chassis. A high-level donor carries over 75% of its fusion levels. Eligible donor attachments also transfer from Fusion 10 (on the donor or chassis) or with a persisted unlock. |
 | Gun | Attachment | Welds the attachment into an open slot, including off-whitelist parts. |
 | Attachment | Attachment | Combines same-type attachments into a layered composite. |
 
@@ -86,7 +86,7 @@ A loose ejected Jury-Rigged part cannot be re-welded with Mode B even if the tar
 - A donor's native attachment stats become inherited layers; a donor composite contributes its entire stored layer list.
 - Composite stats are bounded in both directions. Penalty growth is capped, and helpful reductions have a floor: recoil can reach at most `85%` reduction, spread at most `90%`, and ADS at most `50%` faster. Standalone attachments are not affected.
 - `effective_range`, `ammo_speed`, `rpm`, and `knockback` also have composite ceilings; previously they could stack without a bound.
-- Composite XP grows with inherited layers and stat terms. A high-layer donor costs more than a single-layer donor, but the anvil caps at `39` levels without an uncapper or `300` with Easy Anvils/Apothic Enchanting. Beyond that, the layer cap and stat floors are the remaining safety bounds.
+- Composite XP grows with inherited layers and stat terms. A high-layer donor costs more than a single-layer donor. The anvil caps at `39` levels without an uncapper or `300` with Easy Anvils/Apothic Enchanting. Beyond that, the layer cap and stat floors are the remaining safety bounds.
 - If Easy Anvils or Apothic Enchanting is installed, the anvil maximum rises to `300` automatically. Add similar mod ids to `limits.anvilCostUncapMods` if needed.
 - A fully maxed multi-slot composite build can approach display-zero recoil/spread and very high accuracy. That is the intended late-endgame single-player outcome, not a multiplayer balance target.
 - A multiplayer-specific variant with aggregate stat floors is separate v2/v3 scope.
@@ -103,7 +103,7 @@ A loose ejected Jury-Rigged part cannot be re-welded with Mode B even if the tar
 
 ## Abilities
 
-> **Gunsmith Lib 7.x is required for abilities.** Without it, fusion, welding, composites, catalysts, and stats still work, but Smart Lock, Explosive Rounds, and Elemental Rounds never appear. **AMR (Apotheosis: Modern Ragnarok)** is **not** required; it is an Apotheosis addon for gun enchantments and only affects enchantment compatibility and Projection Magic ammo behavior.
+> **Gunsmith Lib 7.x is required for abilities.** Without it, fusion, welding, composites, catalysts, and stats still work, but Smart Lock, Explosive Rounds, and Elemental Rounds never appear. **AMR (Apotheosis: Modern Ragnarok)** is **not** required. It is an Apotheosis addon for gun enchantments and only affects enchantment compatibility and Projection Magic ammo behavior.
 
 - **Smart Lock**: curves bullets toward a target. `aim` favors the crosshair while `nearest` favors the closest hostile. Available from the first fusion.
 - **Explosive Rounds**: adds an impact explosion. Unlocks at fusion level `15`. A natively explosive donor can also roll for it once that level is reached.
