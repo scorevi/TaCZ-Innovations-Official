@@ -2,11 +2,14 @@
 
 File: `tacz_mob_ammo_drops.js`
 
+Adds ammo drops on hostile mob death for calibers carried by the player.
+
+- Independent of the kitbash module.
+- Drops favor hotbar calibers heavily.
+- Drops scale with how low each caliber is.
+- Never hands out placeholder or device-only "ammo."
+
 Full key-by-key defaults: [Configuration Reference](config-reference.md#mob-ammo-drops).
-
-## What it does
-
-Adds ammo drops on hostile mob death for calibers carried by the player. It is independent of the kitbash module. Drops favor hotbar calibers heavily, scale with how low each caliber is, and never hand out placeholder or device-only "ammo."
 
 ## Main configuration
 
@@ -60,5 +63,6 @@ Adds ammo drops on hostile mob death for calibers carried by the player. It is i
 ## Integration notes
 
 - Optional: **Curios** for worn-slot gun/reserve scanning, and **Sophisticated Backpacks/Storage** (or another supported carried container) for nested-container scanning. Without them, only the main inventory and vanilla shulkers are scanned.
-- No config dependency on wildcard loot or kitbash. See [Compatibility](compatibility.md) for module-level details and [Good to Know](../good-to-know.md) for shared ecosystem questions.
+- No config dependency on wildcard loot or kitbash.
+- See [Compatibility](compatibility.md) for module-level details and [Good to Know](../good-to-know.md) for shared ecosystem questions.
 - If ammo items fail to appear, check that the gun pack's ammo items and IDs are valid.

@@ -6,7 +6,8 @@ Full key-by-key defaults: [Configuration Reference](config-reference.md#wildcard
 
 ## What it does
 
-Injects randomized TaCZ guns, attachments, spare ammo, and rare Jury-Rigged parts into structure container loot tables using KubeJS data generation. No LootJS dependency.
+- Injects randomized TaCZ guns, attachments, spare ammo, and rare Jury-Rigged parts into structure container loot tables using KubeJS data generation.
+- No LootJS dependency.
 
 ## Main configuration
 
@@ -39,7 +40,10 @@ Injects randomized TaCZ guns, attachments, spare ammo, and rare Jury-Rigged part
 
 ## Odds
 
-The 10% gate is per matching container generation. When it passes, the gun pool is rolled by type weight, then the attachment count is rolled from `0-6` and clamped to the gun's editable slots. Rolls above the slot cap collapse into the maximum.
+- The 10% gate is per matching container generation.
+- When it passes, the gun pool is rolled by type weight.
+- The attachment count is rolled from `0-6` and clamped to the gun's editable slots.
+- Rolls above the slot cap collapse into the maximum.
 
 Universal slot-cap fold table (share of that gun's rolls, multiplied by 10% for the per-container chance):
 
@@ -53,15 +57,20 @@ Universal slot-cap fold table (share of that gun's rolls, multiplied by 10% for 
 | 5 | 71.5% | 12.5% | 7.0% | 4.5% | 2.5% | 2.0% | — |
 | 6 | 71.5% | 12.5% | 7.0% | 4.5% | 2.5% | 1.5% | 0.5% |
 
-Each filled slot has an independent `offSpecChancePerSlot` (0.20) chance to use an off-spec part, so with every slot eligible the chance of at least one off-spec part is 20% for 1 slot, 36% for 2, 48.8% for 3, 59.0% for 4, 67.2% for 5, and 73.8% for 6. Adding more gun packs makes each specific model rarer without changing the overall 10% gate.
+- Each filled slot has an independent `offSpecChancePerSlot` (0.20) chance to use an off-spec part.
+- With every slot eligible, the chance of at least one off-spec part is 20% for 1 slot, 36% for 2, 48.8% for 3, 59.0% for 4, 67.2% for 5, and 73.8% for 6.
+- Adding more gun packs makes each specific model rarer without changing the overall 10% gate.
 
 ## Adding modded containers
 
-Add the common loot-table path prefix to `lootTablePathFilters`, for example another `chests/` or `crates/` namespace. The script filters by path rather than hardcoded table IDs.
+- Add the common loot-table path prefix to `lootTablePathFilters`, for example another `chests/` or `crates/` namespace.
+- The script filters by path rather than hardcoded table IDs.
 
 ## Advanced Loot Info compatibility
 
-Keep `writeDataPackToDisk: 'auto'` on packs with Advanced Loot Info so generated loot is available to ALI. Set `writeDataPackToDisk: false` to keep output in the virtual data pack only. The separate `tacz_ali_compat.js` module only checks the ALI integration and logs drift; it holds no drop logic.
+- Keep `writeDataPackToDisk: 'auto'` on packs with Advanced Loot Info so generated loot is available to ALI.
+- Set `writeDataPackToDisk: false` to keep output in the virtual data pack only.
+- The separate `tacz_ali_compat.js` module only checks the ALI integration and logs drift; it holds no drop logic.
 
 ## Balance guidance
 

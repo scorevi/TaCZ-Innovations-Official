@@ -6,7 +6,8 @@ Full key-by-key defaults: [Configuration Reference](config-reference.md#ammo-fus
 
 ## What it does
 
-A standalone Fletching Table station that converts surplus ammo into a chosen or needed caliber. It is independent of kitbash, wildcard loot, and mob drops.
+- A standalone Fletching Table station that converts surplus ammo into a chosen or needed caliber.
+- Independent of kitbash, wildcard loot, and mob drops.
 
 ## Requirements
 
@@ -32,7 +33,7 @@ A standalone Fletching Table station that converts surplus ammo into a chosen or
 
 ## Fletching station
 
-The keys in this section and under Preview and feedback are nested under `fletching` (for example `fletching.gunAsTarget`). Economy and Value derivation keys are top-level.
+Keys here and under Preview and feedback are nested under `fletching` (for example `fletching.gunAsTarget`); Economy and Value derivation keys are top-level.
 
 | Key | Default | Meaning |
 |---|---:|---|

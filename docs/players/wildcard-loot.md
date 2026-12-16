@@ -8,7 +8,8 @@ Wildcard Loot adds TaCZ guns and attachments to normal structure containers. No 
 - Modded container tables using common chest/barrel/crate/shulker path names
 - Fishing, piglin bartering, archaeology, villager gifts, and similar special tables are excluded by default
 
-The default chance is `10%` per matching container, so most containers are still normal loot. The chance is kept low on purpose so gunsmith crafting (guns, attachments, and ammo) stays the main way to gear up.
+- Default chance: `10%` per matching container, so most containers stay normal loot.
+- The chance is kept low so gunsmith crafting (guns, attachments, and ammo) stays the main way to gear up.
 
 ## What can drop
 
@@ -17,11 +18,15 @@ The default chance is `10%` per matching container, so most containers are still
 - A mix of common sidearms and rarer rifles, machine guns, snipers, and launchers
 - Occasionally a **Jury-Rigged** build with an off-spec part locked to the gun
 
-A bare gun is by far the most common result. Roughly seven in ten gun finds have no attachments at all, and a fully kitted six-attachment gun is a rare trophy.
+A bare gun is the most common result:
+
+- Roughly seven in ten gun finds have no attachments at all.
+- A fully kitted six-attachment gun is a rare trophy.
 
 ## Why some sidearms look more "fully kitted"
 
-TaCZ has six attachment slot types, but each gun enables only a subset. The generator rolls a count from `0-6` and clamps it to the gun's editable slots. Rolls above the cap fold into the maximum:
+- TaCZ has six attachment slot types, but each gun enables only a subset.
+- The generator rolls a count from `0-6` and clamps it to the gun's editable slots; rolls above the cap fold into the maximum.
 
 | Gun's editable slots | Bare | 1 attachment | Fully fitted |
 |---|---:|---:|---:|
@@ -29,17 +34,25 @@ TaCZ has six attachment slot types, but each gun enables only a subset. The gene
 | 2 | 71.5% | 12.5% | 16.0% (2/2) |
 | 6 | 71.5% | 12.5% | 0.5% (6/6) |
 
-So a 2-slot pistol is more likely to be fully fitted than a 6-slot rifle. That is intended: a sidearm has fewer places for parts to go, so high-count rolls collapse into its maximum. For the full slot-cap table, see [Wildcard Loot odds](../pack-creators/wildcard-loot.md#odds).
+- A 2-slot pistol is more likely to be fully fitted than a 6-slot rifle.
+- This is intended: a sidearm has fewer places for parts to go, so high-count rolls collapse into its maximum.
+- For the full slot-cap table, see [Wildcard Loot odds](../pack-creators/wildcard-loot.md#odds).
 
 ## ALI and EMI odds
 
-ALI/EMI shows the chance for **one specific bare model**, such as `0.03%`. That is the 10% gate divided across every installed gun and its attachment variants. The table above answers "any gun" and "any pre-knitted gun" while ALI answers "this exact model." Installing more gun packs makes individual models rarer without changing the 10% chance of finding a gun.
+- ALI/EMI shows the chance for **one specific bare model**, such as `0.03%`.
+- That is the 10% gate divided across every installed gun and its attachment variants.
+- The table above answers "any gun" and "any pre-knitted gun" while ALI answers "this exact model."
+- Installing more gun packs makes individual models rarer without changing the 10% chance of finding a gun.
 
 ## Jury-Rigged guns
 
-Each filled slot has an independent **20%** chance to be off-spec, compounding to **36%** for 2 slots, **48.8%** for 3, **59.0%** for 4, **67.2%** for 5, and **73.8%** for 6.
-
-Jury-Rigged parts are off-whitelist attachments that stay attached to their parent gun. The part is marked in the tooltip and stays locked through reloads. The rest of the gun remains yours to customize. Off-spec parts only roll into slots the gun can actually mount, and native/integral attachments are never used as Jury-Rigged parts, so a Jury-Rigged gun always has a part you can see.
+- Each filled slot has an independent **20%** chance to be off-spec, compounding to **36%** for 2 slots, **48.8%** for 3, **59.0%** for 4, **67.2%** for 5, and **73.8%** for 6.
+- Jury-Rigged parts are off-whitelist attachments that stay attached to their parent gun.
+- The part is marked in the tooltip and stays locked through reloads.
+- The rest of the gun remains yours to customize.
+- Off-spec parts only roll into slots the gun can actually mount, and native/integral attachments are never used as Jury-Rigged parts.
+- A Jury-Rigged gun always has a part you can see.
 
 ## Practical tips
 

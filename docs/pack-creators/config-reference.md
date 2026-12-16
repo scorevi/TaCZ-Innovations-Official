@@ -1,6 +1,9 @@
 # Configuration Reference
 
-Every editable `CONFIG` value shipped with TaCZ Innovations. Defaults are the values in the v1.0.0 release build. Paths use dots for nested objects.
+Every editable `CONFIG` value shipped with TaCZ Innovations.
+
+- Defaults are the values in the v1.0.0 release build.
+- Paths use dots for nested objects.
 
 > **Note:** `writeDataPackToDisk` and the wildcard cache are advanced options. Leave them at their defaults unless you are diagnosing ALI or a dedicated-server data-pack issue.
 
@@ -197,7 +200,11 @@ elemental.effects = {
 | `attachmentFusion.maxLayers` | `32` |
 | `attachmentFusion.inheritSecondaryStats` | `true` |
 
-`attachmentFusion.maxLayers` counts stored composite modifier layers, not fusion levels. A donor composite contributes its whole layer list, so the count can exceed the fusion cap. At the layer cap, attachment + attachment fusion is rejected and the log prints the exact count; raise this value for deeper chains. `MULTIPLICATIVE` pre-composes layers into one; `CUMULATIVE` keeps them separate. Stat magnitude is still bounded by `attachmentFusion.statCeilings`.
+- `attachmentFusion.maxLayers` counts stored composite modifier layers, not fusion levels.
+- A donor composite contributes its whole layer list, so the count can exceed the fusion cap.
+- At the layer cap, attachment + attachment fusion is rejected and the log prints the exact count; raise this value for deeper chains.
+- `MULTIPLICATIVE` pre-composes layers into one; `CUMULATIVE` keeps them separate.
+- Stat magnitude is still bounded by `attachmentFusion.statCeilings`.
 
 ```js
 categoryComplexWeights = {
@@ -233,9 +240,13 @@ chamberReturnByBolt = { OPEN_BOLT: 0.00, CLOSED_BOLT: 0.06, MANUAL_ACTION: 0.10 
 }
 ```
 
-`minGrowth` is the helpful-reduction floor (`0.15` = at most 85% recoil reduction, `0.10` = at most 90% spread reduction, `0.50` = at most 50% faster ADS). `1.0` disables the floor. It applies only to composites, not to standalone native attachments.
+- `minGrowth` is the helpful-reduction floor.
+- `0.15` = at most 85% recoil reduction; `0.10` = at most 90% spread reduction; `0.50` = at most 50% faster ADS.
+- `1.0` disables the floor.
+- It applies only to composites, not to standalone native attachments.
 
-`effective_range`, `ammo_speed`, `rpm`, and `knockback` were previously uncapped; they now have composite ceilings like the other keys. `direction: 'positive'` caps increases; decrease penalties remain unclamped.
+- `effective_range`, `ammo_speed`, `rpm`, and `knockback` now have composite ceilings like the other keys.
+- `direction: 'positive'` caps increases; decrease penalties remain unclamped.
 
 ### Limits, catalysts, and modes
 
@@ -265,7 +276,10 @@ chamberReturnByBolt = { OPEN_BOLT: 0.00, CLOSED_BOLT: 0.06, MANUAL_ACTION: 0.10 
 | `itemIds.gun` | `'tacz:modern_kinetic_gun'` |
 | `itemIds.attachment` | `'tacz:attachment'` |
 
-Composite XP increases with inherited complexity: `compositeXpCost` plus a premium based on donor layer count and stat terms (`compositeTermWeight`), scaled by `compositeXpGrowth`. The final anvil cost is `limits.maxXpCost` (`39`) normally; if any mod id in `limits.anvilCostUncapMods` is loaded (default `easyanvils` and `apothic_enchanting`), it is raised to `limits.maxXpCostWithEasyAnvils` (`300`). Add other anvil-uncapper mod ids to the list if needed. Gun+gun multi-attachment transfer charges `weldXpCost` per transferred part and `multiAttachmentLayerXpCost` per stored composite layer.
+- Composite XP increases with inherited complexity: `compositeXpCost` plus a premium based on donor layer count and stat terms (`compositeTermWeight`), scaled by `compositeXpGrowth`.
+- The final anvil cost is `limits.maxXpCost` (`39`) normally.
+- If any mod id in `limits.anvilCostUncapMods` is loaded (default `easyanvils` and `apothic_enchanting`), it is raised to `limits.maxXpCostWithEasyAnvils` (`300`). Add other anvil-uncapper mod ids to the list if needed.
+- Gun+gun multi-attachment transfer charges `weldXpCost` per transferred part and `multiAttachmentLayerXpCost` per stored composite layer.
 
 ```js
 catalyst.items = {

@@ -1,6 +1,11 @@
 # Kitbashing for Pack Creators
 
-Anvil inputs consume both items and produce one output in all modes: gun+gun transfers stats/levels, gun+attachment welds, attachment+attachment composites, and catalysts raise the fusion cap.
+Anvil inputs consume both items and produce one output:
+
+- Gun+gun transfers stats and levels.
+- Gun+attachment welds.
+- Attachment+attachment composites.
+- Catalysts raise the fusion cap.
 
 Full key-by-key defaults: [Configuration Reference](config-reference.md#kitbashing).
 
@@ -41,15 +46,16 @@ Each anvil input combination is toggled independently under `CONFIG.fusionModes`
 
 ### Donor attachment welding (Mode A)
 
-Gun+gun fusion carries over donor attachments in standard slot order: `SCOPE` → `MUZZLE` → `GRIP` → `STOCK` → `LASER` → `EXTENDED_MAG`. It skips locked, occupied, hidden/disallowed, dummy, and composite `EXTENDED_MAG` parts.
-
-Multi-attachment transfer unlocks when the donor or chassis reaches Fusion `10`, or when the gun has already earned the persistent unlock (which survives later fusion). At full unlock, every eligible compatible part transfers into an open slot and keeps its full stats. Below the gate, only the first eligible part transfers unless the gun's cap is high enough for `multiAttachmentPartialFallback`, which transfers a weighted subset based on fusion progress and returns the rest. At full or partial transfer, with `ejectOverflowAttachments` enabled, overflow or unsupported parts are returned to the player inventory when the result is taken; otherwise unpicked parts are consumed. Each transferred part costs `weldXpCost`, and composite parts add `multiAttachmentLayerXpCost` per stored layer.
-
-The donor gun is consumed. Gun-level stats transfer separately from donor attachments so a transferred part is not double-counted; use Mode B if you want to keep a part on the chassis without consuming the donor gun.
-
-A Jury-Rigged or welded overflow item is salvage only: Mode B rejects it as a new weld input. See [Glossary](../glossary.md).
-
-Built-in attachment data does not automatically block a type: TaCZ also lists replaceable OEM/default parts there (for example, the AK-74M factory stock). Welds are gated by attachment type, not by the gun's item allow-list, so intentional off-whitelist welding still works.
+- Donor attachments carry over in standard slot order: `SCOPE` → `MUZZLE` → `GRIP` → `STOCK` → `LASER` → `EXTENDED_MAG`.
+- Locked, occupied, hidden/disallowed, dummy, and composite `EXTENDED_MAG` parts are skipped.
+- Multi-attachment transfer unlocks when the donor or chassis reaches Fusion `10`, or when the gun has already earned the persistent unlock (which survives later fusion).
+- At full unlock, every eligible compatible part transfers into an open slot and keeps its full stats.
+- Below the gate, only the first eligible part transfers unless the gun's cap is high enough for `multiAttachmentPartialFallback`, which transfers a weighted subset based on fusion progress and returns the rest.
+- At full or partial transfer, with `ejectOverflowAttachments` enabled, overflow or unsupported parts are returned to the player inventory when the result is taken; otherwise unpicked parts are consumed.
+- Each transferred part costs `weldXpCost`; composite parts add `multiAttachmentLayerXpCost` per stored layer.
+- The donor gun is consumed. Gun-level stats transfer separately from donor attachments so a transferred part is not double-counted; use Mode B if you want to keep a part on the chassis without consuming the donor gun.
+- A Jury-Rigged or welded overflow item is salvage only: Mode B rejects it as a new weld input. See [Glossary](../glossary.md).
+- Built-in attachment data does not automatically block a type: TaCZ also lists replaceable OEM/default parts there (for example, the AK-74M factory stock). Welds are gated by attachment type, not by the gun's item allow-list, so intentional off-whitelist welding still works.
 
 ## Catalyst configuration
 
@@ -80,12 +86,17 @@ Built-in attachment data does not automatically block a type: TaCZ also lists re
 
 ## Enchantment merge
 
-On gun+gun fusion the donor's enchantments are merged onto the output: donor-only enchantments are added, shared enchantments sum their levels, and the result is clamped to the enchantment's configured maximum. When Apothic Enchanting is installed, its per-enchantment maximum is used (e.g. Looting VIII); otherwise the vanilla cap applies. Merged enchantments save and sync normally. The anvil preview may not show them until the result is taken.
+- Donor-only enchantments are added.
+- Shared enchantments sum their levels.
+- The result is clamped to the enchantment's configured maximum.
+- With Apothic Enchanting installed, its per-enchantment maximum is used (e.g. Looting VIII); otherwise the vanilla cap applies.
+- Merged enchantments save and sync normally. The anvil preview may not show them until the result is taken.
 
 ## Abilities
 
-Abilities use **one-shot identity rolls** by default. Each ability is decided exactly once, at the first fusion that reaches its unlock level, and recorded on the item. It is never rolled again, so a fused gun can finish with none, some, or all abilities.
-
+- Abilities use **one-shot identity rolls** by default.
+- Each ability is decided exactly once, at the first fusion that reaches its unlock level, and recorded on the item.
+- It is never rolled again, so a fused gun can finish with none, some, or all abilities.
 - `abilities.rollMode`: `'identity'` (default) or `'legacy'` (old per-fusion chance accumulation).
 - Unlock gates: `smartLock.minFusionCount` `1`, `explosive.minFusionCount` `15`, `explosive.emergent.minFusionCount` `15`, `elemental.minFusionCount` `9`.
 - `abilities.maxActive` default `3`. `abilities.groups` defines conflict groups (Explosive/Elemental separate, SmartLock trajectory).
@@ -94,7 +105,8 @@ Abilities use **one-shot identity rolls** by default. Each ability is decided ex
 - Potency scales with the gun's **current** fusion level and is recalculated on every fusion (`abilities.powerScaling.perLevel` `0.05`, `maxMultiplier` `2.5`): Explosive radius/damage grow from their stored base. Elemental effect count grows with fusion level, adding one effect per `levelsPerExtraEffect` levels up to `maxEffects`; a placed effect set only gains effects as the gun levels.
 - `smartLock`: categories, mode roll, range curve, target priority, hostiles-only, native skip IDs.
 
-If the output becomes natively explosive, emulated Explosive Rounds are removed. Elemental Rounds skip incendiary effects when the gun already ignites targets natively.
+- If the output becomes natively explosive, emulated Explosive Rounds are removed.
+- Elemental Rounds skip incendiary effects when the gun already ignites targets natively.
 
 ## Compatibility notes
 
