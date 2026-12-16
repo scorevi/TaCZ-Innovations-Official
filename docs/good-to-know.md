@@ -6,8 +6,6 @@ Short answers to the questions that come up most often. These apply to both play
 
 The wildcard **10% chest gate**, the **0.5% non-gun equipment bonus** (5% inside that gate), and the **20% mob ammo check** are fixed numbers. Luck potions/attributes and Looting swords do not multiply them.
 
-A final hit with a Looting sword cannot multiply a mob ammo drop.
-
 ## Container rolls
 
 - A single container loot-table generation is **one 10% gate**.
@@ -47,21 +45,15 @@ A drop is **10%–50% of the drop ceiling** (the smaller of the ammo's stack lim
 
 ## Gunsmith Lib vs AMR (Apotheosis: Modern Ragnarok)
 
-**AMR** means **Apotheosis: Modern Ragnarok**, an Apotheosis addon that makes TaCZ guns enchantable and adds gun-specific enchantments such as Projection Magic and Perfect Block.
+**AMR** means **Apotheosis: Modern Ragnarok**, an Apotheosis addon that makes TaCZ guns enchantable and adds gun-specific enchantments such as Projection Magic and Perfect Block. Fusion abilities (Smart Lock, Explosive Rounds, Elemental Rounds) require **Gunsmith Lib 7.x**, not AMR; a pack with Gunsmith Lib but no AMR still gets every fusion ability.
 
-Fusion abilities (Smart Lock, Explosive Rounds, Elemental Rounds) require **Gunsmith Lib 7.x**. They do **not** require AMR. Without Gunsmith Lib, anvil fusion, welding, composites, catalysts, and stat progression still work, but the colored `Ability:` lines never appear.
-
-AMR is only relevant to gun enchantability, enchantment stability, and Projection Magic ammo-drop behavior. A pack with Gunsmith Lib but no AMR still gets every fusion ability.
-
-## Optional integrations: GunsmithLib, Curios, Sophisticated Backpacks
+## Optional integrations: Gunsmith Lib, Curios, Sophisticated Backpacks
 
 | Integration | What it enables | Without it |
 |---|---|---|
-| **Gunsmith Lib 7.x** | Fusion abilities: Smart Lock, Explosive Rounds, Elemental Rounds | Fusion, welding, composites, catalysts, and stats still work while ability lines never appear |
+| **Gunsmith Lib 7.x** | Fusion abilities: Smart Lock, Explosive Rounds, Elemental Rounds | Fusion, welding, composites, catalysts, and stats still work, but ability lines never appear |
 | **Curios** | Mob ammo drops scan worn Curios for carried guns and reserves | Mob drops scan only the main inventory and carried containers. Ammo fusion never counts Curios ammo either way |
 | **Sophisticated Backpacks/Storage** (or another supported carried container) | Mob ammo drops and ammo fusion scan and draw from carried backpacks and shulkers | Only the main inventory and vanilla shulkers are available |
-
-AMR is a separate compatibility module, not an inventory integration, and is not required for fusion abilities.
 
 ## Are the modules independent?
 

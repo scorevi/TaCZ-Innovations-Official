@@ -30,13 +30,13 @@ Versions up to `v0.9.2.2-beta` used root-level scripts. v1.0.0 uses the `[TaCZ I
    - `tacz_amr_compat.js`
 4. Copy the new `[TaCZ Innovations]/` folder into `kubejs/server_scripts/`.
 5. Do not keep both the old flat files and the new folder. KubeJS will load both and register duplicate handlers.
-6. Start the game with the world closed, then rejoin.
+6. Start the game, then load the world.
 
 ## What migrates automatically
 
 - Existing guns and attachments in inventories, chests, and containers.
 - Fusion count, cap, catalysts, welded parts, donor data, and composite layers.
-- Legacy `[KB]` tooltip and names: restyled once when the item is moved or the inventory updates.
+- Legacy `[KB]` tooltips and names: restyled once when the item is moved or the inventory updates.
 - Enchanted and AMR guns: enchantment compatibility is repaired automatically.
 - Wildcard cache/data: Stale caches rebuild. Old caches are read once or replaced.
 

@@ -5,15 +5,16 @@ Short definitions for the terms that show up in TaCZ Innovations tooltips, guide
 ## Anvil and fusion
 
 - **Anvil kitbashing** -> using the anvil to fuse guns, weld attachments onto a gun, or fuse two attachments. The left item is the base while the right item is the donor.
+- **Mode A / Mode B / Mode C / Mode D** -> the anvil fusion operations: gun+gun, gun+attachment, attachment+attachment, and catalyst cap increases.
 - **Chassis** -> the left-hand gun in gun+gun fusion. It is the gun that survives.
 - **Donor** -> the right-hand input. It is consumed.
 - **Fusion count** -> the gun's current level, shown as `Fusion: x/y`.
 - **Fusion cap** -> the maximum current fusion count (`y` in `Fusion: x/y`).
-- **Catalyst** -> netherite scrap/end crystal/netherite block/beacon applied at the anvil to raise a fusion cap. It is not an attachment.
+- **Catalyst** -> netherite scrap/end crystal/netherite block/beacon for guns, or netherite scrap/ingot for attachments, applied at the anvil to raise a fusion cap. It is not an attachment.
 - **Late-game multi-transfer gate** -> donor or chassis Fusion `10`, or a gun that has already earned the persistent multi-transfer unlock.
 - **Persistent multi-transfer unlock** -> once a gun reaches the multi-transfer gate, the unlock stays through later fusion even if the current count drops.
 - **Partial transfer** -> a high-cap gun below 10 can transfer a weighted subset of eligible donor attachments instead of only one.
-- **Weighted selection** -> partial transfer picks by slot priority plus stored composite layers, ties use slot order.
+- **Weighted selection** -> partial transfer picks by slot priority plus stored composite layers; ties use slot order.
 
 ## Attachment terms
 
@@ -26,7 +27,7 @@ Short definitions for the terms that show up in TaCZ Innovations tooltips, guide
 - **Occupied slot** -> the gun already has an attachment in that slot.
 - **Locked slot** -> the slot is marked locked and cannot receive a weld.
 - **Native/integral part** -> a built-in gun part that is not a normal removable attachment item.
-- **OEM/default part** -> a factory part such as the AK-74M stock. It can be replaceable, it is not automatically treated as integral.
+- **OEM/default part** -> a factory part such as the AK-74M stock. It can be replaceable; it is not automatically treated as integral.
 
 ## Welded and Jury-Rigged parts
 
@@ -41,7 +42,7 @@ Short definitions for the terms that show up in TaCZ Innovations tooltips, guide
 - **Overflow** -> donor attachments that did not fit, were unsupported, or were blocked by an occupied/locked slot.
 - **`Ejected: +N`** -> the lore count of overflow parts returned by that fusion.
 - **Returned on take** -> overflow parts are delivered to your inventory when you take the anvil result. You do not need to manage them.
-- **Consumed vs returned** -> below the gate without partial eligibility, unpicked parts are consumed. At a full or partial gate, overflow parts are returned.
+- **Consumed vs returned** -> below the gate without partial eligibility, unpicked parts are consumed. At a full or partial gate, overflow parts are returned when you take the result.
 - **Six standard slots** -> `SCOPE`, `MUZZLE`, `GRIP`, `STOCK`, `LASER`, `EXTENDED_MAG`.
 - **Extra/modded slot** -> a slot added by another mod (for example a Charm slot). It is not part of the six-slot transfer and is ignored by default.
 

@@ -14,7 +14,7 @@ TaCZ Innovations ships its optional third-party integrations as separate, self-c
 | `tacz_enchant_compat.js` | Any enchantment | Repairs stale enchantment references on enchanted items so network sync and world saves do not fail. |
 | `tacz_amr_compat.js` | Apotheosis: Modern Ragnarok (AMR) | Repairs stale AMR enchantment references on TaCZ guns promptly after item changes, on login/reload, and on a periodic pass. **Not required for fusion abilities.** |
 
-All three check for their dependency at load and log once if it is absent. None are required. Install only the ones your pack needs.
+All three check for their dependency at load and log once if it is absent. None are required; install only the ones your pack needs.
 
 > **Abilities are separate.** Smart Lock, Explosive Rounds, and Elemental Rounds require **Gunsmith Lib 7.x**, not AMR. **AMR (Apotheosis: Modern Ragnarok)** is an Apotheosis addon that makes TaCZ guns enchantable. The AMR module only affects enchantment stability and Projection Magic ammo behavior. A pack with Gunsmith Lib and no AMR still gets every fusion ability.
 
@@ -27,23 +27,15 @@ This is registry hygiene, not a bug in any one mod:
 - `tacz_enchant_compat.js` is the general guard. It detects broken enchantment references and repairs them while preserving every enchantment and level exactly. It runs on login, after a reload, and on a short timer.
 - `tacz_amr_compat.js` is the faster AMR-focused pass. It repairs a gun when its stack changes and also runs on login, reload, and a short fallback interval. It only touches TaCZ guns carrying AMR enchantments.
 
-Removing `tacz_amr_compat.js` leaves `tacz_enchant_compat.js` as the slower fallback. Removing both returns the raw platform behavior.
+Removing `tacz_amr_compat.js` leaves `tacz_enchant_compat.js` as the slower fallback; removing both returns the raw platform behavior.
 
-## Enchantment merge on fusion
+## AMR integration notes
 
-Gun+gun fusion merges the donor's enchantments onto the output: donor-only enchantments are added, shared enchantments sum their levels, and the result is clamped to the enchantment's configured maximum. When Apothic Enchanting is installed, its per-enchantment maximum is used (for example Looting VIII), otherwise the vanilla cap applies. Merged enchantments save and sync normally. The anvil preview may not show them until the result is taken. (See [Kitbashing](kitbashing.md), "Enchantment merge".)
-
-## Mob drops: Projection Magic exclusion
-
-AMR's Projection Magic recycles bullets, so a gun carrying it is self-sufficient for ammo. The mob-drop script excludes a caliber from the drop pool when **every** carried gun of that caliber has Projection Magic, controlled by `projectionMagicWeight` (default `0.0` = exclude or set above `0` to keep it at that weight multiplier). A second gun of the same caliber without Projection Magic keeps the caliber in the pool.
-
-## Confluence: Otherworld and the Fletching Table
-
-Confluence registers its own fletching-table menu and does not handle crouching. Ammo Fusion detects `confluence` in `compat.fletchingTableMenuMods`, leaves the plain right-click to Confluence, and uses **sneak + right-click**: top face = bulk, sides = single by default. Both modes stay reachable. See [Ammo Fusion](ammo-fusion.md) for the interaction and config table.
+- Gun+gun fusion merges donor enchantments and clamps them to the configured maximum, using Apotheosis's per-enchantment cap when Apothic Enchanting is present. See [Kitbashing](kitbashing.md#enchantment-merge).
+- Mob drops exclude a caliber when every carried gun of it has **Projection Magic** (`projectionMagicWeight`, default `0.0` excludes; above `0` keeps it at that weight multiplier). A second gun of the same caliber without Projection Magic keeps it in the pool.
+- Confluence's fletching-table menu is detected through `compat.fletchingTableMenuMods`, so Ammo Fusion switches to sneak + right-click; see [Ammo Fusion](ammo-fusion.md#interaction).
 
 ## Configuration surface
-
-These modules expose only toggles and diagnostics, not balance knobs:
 
 - `tacz_enchant_compat.js`: `enabled`, `repairTickInterval`, `debug`.
 - `tacz_amr_compat.js`: `enabled`, `amrNamespace`, `gunItems`, `sweepIntervalTicks`, `verbose`, `debug`.
@@ -52,6 +44,6 @@ These modules expose only toggles and diagnostics, not balance knobs:
 ## Integration notes
 
 - Pin TaCZ (and AMR, if used) versions and test before release.
-- `tacz_amr_compat.js` only helps with AMR's enchantment support. Without AMR, the module is inert.
-- Never hot-reload scripts into a live world while enchanted items are loaded, instead install with the world closed and restart.
+- `tacz_amr_compat.js` only helps with AMR's enchantment support; without AMR the module is inert.
+- Never hot-reload scripts into a live world while enchanted items are loaded; install with the world closed and restart.
 - See [Good to Know](../good-to-know.md) for common ecosystem questions.

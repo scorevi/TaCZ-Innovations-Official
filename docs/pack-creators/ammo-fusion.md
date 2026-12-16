@@ -11,13 +11,13 @@ A standalone Fletching Table station that converts surplus ammo into a chosen or
 ## Requirements
 
 - TaCZ 1.21.1 (1.2.0+) and KubeJS on NeoForge.
-- Optional: **Sophisticated Backpacks/Storage** or another supported carried container, for reserve scanning and source drawing. Without one, only the main inventory and vanilla shulkers are scanned. **Curios are not counted or drawn from** by ammo fusion. No new mods are required.
+- Optional: **Sophisticated Backpacks/Storage** or another supported carried container for reserve scanning and source drawing. Without one, only the main inventory and vanilla shulkers are scanned. **Curios are not counted or drawn from** by ammo fusion. No new mods are required.
 
 ## Interaction
 
 - Main hand = source ammo (consumed). Offhand ammo = target caliber (kept). Offhand gun = its caliber (kept). Offhand empty = auto-target.
-- Plain right-click = one small step while sneak + right-click = bulk (both configurable).
-- When a fletching-table GUI mod is loaded (see `compat.fletchingTableMenuMods`), the plain click belongs to that mod. Ammo Fusion then uses Sneak + Right-Click, with the block face selecting the mode (top = bulk, sides = single by default).
+- Plain right-click = one small step; sneak + right-click = bulk (both configurable).
+- When a fletching-table GUI mod is loaded (see `compat.fletchingTableMenuMods`), the plain click belongs to that mod. Ammo Fusion then uses sneak + right-click, with the block face selecting the mode (top = bulk, sides = single by default).
 
 ## General configuration
 
@@ -26,11 +26,13 @@ A standalone Fletching Table station that converts surplus ammo into a chosen or
 | `enabled` | `true` | Master toggle. |
 | `debug` | `false` | Verbose `[tacz_ammo_fusion]` logs, including value and loadout diagnostics. |
 | `stations.fletchingTable` | `true` | Enables the fletching-table station. |
-| `stations.fletchingTableSneakOnly` | `false` | Force Sneak + Right-Click with face-selected modes. Auto-enabled when a mod in `compat.fletchingTableMenuMods` is loaded. |
+| `stations.fletchingTableSneakOnly` | `false` | Force sneak + right-click with face-selected modes. Auto-enabled when a mod in `compat.fletchingTableMenuMods` is loaded. |
 | `compat.fletchingTableMenuMods` | `['confluence']` | Mod ids whose fletching-table GUI owns the plain right-click. Remove an id to override a false positive. |
 | `compat.fletchingTableTopFace` | `'bulk'` | Sneak-only packs: which mode the top face performs while the other faces get the opposite. `'bulk'` or `'single'`. |
 
 ## Fletching station
+
+The keys in this section and under Preview and feedback are nested under `fletching` (for example `fletching.gunAsTarget`). Economy and Value derivation keys are top-level.
 
 | Key | Default | Meaning |
 |---|---:|---|
@@ -55,7 +57,7 @@ A standalone Fletching Table station that converts surplus ammo into a chosen or
 | `previewChannel` | `'actionbar'` | `'actionbar'` live line, or `'chat'` multi-line card updated on change. |
 | `previewIntervalTicks` | `10` | Preview refresh cadence. |
 | `previewReassertTicks` | `40` | Keep-alive re-send of an unchanged action-bar line. |
-| `previewSuppressTicks` | `100` | Quiet period after a fusion result. |
+| `previewSuppressTicks` | `100` | Quiet period after a fusion result before the preview resumes. |
 | `previewChatCooldownTicks` | `40` | Minimum gap between chat preview cards. |
 | `fuseResultChannel` | `'chat'` | Where the `Fused …` result is shown: `'actionbar'`, `'chat'`, or `'both'`. |
 | `feedback` / `sound` | `true` | Action-bar messages and pickup sound. |
@@ -68,15 +70,10 @@ A standalone Fletching Table station that converts surplus ammo into a chosen or
 | `minRatio` | `0.01` | Reject conversions whose true ratio is below this, never inflated. |
 | `maxRatio` | `50` | Upper ratio clamp. |
 | `minOutput` / `minConsume` | `1` | Minimum step size. |
-
-## Category rules
-
-| Key | Default | Meaning |
-|---|---:|---|
 | `forbidTargetGroups` | `[]` | Hard-ban these target groups. |
+| `defaultTargetMultiplier` | `1` | Fallback for unknown groups. |
 | `targetGroupMultipliers` | explosives `0.25`, alternative_proj `0.3`, lc_specialized `0.5`, special `0.3` | Extra target penalty (`1` = none, `0` = effectively banned). |
 | `targetGroupPatternMultipliers` | explosive/grenade/ordnance/launcher `0.25`, rocket `0.2`, special `0.3` | Substring fallback for custom group ids. |
-| `defaultTargetMultiplier` | `1` | Fallback for unknown groups. |
 
 ## Value derivation
 
@@ -86,10 +83,10 @@ A standalone Fletching Table station that converts surplus ammo into a chosen or
 | `materialWeightDefault` | `1` | Weight for unknown materials. |
 | `nominalStack` / `minValue` | `60` / `0.05` | Heuristic scale and floor for recipe-less ammo. |
 | `categoryBaseValue` | pistol `1`, smg `1.2`, rifle `2`, dmr `3`, mg `3`, shotgun `1.5`, sniper `6`, rpg `24`, special `8` | Heuristic base per category. |
-| `valueOverrides` | `{}` | Pin per-round values which wins over recipes and heuristics. |
+| `valueOverrides` | `{}` | Pin per-round values which win over recipes and heuristics. |
 | `categoryOverrides` | `{}` | Force a category for an ammo id. |
 | `excludeAmmoIds` / `excludeAmmoNames` | `[]` | Hard-exclude ammo by id or case-insensitive display-name substring. |
-| `allowHeuristicAmmo` | `true` | Allow recipe-less ammo to convert while `false` limits conversion to recipe-priced or overridden ammo. |
+| `allowHeuristicAmmo` | `true` | Allow recipe-less ammo to convert; `false` limits conversion to recipe-priced or overridden ammo. |
 
 Default `materialWeights` (tag paths, not namespaced ids):
 
@@ -110,7 +107,6 @@ Weights apply across namespaces, so `forge:` and `c:` tags are priced the same.
 
 - An ammo's per-round value comes from the pack's own `tacz:gun_smith_table_crafting` ammo recipes. When several recipes produce it, the cheapest wins.
 - Ammo without a resolvable recipe uses the category/stack heuristic unless `allowHeuristicAmmo` is off. `valueOverrides` always wins.
-- Because tags are matched namespace-agnostically, packs using `forge:` or `c:` tags price the same.
 
 ## Auto-target selection
 
@@ -126,35 +122,23 @@ Weights apply across namespaces, so `forge:` and `c:` tags are priced the same.
 
 ## Balance guidance
 
-- `loadoutTargetMags` sets how much auto mode wants. `6` is a full loadout's worth.
+- `loadoutTargetMags` sets how much auto mode wants; `6` is a full loadout's worth.
 - Lower `loadoutExcludeBelowMultiplier` to let specials into auto-targeting, or leave it at `0.75` to keep them manual.
-- `loss` is the main dial. `0.15` is a fair default, raise it for scarcity.
-- Material-ammo such as Octarium should usually stay a crafting currency. exclude it with `excludeAmmoNames: ['octarium']`.
+- `loss` is the main dial; `0.15` is a fair default, raise it for scarcity.
+- Material ammo such as Octarium should usually stay a crafting currency; exclude it with `excludeAmmoNames: ['octarium']`.
 - On large packs, raise `previewIntervalTicks` or set `livePreview: false`. `scanBackpacksAndCurios` adds scanning and drawing cost.
 
 ## Compatibility and integration
 
-- Vanilla fletching-table right-clicks are handled by Ammo Fusion. A mod that opens its own fletching-table GUI is detected via `compat.fletchingTableMenuMods` (`confluence` by default). Ammo Fusion then leaves plain right-click to that mod and uses Sneak + Right-Click, with the block face selecting the mode (top = bulk, sides = single by default. Both modes stay reachable).
-- Confluence's fletching-table menu does not handle crouching, so the sneak gesture is conflict-free.
+- Fletching-table GUI mods are detected via `compat.fletchingTableMenuMods`; the face modes are covered in the Interaction section above.
 - Add other mod ids to `compat.fletchingTableMenuMods` if they open their own fletching-table GUI. Set `stations.fletchingTableSneakOnly: true` when automatic detection is not possible.
 - Set `compat.fletchingTableTopFace: 'single'` to make the top face single and the sides bulk.
-- To disable the automatic switch, remove the mod id from `compat.fletchingTableMenuMods`.
 - Works alongside kitbash, wildcard loot, and mob drops independently.
-- Optional **Sophisticated Backpacks/Storage** or another supported carried container provides reserve scanning and source drawing. Curios are not counted or drawn from by ammo fusion (mob drops do scan Curios separately). Without carried containers, only the main inventory and vanilla shulkers are scanned.
-
-## Good to know
-
-- The conversion is always value-lossy. `ratio` never exceeds the true value ratio.
-- Plain right-click is one step. Sneak + right-click is bulk. With Confluence or another detected GUI mod, the plain click opens that mod's menu and sneak + **top face** = bulk, **sides** = single.
-- Only the main-hand interaction is consumed while offhand right-click is ignored.
-- Curios are not counted or drawn from by ammo fusion. Carried backpacks/shulkers are.
-- TaCZ ammo boxes count as stock but are not drawn from.
-- Auto-targeting skips the source caliber, steep/forbidden groups, excluded ammo, and calibers whose only carried guns are infinite-reload.
-- Overstocked backpack ammo counts at full value and can correctly make auto mode report "no target". Use explicit offhand targeting to convert surplus.
+- Optional **Sophisticated Backpacks/Storage** or another supported carried container provides reserve scanning and source drawing. See [Compatibility](compatibility.md) for module-level integration details.
 
 ## Troubleshooting
 
-- **No preview:** the main hand must hold TaCZ ammo and the crosshair must be on a fletching table within reach.
+- **No preview:** the main hand must hold TaCZ ammo and the crosshair must be on a Fletching Table within reach.
 - **"No target":** no carried caliber is below its reserve target (a full backpack does this on purpose), or the candidate is excluded, steep, or infinite-reload only. Use an explicit offhand target to convert surplus.
 - **Container detection:** enable `debug: true` to check whether backpack/shulker ammo is found and drawn from.
 - **Odd rates:** check the debug output, then pin a value with `valueOverrides` or exclude the ammo.
