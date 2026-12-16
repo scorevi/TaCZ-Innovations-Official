@@ -37,11 +37,11 @@ This is intended, not a bug. A sidearm has fewer places to put parts, so its hig
 
 Each filled slot has an independent **20%** chance to roll an off-spec part. That compounds to **36%** for 2 slots, **48.8%** for 3, **59.0%** for 4, **67.2%** for 5, and **73.8%** for 6.
 
-Off-spec parts are locked on the gun. The wildcard loot generator adds the gold **`(Jury-Rigged)`** suffix once to the generated gun name; it is not added to individual attachments or welded parts. Welded parts stay identified by the `[KB]` `Welded:` lore line. They are an early unusual setup; full customization comes from crafted frames or Anvil kitbashing.
+Off-spec parts are locked on the gun. The wildcard loot generator adds the gold **`(Jury-Rigged)`** suffix once to the generated gun name. It is not added to individual attachments or welded parts. Welded parts stay identified by the `[KB]` `Welded:` lore line. They are an early unusual setup so full customization comes from crafted frames or Anvil kitbashing.
 
 ## Mob ammo needs a carried gun, not a hotbar slot
 
-Guns **anywhere in your inventory** count. Hotbar calibers are weighted **8×** while not overstocked (`heldGunWeightMultiplier 4×` × `hotbarPriority 2×`; **3×** when stocked) because they are the active loadout. A Looting sword on the final hit does not multiply the drop, and a caliber can stop dropping if every carried gun of it is self-sustaining or has AMR Projection Magic.
+Guns **anywhere in your inventory** count. Hotbar calibers are weighted **8×** while not overstocked (`heldGunWeightMultiplier 4×` × `hotbarPriority 2×`, **3×** when stocked) because they are the active loadout. A Looting sword on the final hit does not multiply the drop, and a caliber can stop dropping if every carried gun of it is self-sustaining or has AMR Projection Magic.
 
 A drop is **10%–50% of the drop ceiling** (the smaller of the ammo's stack limit and `maxAmmo × maxDropMags`, with a per-magazine floor). Recipe cost changes how often expensive calibers are chosen, not the stack size.
 
@@ -57,8 +57,8 @@ AMR is only relevant to gun enchantability, enchantment stability, and Projectio
 
 | Integration | What it enables | Without it |
 |---|---|---|
-| **Gunsmith Lib 7.x** | Fusion abilities: Smart Lock, Explosive Rounds, Elemental Rounds | Fusion, welding, composites, catalysts, and stats still work; ability lines never appear |
-| **Curios** | Mob ammo drops scan worn Curios for carried guns and reserves | Mob drops scan only the main inventory and carried containers; ammo fusion never counts Curios ammo either way |
+| **Gunsmith Lib 7.x** | Fusion abilities: Smart Lock, Explosive Rounds, Elemental Rounds | Fusion, welding, composites, catalysts, and stats still work while ability lines never appear |
+| **Curios** | Mob ammo drops scan worn Curios for carried guns and reserves | Mob drops scan only the main inventory and carried containers. Ammo fusion never counts Curios ammo either way |
 | **Sophisticated Backpacks/Storage** (or another supported carried container) | Mob ammo drops and ammo fusion scan and draw from carried backpacks and shulkers | Only the main inventory and vanilla shulkers are available |
 
 AMR is a separate compatibility module, not an inventory integration, and is not required for fusion abilities.
@@ -67,13 +67,13 @@ AMR is a separate compatibility module, not an inventory integration, and is not
 
 Yes. The four main gameplay modules are separate and can be installed individually:
 
-- `tacz_wildcard_loot.js` — independent wildcard loot.
-- `tacz_mob_ammo_drops.js` — independent mob ammo drops.
-- `tacz_ammo_fusion.js` — independent Fletching Table ammo fusion.
-- `tacz_kitbash_fusion.js` — Anvil fusion, welding, composites, catalysts, and abilities.
-- `tacz_compats/*` — optional compatibility modules; install only what your pack needs.
+- `tacz_wildcard_loot.js` -> independent wildcard loot.
+- `tacz_mob_ammo_drops.js` -> independent mob ammo drops.
+- `tacz_ammo_fusion.js` -> independent Fletching Table ammo fusion.
+- `tacz_kitbash_fusion.js` -> Anvil fusion, welding, composites, catalysts, and abilities.
+- `tacz_compats/*` -> optional compatibility modules. Install only what your pack needs.
 
-Each module has its own config. Changing one module's balance values does not silently change another module's behavior; configure each module separately.
+Each module has its own config. Changing one module's balance values does not silently change another module's behavior. Configure each module separately.
 
 ## First launch and `kubejs/data`
 
