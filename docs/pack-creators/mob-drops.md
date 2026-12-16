@@ -2,8 +2,6 @@
 
 File: `tacz_mob_ammo_drops.js`
 
-Each hostile kill credited to a player has a fixed **20%** chance to drop 10%-50% of a size ceiling for one carried caliber, weighted toward low reserves and hotbar guns.
-
 Full key-by-key defaults: [Configuration Reference](config-reference.md#mob-ammo-drops).
 
 ## What it does
