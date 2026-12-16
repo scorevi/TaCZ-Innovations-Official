@@ -2,8 +2,6 @@
 
 Mob Ammo Drops keeps you fighting by making hostile mobs drop ammo for the guns you actually carry and it favors the calibers in your hotbar, not the spares buried in a backpack.
 
-**The one-sentence rule:** each hostile kill credited to you has a **20%** chance to drop ammo for one of your carried calibers while guns on the hotbar are weighted higher, and the amount scales with how empty that caliber is.
-
 ## When it triggers
 
 - A hostile mob dies.
