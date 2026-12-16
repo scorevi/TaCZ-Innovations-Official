@@ -1,4 +1,4 @@
-# Wildcard Loot for Players
+# Wildcard loot for players
 
 Wildcard Loot adds TaCZ guns and attachments to normal structure containers. No new blocks, items, or loot tables are required.
 
