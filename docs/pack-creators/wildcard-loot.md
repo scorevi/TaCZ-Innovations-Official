@@ -2,8 +2,6 @@
 
 File: `tacz_wildcard_loot.js`
 
-**The one-sentence rule:** each matching container generation has a fixed **10%** chance to include a wildcard gun, then the gun is picked by type weight and its attachment count is rolled and clamped to its editable slots.
-
 Full key-by-key defaults: [Configuration Reference](config-reference.md#wildcard-loot).
 
 ## What it does
@@ -17,7 +15,7 @@ Injects randomized TaCZ guns, attachments, spare ammo, and rare Jury-Rigged part
 | `chestDropChance` | `0.10` | Chance per container loot-table generation |
 | `lootTablePathFilters` | chest/barrel/crate/shulker prefixes | Paths eligible for injection |
 | `autoReloadForLateGunPacks` | `true` | Retry after TaCZ gun packs load after data generation |
-| `maxAutoReloadAttempts` | `1` | Reload budget per launch; only runs while no player is connected |
+| `maxAutoReloadAttempts` | `1` | Reload budget per launch and only runs while no player is connected |
 | `startupPollIntervalTicks` | `20` | Wait between startup readiness checks |
 | `startupReloadDelayTicks` | `20` | Delay before an automatic reload after a failed check |
 | `reloadFirstWorldOnce` | `true` | One-time reload when a fresh world first loads with a stale cache |
@@ -32,7 +30,7 @@ Injects randomized TaCZ guns, attachments, spare ammo, and rare Jury-Rigged part
 | `nonGunWeight` | `3` | Relative weight of each non-gun item in the bonus pool |
 | `scaleGunWeightByTier` | `true` | Applies category weights |
 | `defaultGunTypeWeight` | `5` | Fallback for unknown gun categories |
-| `writeDataPackToDisk` | `'auto'` | Write generated loot files to `kubejs/data`; `'auto'` = when Advanced Loot Info is installed |
+| `writeDataPackToDisk` | `'auto'` | Write generated loot files to `kubejs/data` and `'auto'` = when Advanced Loot Info is installed |
 
 Supporting tables:
 
@@ -43,9 +41,9 @@ Supporting tables:
 
 ## Odds
 
-The 10% gate is per matching container generation. When it passes, the gun pool is rolled by type weight, then the attachment count is rolled from `0–6` and clamped to the gun's editable slots. Rolls above the slot cap collapse into the maximum.
+The 10% gate is per matching container generation. When it passes, the gun pool is rolled by type weight, then the attachment count is rolled from `0-6` and clamped to the gun's editable slots. Rolls above the slot cap collapse into the maximum.
 
-Universal slot-cap fold table (share of that gun's rolls; multiply by 10% for the per-container chance):
+Universal slot-cap fold table (share of that gun's rolls, multiplied by 10% for the per-container chance):
 
 | Max editable slots | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---:|---:|---:|---:|---:|---:|---:|
