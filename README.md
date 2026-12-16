@@ -7,7 +7,7 @@
 What started as a **personal** mod of mine, now a highly modular bundle of mods for **Minecraft NeoForge 1.21.1** and **TaCZ 1.2.0+**, exclusively made for **single-player** only. 
 
 ## Why I've built this 
-The sole reason why I made these mods is because I've been long wanted to explore untapped, a bit unconventional capabilities of TaCZ that can be adapted anywhere with various gunpacks, wherein it actually improves the gun and attachment stats natively without going onto extremes or traditional crafting recipes, **giving each weapon its own identity** and avoiding that generic feeling, something the mainstream addons existing in the modding platforms are lacking. Although, you can have the progressive feeling back by levering a switch in the config.
+The sole reason why I made these mods is because I've been long wanted to explore untapped, a bit unconventional capabilities of TaCZ that can be adapted anywhere with various gunpacks, wherein it actually improves the gun and attachment stats natively without going onto extremes or traditional crafting recipes, **giving each weapon its own identity** and avoiding that generic feeling, something the mainstream addons existing in the modding platforms are currently lacking. With this, you will have the progressive feel just like any major mod out there. 
 
 Also stay tuned for new features and bug fixes via the Discussions section.
 
@@ -38,7 +38,7 @@ NOTICE: The configurations' baselines are balanced around TaCZ's default gun pac
   * If you have AMR (Apotheosis Modern Ragnarok) mod, it already comes with Gunsmith Lib 7.0.1 so no further installation required.
  
 > [!IMPORTANT]
-> This addon does not **depend** on the [TaCZ JS](https://www.curseforge.com/minecraft/mc-mods/tacz-js) mod, no references are mentioned.
+> No external dependencies since TaCZ currently doesn't natively support KubeJS integration. This addon does not **depend** on the [TaCZ JS](https://www.curseforge.com/minecraft/mc-mods/tacz-js) mod, no references are mentioned.
 
 ## Compatibility
 
@@ -57,7 +57,7 @@ NOTICE: The configurations' baselines are balanced around TaCZ's default gun pac
 ## Install
 
 1. **Download** the latest release from the right sidebar on this page.
-2. **Extract and merge** the contents directly into your instance's **`kubejs/`** folder (so `server_scripts/`, `client_scripts/`, etc. sit directly inside `kubejs/`).
+2. **Extract and merge** the contents directly into your instance's **`kubejs/`** folder.
    * *Optional:* Remove the script files for any module you do not want to use.
 3. **Restart** your game or run **`/reload`** in-game to load the scripts.
 
