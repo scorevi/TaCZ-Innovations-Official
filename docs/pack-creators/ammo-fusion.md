@@ -16,8 +16,8 @@ A standalone Fletching Table station that converts surplus ammo into a chosen or
 ## Interaction
 
 - Main hand = source ammo (consumed). Offhand ammo = target caliber (kept). Offhand gun = its caliber (kept). Offhand empty = auto-target.
-- Plain right-click = one small step; sneak + right-click = bulk (both configurable).
-- When a fletching-table GUI mod is loaded (see `compat.fletchingTableMenuMods`), the plain click belongs to that mod; Ammo Fusion then uses Sneak + Right-Click, with the block face selecting the mode (top = bulk, sides = single by default).
+- Plain right-click = one small step while sneak + right-click = bulk (both configurable).
+- When a fletching-table GUI mod is loaded (see `compat.fletchingTableMenuMods`), the plain click belongs to that mod. Ammo Fusion then uses Sneak + Right-Click, with the block face selecting the mode (top = bulk, sides = single by default).
 
 ## General configuration
 
@@ -28,7 +28,7 @@ A standalone Fletching Table station that converts surplus ammo into a chosen or
 | `stations.fletchingTable` | `true` | Enables the fletching-table station. |
 | `stations.fletchingTableSneakOnly` | `false` | Force Sneak + Right-Click with face-selected modes. Auto-enabled when a mod in `compat.fletchingTableMenuMods` is loaded. |
 | `compat.fletchingTableMenuMods` | `['confluence']` | Mod ids whose fletching-table GUI owns the plain right-click. Remove an id to override a false positive. |
-| `compat.fletchingTableTopFace` | `'bulk'` | Sneak-only packs: which mode the top face performs; the other faces get the opposite. `'bulk'` or `'single'`. |
+| `compat.fletchingTableTopFace` | `'bulk'` | Sneak-only packs: which mode the top face performs while the other faces get the opposite. `'bulk'` or `'single'`. |
 
 ## Fletching station
 
@@ -40,7 +40,7 @@ A standalone Fletching Table station that converts surplus ammo into a chosen or
 | `loadoutExcludeBelowMultiplier` | `0.75` | Auto-targeting skips groups whose target multiplier is below this (specials stay opt-in). |
 | `ignoreInfiniteReloadGuns` | `true` | Auto-targeting skips calibers whose only carried guns are infinite-reload. |
 | `scanBackpacksAndCurios` | `true` | Count and draw from backpacks/shulkers carried in the inventory. Curio slots are worn gear and are never counted (the key name is retained for config compatibility). |
-| `sneakSelectsBulk` | `true` | Normal packs: sneak = bulk, plain = single; set `false` to invert. Sneak-only packs ignore this and use the block face (`compat.fletchingTableTopFace`). |
+| `sneakSelectsBulk` | `true` | Normal packs: sneak = bulk, plain = single. Set `false` to invert. Sneak-only packs ignore this and use the block face (`compat.fletchingTableTopFace`). |
 | `allowSingle` / `allowBulk` | `true` | Enable each mode. |
 | `singleAmount` | `1` | Intended output per single step (the smallest value-honest step is used). |
 | `maxOutPerClick` | `64` | Per-output-stack ceiling. |
@@ -64,8 +64,8 @@ A standalone Fletching Table station that converts surplus ammo into a chosen or
 
 | Key | Default | Meaning |
 |---|---:|---|
-| `loss` | `0.15` | Value burned per conversion (clamped to 0.05–0.9). |
-| `minRatio` | `0.01` | Reject conversions whose true ratio is below this; never inflated. |
+| `loss` | `0.15` | Value burned per conversion (clamped to 0.05-0.9). |
+| `minRatio` | `0.01` | Reject conversions whose true ratio is below this, never inflated. |
 | `maxRatio` | `50` | Upper ratio clamp. |
 | `minOutput` / `minConsume` | `1` | Minimum step size. |
 
@@ -86,10 +86,10 @@ A standalone Fletching Table station that converts surplus ammo into a chosen or
 | `materialWeightDefault` | `1` | Weight for unknown materials. |
 | `nominalStack` / `minValue` | `60` / `0.05` | Heuristic scale and floor for recipe-less ammo. |
 | `categoryBaseValue` | pistol `1`, smg `1.2`, rifle `2`, dmr `3`, mg `3`, shotgun `1.5`, sniper `6`, rpg `24`, special `8` | Heuristic base per category. |
-| `valueOverrides` | `{}` | Pin per-round values; wins over recipes and heuristics. |
+| `valueOverrides` | `{}` | Pin per-round values which wins over recipes and heuristics. |
 | `categoryOverrides` | `{}` | Force a category for an ammo id. |
 | `excludeAmmoIds` / `excludeAmmoNames` | `[]` | Hard-exclude ammo by id or case-insensitive display-name substring. |
-| `allowHeuristicAmmo` | `true` | Allow recipe-less ammo to convert; `false` limits conversion to recipe-priced or overridden ammo. |
+| `allowHeuristicAmmo` | `true` | Allow recipe-less ammo to convert while `false` limits conversion to recipe-priced or overridden ammo. |
 
 Default `materialWeights` (tag paths, not namespaced ids):
 
@@ -108,7 +108,7 @@ Weights apply across namespaces, so `forge:` and `c:` tags are priced the same.
 
 ## How values are chosen
 
-- An ammo's per-round value comes from the pack's own `tacz:gun_smith_table_crafting` ammo recipes; when several recipes produce it, the cheapest wins.
+- An ammo's per-round value comes from the pack's own `tacz:gun_smith_table_crafting` ammo recipes. When several recipes produce it, the cheapest wins.
 - Ammo without a resolvable recipe uses the category/stack heuristic unless `allowHeuristicAmmo` is off. `valueOverrides` always wins.
 - Because tags are matched namespace-agnostically, packs using `forge:` or `c:` tags price the same.
 
@@ -116,27 +116,27 @@ Weights apply across namespaces, so `forge:` and `c:` tags are priced the same.
 
 - Offhand ammo takes priority, then offhand gun, then auto-targeting.
 - Auto skips the source caliber, excluded ammo, heuristic ammo when disabled, steep groups below `loadoutExcludeBelowMultiplier`, and calibers whose only carried guns are infinite-reload. A creative all-type ammo box disables auto-targeting entirely.
-- If no caliber is below target, the preview shows the offhand hint. That is expected, not a detection failure. Overstacked backpack ammo counts fully toward reserve and can suppress auto-targeting by design; use explicit offhand targeting to convert surplus.
+- If no caliber is below target, the preview shows the offhand hint. That is expected, not a detection failure. Overstacked backpack ammo counts fully toward reserve and can suppress auto-targeting by design. Use explicit offhand targeting to convert surplus.
 
 ## Reserve scope
 
 - Demand counts the main inventory, carried containers, TaCZ ammo boxes, and dummy ammo.
-- Drawing uses the main inventory and carried containers; TaCZ ammo boxes are not drawn from, and Curio slots are never counted or drawn from.
+- Drawing uses the main inventory and carried containers. TaCZ ammo boxes are not drawn from, and Curio slots are never counted or drawn from.
 - Overstacked (stack-upgrade) backpack ammo counts at full count, so it can mark a caliber as stocked and suppress auto-targeting for it.
 
 ## Balance guidance
 
-- `loadoutTargetMags` sets how much auto mode wants; `6` is a full loadout's worth.
+- `loadoutTargetMags` sets how much auto mode wants. `6` is a full loadout's worth.
 - Lower `loadoutExcludeBelowMultiplier` to let specials into auto-targeting, or leave it at `0.75` to keep them manual.
-- `loss` is the main dial; `0.15` is a fair default, raise it for scarcity.
-- Material-ammo such as Octarium should usually stay a crafting currency; exclude it with `excludeAmmoNames: ['octarium']`.
-- On large packs, raise `previewIntervalTicks` or set `livePreview: false`; `scanBackpacksAndCurios` adds scanning and drawing cost.
+- `loss` is the main dial. `0.15` is a fair default, raise it for scarcity.
+- Material-ammo such as Octarium should usually stay a crafting currency. exclude it with `excludeAmmoNames: ['octarium']`.
+- On large packs, raise `previewIntervalTicks` or set `livePreview: false`. `scanBackpacksAndCurios` adds scanning and drawing cost.
 
 ## Compatibility and integration
 
-- Vanilla fletching-table right-clicks are handled by Ammo Fusion. A mod that opens its own fletching-table GUI is detected via `compat.fletchingTableMenuMods` (`confluence` by default); Ammo Fusion then leaves plain right-click to that mod and uses Sneak + Right-Click, with the block face selecting the mode (top = bulk, sides = single by default; both modes stay reachable).
+- Vanilla fletching-table right-clicks are handled by Ammo Fusion. A mod that opens its own fletching-table GUI is detected via `compat.fletchingTableMenuMods` (`confluence` by default). Ammo Fusion then leaves plain right-click to that mod and uses Sneak + Right-Click, with the block face selecting the mode (top = bulk, sides = single by default. Both modes stay reachable).
 - Confluence's fletching-table menu does not handle crouching, so the sneak gesture is conflict-free.
-- Add other mod ids to `compat.fletchingTableMenuMods` if they open their own fletching-table GUI; set `stations.fletchingTableSneakOnly: true` when automatic detection is not possible.
+- Add other mod ids to `compat.fletchingTableMenuMods` if they open their own fletching-table GUI. Set `stations.fletchingTableSneakOnly: true` when automatic detection is not possible.
 - Set `compat.fletchingTableTopFace: 'single'` to make the top face single and the sides bulk.
 - To disable the automatic switch, remove the mod id from `compat.fletchingTableMenuMods`.
 - Works alongside kitbash, wildcard loot, and mob drops independently.
@@ -144,13 +144,13 @@ Weights apply across namespaces, so `forge:` and `c:` tags are priced the same.
 
 ## Good to know
 
-- The conversion is always value-lossy; `ratio` never exceeds the true value ratio.
-- Plain right-click is one step; sneak + right-click is bulk. With Confluence or another detected GUI mod, the plain click opens that mod's menu and sneak + **top face** = bulk, **sides** = single.
-- Only the main-hand interaction is consumed; offhand right-click is ignored.
+- The conversion is always value-lossy. `ratio` never exceeds the true value ratio.
+- Plain right-click is one step. Sneak + right-click is bulk. With Confluence or another detected GUI mod, the plain click opens that mod's menu and sneak + **top face** = bulk, **sides** = single.
+- Only the main-hand interaction is consumed while offhand right-click is ignored.
 - Curios are not counted or drawn from by ammo fusion. Carried backpacks/shulkers are.
 - TaCZ ammo boxes count as stock but are not drawn from.
 - Auto-targeting skips the source caliber, steep/forbidden groups, excluded ammo, and calibers whose only carried guns are infinite-reload.
-- Overstocked backpack ammo counts at full value and can correctly make auto mode report "no target"; use explicit offhand targeting to convert surplus.
+- Overstocked backpack ammo counts at full value and can correctly make auto mode report "no target". Use explicit offhand targeting to convert surplus.
 
 ## Troubleshooting
 
