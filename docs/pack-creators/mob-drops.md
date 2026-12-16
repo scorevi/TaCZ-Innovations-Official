@@ -1,4 +1,4 @@
-# Mob Ammo Drops for Pack Creators
+# Mob ammo drops for pack creators
 
 File: `tacz_mob_ammo_drops.js`
 
@@ -58,7 +58,7 @@ Full key-by-key defaults: [Configuration Reference](config-reference.md#mob-ammo
 - Raise `maxDropsPerKill` above `2` only if you want more than two calibers per kill; it raises total income per kill.
 - `nonRoundMagToStackRatio` is a safety net for magazine-count weapons. Keep `10` unless a pack has legitimate belts that exceed it.
 - Keep `selfSustainingWeight` at `0` to avoid flooding players who already have self-sustaining guns.
-- Backpack and Curios scanning makes drops feel smart but adds scanning cost.
+- Backpack and Curios scanning uses inventory contents to choose drops but adds scanning cost.
 
 ## Integration notes
 
