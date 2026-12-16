@@ -9,8 +9,8 @@ Back up the world before upgrading. The addon migrates item data, but it cannot 
 | `v0.9.2.2-beta` | **Primary supported path** |
 | `v0.9.x` | Supported, best-effort |
 | `v0.8.x` | Supported, best-effort |
-| `v0.7.x` | Best-effort; older cache and tooltip formats are rebuilt |
-| `v0.6.x` | **Not guaranteed**; no reliable migration baseline |
+| `v0.7.x` | Best-effort. Older cache and tooltip formats are rebuilt |
+| `v0.6.x` | **Not guaranteed**. No reliable migration baseline |
 
 If you are on `v0.6.x`, upgrade through `v0.8`/`v0.9` first, or start a fresh world. Test on a copy and report the exact item if something fails.
 
@@ -38,7 +38,7 @@ Versions up to `v0.9.2.2-beta` used root-level scripts. v1.0.0 uses the `[TaCZ I
 - Fusion count, cap, catalysts, welded parts, donor data, and composite layers.
 - Legacy `[KB]` tooltip and names: restyled once when the item is moved or the inventory updates.
 - Enchanted and AMR guns: enchantment compatibility is repaired automatically.
-- Wildcard cache/data: stale caches rebuild; old caches are read once or replaced.
+- Wildcard cache/data: Stale caches rebuild. Old caches are read once or replaced.
 
 No world reset is required.
 
@@ -47,12 +47,12 @@ No world reset is required.
 - Do not run `/reload` while enchanted guns are loaded. Install with the world closed and restart.
 - If you use the old flat layout, removing the old TACZ scripts is mandatory.
 - `TaczCharm` adds a `CHARM` slot that is not part of the kitbash six-slot transfer.
-- `TaCZ Fixes` requires the separate `tacz_charms` mod; TaczCharm is not that dependency.
+- `TaCZ Fixes` from its GitHub repo requires the separate `tacz_charms` mod. TaczCharm is not that dependency.
 - Multiplayer/dedicated servers are not supported in v1.0.0.
 
 ## Verify after upgrading
 
-- Load a legacy fused gun and open its tooltip; the tooltip should restyle once without duplicates.
+- Load a legacy fused gun and open its tooltip. The tooltip should restyle once without duplicates.
 - Fuse a legacy enchanted gun with the donor that previously caused a disconnect.
 - Save, quit, rejoin, and move a legacy gun through a chest/container.
 - Check `latest.log` for:
