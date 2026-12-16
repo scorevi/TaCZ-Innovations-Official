@@ -2,8 +2,6 @@
 
 File: `tacz_ammo_fusion.js`
 
-**The one-sentence rule:** convert source ammo into a chosen/needed caliber at a lossy, recipe-derived ratio; every operation floors output and ceils consumption so value can never be created.
-
 Full key-by-key defaults: [Configuration Reference](config-reference.md#ammo-fusion).
 
 ## What it does
