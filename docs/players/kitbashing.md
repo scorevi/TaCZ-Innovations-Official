@@ -2,8 +2,6 @@
 
 Kitbashing turns the anvil into a gun workshop. Put compatible items in the two input slots and take the result.
 
-**The one-sentence rule:** the left item is the base, the right item is the donor, both are consumed, and the output gains stats, levels, or an attachment based on the inputs.
-
 ## At a glance
 
 | Thing | Default |
