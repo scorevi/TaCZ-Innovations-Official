@@ -74,7 +74,7 @@ Universal slot-cap fold table (share of that gun's rolls, multiplied by 10% for 
 
 ## Balance guidance
 
-- Keep `chestDropChance` low for exploration packs; the `0.10` default deliberately keeps gunsmith crafting the primary path to gear. `0.05–0.15` is a sensible range.
+- Keep `chestDropChance` low for exploration packs. The `0.10` default keeps gunsmith crafting the primary path to gear. `0.05–0.15` is a sensible range.
 - Raise attachment counts for military/loot-heavy packs, but keep fully kitted guns rare.
 - Off-spec parts are thematic; lower `offSpecChancePerSlot` if they should be trophies. They only roll into slots the gun can actually mount; native/integral attachments are never used.
 - Use `excludedLootTables` to keep special progression containers clean.
@@ -83,7 +83,7 @@ Universal slot-cap fold table (share of that gun's rolls, multiplied by 10% for 
 ## Cache and reload
 
 - Late-loading TaCZ packs can trigger an automatic startup reload; a healthy launch does not reload. Set `autoReloadForLateGunPacks: false` to manage reloads manually.
-- On a fresh install or when gun packs, config, or loot tables change, the cache rebuilds automatically and may schedule the one-time first-world reload. Disable `reloadFirstWorldOnce` if a live reload mid-session is undesirable.
+- On a fresh install or when gun packs, config, or loot tables change, the cache rebuilds automatically. It may schedule the one-time first-world reload. Disable `reloadFirstWorldOnce` if a live reload mid-session is undesirable.
 - Delete `kubejs/config/tacz_wildcard_loot_cache.json` to force a full regeneration. Set `debug: true` for diagnostic logging.
 - If no guns appear, confirm TaCZ gun data is loaded, then check path filters and `latest.log` for errors.
 - Shared loot questions (Luck/Looting, container rolls, ALI odds) are covered in [Good to Know](../good-to-know.md).
