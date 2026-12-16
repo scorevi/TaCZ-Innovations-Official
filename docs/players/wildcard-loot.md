@@ -2,8 +2,6 @@
 
 Wildcard Loot adds TaCZ guns and attachments to normal structure containers. No new blocks, items, or loot tables are required.
 
-**Basic rule:** Each matching container loot-table generation has a **10%** chance to include a wildcard gun. If it does, the gun is picked from every installed gun pack, then an attachment count is rolled.
-
 ## Where it works
 
 - Chests, barrels, crates, and shulker boxes in structure loot tables
