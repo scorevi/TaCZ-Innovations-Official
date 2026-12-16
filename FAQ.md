@@ -29,20 +29,24 @@ Q: Can you add 'x' feature or add a compat?
 A: NO, unless it is viable and innovative, and of course in-demand. For compats, goes the same thing. And of course it really depends on how busy I am in the real world.
 
 ---------------------------------
-Q: World bugged out or item isn't outputting, glitching or has weird UI bugs on the guns
+Q: World bugged out, item isn't outputting, or gun UI/models are glitching
 
-A: **Refer to the documentation docs about welding and kitbashing docs before opening an issue unless your logs show KubeJS errors.** 
+A: Check the welding and kitbashing documentation before opening an issue, unless your logs show KubeJS errors.
 
-About the guns' attachment models glitching out in the gun/s, that's normal and expected if you welded a non-native, unsupported attachment to the gun. 
+Glitching attachment models are normal and expected when you weld a non-native or unsupported attachment onto a gun.
 
-And all sorts of issues about gunpacks themselves that causes errors even without this addon, I'm off-limits, report them to their respective author/s. I only provide the foundation.
+Issues caused by gunpacks themselves (errors that still occur without this addon) are outside the scope of this project—report those to the respective gunpack authors. This addon only provides the foundation.
 
----------------------------------
-Q: Will it **conflict** with 'x' mod?
+---
 
-A: No since it isn't a Java mod. If it conflicts with a pack's KubeJS script or another addon mod/s for TaCZ, be warned I may not provide support for that.
+Q: Will it conflict with 'x' mod?
 
----------------------------------
-Q: When will you **update** this addon?
+A: Generally no, since this is a KubeJS addon rather than a Java mod. However, conflicts can still happen with a pack's KubeJS scripts, other TaCZ addons, or untested third-party extensions (such as extra *Apotheosis* addons) that modify the same item data or mechanics. Support is not provided for those conflicts.
 
-A: Refer to this thread for updates: [https://github.com/scorevi/TaCZ-Innovations-Official/discussions](https://github.com/scorevi/TaCZ-Innovations-Official/discussions/1)
+---
+
+Q: When will you update this addon?
+
+A: Check the pinned thread for roadmap and update announcements:
+https://github.com/scorevi/TaCZ-Innovations-Official/discussions
+
