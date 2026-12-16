@@ -8,7 +8,7 @@ TaCZ Innovations ships a few small compatibility modules next to the main script
 - None of them add or change gameplay.
 - You can install all, some, or none.
 
-## Compat Module Functionalities
+## Compat module functions
 
 | Module | What it fixes |
 |---|---|
@@ -56,4 +56,4 @@ TaCZ Innovations ships a few small compatibility modules next to the main script
 
 - Keep the modules in the `tacz_compats/` subfolder of the `[TaCZ Innovations]` pack folder, alongside the main scripts.
 - They load independently, so removing one never breaks the others or the main gameplay scripts.
-- For more ecosystem answers, see [Good to Know](../good-to-know.md).
+- For more answers, see [Good to Know](../good-to-know.md).
