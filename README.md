@@ -4,7 +4,7 @@
 
 **An addon containing unconventional QoL mods for Timeless and Classics Zero (TaCZ), powered by KubeJS.**
 
-What started as a **personal** mod of mine, now a highly modular bundle of mods for **Minecraft NeoForge 1.21.1** and **TaCZ 1.2.0+**, exclusively made for **single-player** only. 
+What started as a **personal** mod of mine, now a highly modular bundle of mods for **Minecraft NeoForge 1.21.1** and **TaCZ 1.2.0+**, exclusively made for **single-player / LAN** only. 
 
 ## Why I've built this 
 The sole reason why I made these mods is because I've been long wanted to explore untapped, a bit unconventional capabilities of TaCZ that can be adapted anywhere with various gunpacks, wherein it actually improves the gun and attachment stats natively without going onto extremes or traditional crafting recipes, **giving each weapon its own identity** and avoiding that generic feeling, something the mainstream addons existing in the modding platforms are currently lacking. With this, you will have the progressive feel just like any major mod out there. 
