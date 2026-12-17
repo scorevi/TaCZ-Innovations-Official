@@ -62,7 +62,7 @@ Short definitions for the terms that show up in TaCZ Innovations tooltips, guide
 - **Apothic Enchanting** -> Apotheosis-family module that also removes the vanilla anvil cost cap.
 - **Easy Anvils** -> optional anvil uncapper, with this it raises the allowed cost cap to 300.
 - **TaczCharm** -> adds a `CHARM` slot. It is not part of this addon's six-slot transfer.
-- **TaCZ Fixes** -> a separate mod in its GitHub repo that requires `tacz_charms`. TaczCharm is not that dependency.
+- **TaCZ Fixes** -> an extension library for TaCZ.
 - **Safety bound** -> a per-module guard that prevents extreme or unsafe config values.
 - **Clamp / revert / refuse** -> the three config-safety actions: bound a number, restore a baseline, or disable only the unsafe feature/module.
 
