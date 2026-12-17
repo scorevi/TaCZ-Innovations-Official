@@ -47,7 +47,6 @@ No world reset is required.
 - Do not run `/reload` while enchanted guns are loaded. Install with the world closed and restart.
 - If you use the old flat layout, removing the old TACZ scripts is mandatory.
 - `TaczCharm` adds a `CHARM` slot that is not part of the kitbash six-slot transfer.
-- `TaCZ Fixes` from its GitHub repo requires the separate `tacz_charms` mod. TaczCharm is not that dependency.
 - Multiplayer/dedicated servers are not supported in v1.0.0.
 
 ## Verify after upgrading
