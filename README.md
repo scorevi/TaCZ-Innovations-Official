@@ -94,7 +94,9 @@ Copyright (c) 2026-2027 SP SCOREVI. All rights reserved. See [LICENSE.md](LICENS
 
 ## AI Usage Disclosure
 
-AI tools were used in a light-to-moderate capacity for these:
+The original concept, system design, and all core logic were written **manually**. AI tools were used in a light-to-moderate capacity strictly for the following tasks:
+
 * **Boilerplate code and configuration structure:** Generating boilerplate patterns and laying out editable `CONFIG` blocks.
 * **Release packaging scripts:** Automating comment stripping and zip packaging for public builds. Ugh, just like assembling a damn thing.
 * **English documentation:** Editing grammar and phrasing in `README.md` and `docs/` as a non-native English speaker (I'm from SE Asia, so expect some inconsistent grammar).
+
