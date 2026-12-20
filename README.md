@@ -9,7 +9,7 @@ Now available on **[CurseForge](https://www.curseforge.com/minecraft/customizati
 What started as a **personal** mod of mine, now a highly modular bundle of mods for **Minecraft NeoForge 1.21.1** and **TaCZ 1.2.0+**, exclusively made for **single-player / LAN** only. 
 
 ## Why I've built this 
-The sole reason why I made these mods is because I've long wanted to explore the true untapped, a bit unconventional and full-potential capabilities of TaCZ that can be adapted anywhere with various gunpacks, wherein it actually improves the gun and attachment stats nativelyas well as **giving each weapon its own identity** and give something the mainstream addons existing in the modding platforms are currently lacking.
+The sole reason why I made these mods is because I've long wanted to explore the true untapped, a bit unconventional and full-potential capabilities of TaCZ that can be adapted anywhere with various gunpacks, wherein it actually improves the gun and attachment stats natively as well as **giving each weapon its own identity** and give something the mainstream addons existing in the modding platforms are currently lacking.
 
 ## Project's Core Principles
 - **Modularity:** Every system works as an independent piece rather than a single rigid package. Loot generation, ammo drops, weapon kitbashing, and ammo conversion each handle a clear role and stay configurable, so players and pack makers can tune balance to fit any world while optional companion features remain cleanly separated from the core modules.
