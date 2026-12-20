@@ -14,7 +14,7 @@ A: Already available on CurseForge. Meanwhile for Modrinth, I'll upload it when 
 ---------------------------------
 Q: Can you **port** this as a Java mod or do a backport?
 
-A: Not feasible and will **never** do so as it'll break the addon's **modularity** and for backports, no. Only recent and later versions are strictly supported. For multiplayer though, not at the moment.
+A: Eventually but no guarantee for a port since it might break the addon's **modularity**. And for backports, no. Only recent and later versions are strictly supported. For multiplayer though, not at the moment.
 
 ---------------------------------
 Q: Do you have discord server? Where do I send bug reports, compats or feature ideas?
