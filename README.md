@@ -11,16 +11,16 @@ What started as a **personal** mod of mine, now a highly modular bundle of mods 
 ## Why I've built this 
 The sole reason why I made these mods is because I've long wanted to explore the true untapped, a bit unconventional and full-potential capabilities of TaCZ that can be adapted anywhere with various gunpacks, wherein it actually improves the gun and attachment stats natively as well as **giving each weapon its own identity** and give something the mainstream addons existing in the modding platforms are currently lacking.
 
-## Project's Core Principles
-- **Modularity:** Every system works as an independent piece rather than a single rigid package. Loot generation, ammo drops, weapon kitbashing, and ammo conversion each handle a clear role and stay configurable, so players and pack makers can tune balance to fit any world while optional companion features remain cleanly separated from the core modules.
+## Core Concepts Behind the Project
+- **Modularity:** All systems work as individual entities rather than a monolithic package. Each loot generation, ammo drop, weapon kit bashing, and ammo conversion does its job and stays configurable, players and pack creators have full control to adjust the balance to the particular world. Any optional companionship system remains modular to the main modules.
 
-- **Agnostic-driven:** Everything is built to adapt to what is actually installed instead of relying on fixed weapon lists, specific pack names, or guesswork from folder naming. By reading live guns, attachments, and container tables directly from the loaded game, the addon fits everything from barebones setups to large custom weapon collections without needing manual patches for every pack.
+- **Agnostic-driven:** All systems are made to be adaptable to whatever is currently installed, not based on hard-coded list of weapons, pack names, or folder naming guesses. The addon reads live guns, attachments and containers tables from current game. The addon will work with minimal setups as well as with large custom-made arsenal without any need for individual pack patching
 
+- **Reliability and integrity:** Fully constructed using only those features that TaCZ offers natively, leaving intact all aspects of base mod mechanics and animations. Stat limits prevent over-upgrades from turning each gun into something else, and random loot chances don't take into account any additional luck and modifiers. Existing loot is guaranteed safe for further updates, and in case some optional part is not available, only that part gets disabled while everything else keeps working.
 
-- **Reliability and Integrity:** Built strictly within what TaCZ officially supports, leaving the base mod's core behavior and animations untouched. Stat limits keep upgrades from erasing each weapon's identity, and loot odds ignore external luck and drop modifiers so configured rates stay predictable. Existing items remain protected across updates, and if an optional piece is unavailable, only that extra feature turns off while the rest of the addon continues running normally.
+- **Experience-driven:** The addon emphasizes the way the experience feels through the first hours and throughout the whole game, rather than adding additional options like crafting, recipe restrictions, or stat overgearing. Loot will remain interesting, every gun will retain unique characteristics and tradeoffs, and nobody will dictate how should you play the game. The addon is backed up by clear documentation to ensure the understanding of every mechanic.
 
-
-- **Experience-Oriented:** Focused on how a playthrough actually feels from the first hour through the late game, rather than stacking extra menus, rigid crafting recipes, or endless stat inflation. Loot stays worth inspecting, every weapon keeps its own history and trade-offs, and nothing dictates how you have to play—supported by plain-language documentation so every mechanic stays easy to understand without technical manuals.
+- **Innovative design:** This project is dedicated to the implementation of innovative solutions, rather than just another addon with familiar features like crafting tables and standard loot. Instead of that, the addon introduces new possibilities in native ways for TaCZ.
 
 ## Features
 
