@@ -4,14 +4,23 @@
 
 **An addon containing unconventional QoL mods for Timeless and Classics Zero (TaCZ), powered by KubeJS.**
 
+Now available on **[CurseForge](https://www.curseforge.com/minecraft/customization/tacz-innovations)**! 
+
 What started as a **personal** mod of mine, now a highly modular bundle of mods for **Minecraft NeoForge 1.21.1** and **TaCZ 1.2.0+**, exclusively made for **single-player / LAN** only. 
 
 ## Why I've built this 
-The sole reason why I made these mods is because I've been long wanted to explore untapped, a bit unconventional capabilities of TaCZ that can be adapted anywhere with various gunpacks, wherein it actually improves the gun and attachment stats natively without going onto extremes or traditional crafting recipes, **giving each weapon its own identity** and avoiding that generic feeling, something the mainstream addons existing in the modding platforms are currently lacking. With this, you will have the progressive feel just like any major mod out there. 
+The sole reason why I made these mods is because I've long wanted to explore the true untapped, a bit unconventional and full-potential capabilities of TaCZ that can be adapted anywhere with various gunpacks, wherein it actually improves the gun and attachment stats nativelyas well as **giving each weapon its own identity** and give something the mainstream addons existing in the modding platforms are currently lacking.
 
-Also stay tuned for new features and bug fixes via the Discussions section.
+## Project's Core Principles
+- **Modularity:** Every system works as an independent piece rather than a single rigid package. Loot generation, ammo drops, weapon kitbashing, and ammo conversion each handle a clear role and stay configurable, so players and pack makers can tune balance to fit any world while optional companion features remain cleanly separated from the core modules.
 
-Now available on **[CurseForge](https://www.curseforge.com/minecraft/customization/tacz-innovations)**! 
+- **Agnostic-driven:** Everything is built to adapt to what is actually installed instead of relying on fixed weapon lists, specific pack names, or guesswork from folder naming. By reading live guns, attachments, and container tables directly from the loaded game, the addon fits everything from barebones setups to large custom weapon collections without needing manual patches for every pack.
+
+
+- **Reliability and Integrity:** Built strictly within what TaCZ officially supports, leaving the base mod's core behavior and animations untouched. Stat limits keep upgrades from erasing each weapon's identity, and loot odds ignore external luck and drop modifiers so configured rates stay predictable. Existing items remain protected across updates, and if an optional piece is unavailable, only that extra feature turns off while the rest of the addon continues running normally.
+
+
+- **Experience-Oriented:** Focused on how a playthrough actually feels from the first hour through the late game, rather than stacking extra menus, rigid crafting recipes, or endless stat inflation. Loot stays worth inspecting, every weapon keeps its own history and trade-offs, and nothing dictates how you have to play—supported by plain-language documentation so every mechanic stays easy to understand without technical manuals.
 
 ## Features
 
@@ -69,10 +78,10 @@ NOTICE: The configurations' baselines are balanced around TaCZ's default gun pac
 - [Screenshots of Features](img/readme.md)
 
 ## Support and FAQ
+Stay tuned for new features and bug fixes via the Discussions section.
 
-Use the GitHub issue tracker:
-
-**https://github.com/scorevi/TaCZ-Innovations-Official/issues**
+For bug reports, feature requests and compatibilities, you are hereby directed:
+Use the GitHub issue tracker: **https://github.com/scorevi/TaCZ-Innovations-Official/issues**
 
 Include **Minecraft**, **NeoForge**, **KubeJS**, **TaCZ**, and **Gunsmith Lib** versions, your gun pack/addon list, the relevant `latest.log` section, the **specific module/s you're having issue with** and reproduction steps.
 
