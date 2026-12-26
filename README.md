@@ -1,6 +1,6 @@
 # TaCZ Innovations
 
-<p align="center"><img width="574" height="350" alt="th_b" src="https://github.com/user-attachments/assets/41627499-9068-47b8-ab4f-23d92bda477f" /></p>
+<p align="center"><img alt="th_b" src="https://i.ibb.co/j9jmzNyQ/th-b.png" /></p>
 
 **An addon containing unconventional QoL mods for Timeless and Classics Zero (TaCZ), powered by KubeJS.**
 
