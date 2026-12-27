@@ -34,7 +34,7 @@ The sole reason why I made these mods is because I've long wanted to explore the
 
 For v1.0.0 and below - The configurations' baselines are balanced around TaCZ's default gun pack and config. So barebones and no 3rd-party gun packs.
 
-For post-v1.0.0 version updates, the baselines are balanced around multiple, various gunpacks (pre-1.2.0/1.20.1) installed from CurseForge and their latest configurations in extensive playtesting. The addon **scales seamlessly** whether you remove or add more gunpacks.
+For post-v1.0.0 version updates, the baselines are balanced around multiple, various gunpacks (pre-1.2.0/1.20.1) installed from CurseForge and their latest configurations in extensive playtesting and used the TaCZ's built-in gunpack compat conversion tool. The addon **scales seamlessly** whether you remove or add more gunpacks.
 
 ## Requirements
 
