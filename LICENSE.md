@@ -6,7 +6,7 @@
 
 ### 1. Personal Use
 
-You are granted a **personal, non-exclusive, non-transferable license** to download, install, and run this addon for personal gameplay. You may modify the documented configuration files for your own local use.
+You are granted a **personal, non-exclusive, non-transferable license** to download, install, and use the scripts for non-commercial use. You may modify the documented configuration files for your own local use.
 
 ### 2. Modpack Inclusion
 
