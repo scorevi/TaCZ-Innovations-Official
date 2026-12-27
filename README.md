@@ -30,7 +30,8 @@ The sole reason why I made these mods is because I've long wanted to explore the
   - **[CORE] Weapon Progression:** catalysts, donor-level inheritance, level-scaled stats, and one-shot ability identity rolls. Give every weapon its own unique identity.
 - **[MODULE] Ammo Fusion:** converts surplus ammo into a chosen or currently-needed caliber at a lossy, recipe-derived rate via the Fletching Table.
 
-NOTICE: The configurations' baselines are balanced around TaCZ's default gun pack and config. So barebones and no 3rd-party gun packs. Though I tested these on other small to large modpacks like ATM and TNP LL8.
+NOTICE: For v1.0.0 and below --> The configurations' baselines are balanced around TaCZ's default gun pack and config. So barebones and no 3rd-party gun packs.
+For post-v1.0.0 version updates, the baselines are balanced with multiple various gunpacks (pre-1.2.0) installed from CurseForge and their latest configurations. The addon scales seamlessly whether you remove or add more gunpacks.
 
 ## Requirements
 
