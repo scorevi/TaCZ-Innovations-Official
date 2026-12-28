@@ -2,7 +2,7 @@
 
 Wildcard Loot adds TaCZ guns, attachments, spare ammo, and rare off-spec parts to normal structure containers. No new blocks or items are required.
 
-**The one-sentence rule:** each matching container roll has a **10%** chance to include a wildcard gun (plus a possible loose attachment and spare magazines); most containers still hold normal loot.
+**The one-sentence rule:** each matching container roll has a **10%** chance to include a wildcard gun (plus a possible loose attachment and spare magazines). Most containers still hold normal loot.
 
 ## Where it works
 
@@ -29,24 +29,24 @@ Bare guns are the most common result (50% of passed rolls). Fully kitted six-att
 
 Wildcard guns carry a permanent tier marker (created by the required KB Helper companion):
 
-- **Unfused (`UF-...`)** — most chest guns. They have a small bonus baked into damage, armor pierce, headshot damage, pierce, and bullet speed (default 2–5% of the gun's own base stats). They fuse normally and keep their UF origin.
-- **Pre-Fused (`PF-...`)** — rare (about 1.5%) guns with stronger baked stats (default 6–12%) and at least one attachment. PF guns start at fusion level 1 with cap 3 and can be raised to cap 7 using dragon heads. They accept UF or unmarked donors, while UF and unmarked guns follow the strict donor rules described in the [Kitbashing guide](kitbashing.md).
+- **Unfused (`UF-...`)** --> most chest guns. They have a small bonus baked into damage, armor pierce, headshot damage, pierce, and bullet speed (default 2–5% of the gun's own base stats). They fuse normally and keep their UF origin.
+- **Pre-Fused (`PF-...`)** --> rare (about 1.5%) guns with stronger baked stats (default 6–12%) and at least one attachment. PF guns start at fusion level 1 with cap 3 and can be raised to cap 7 using dragon heads. They accept UF or unmarked donors, while UF and unmarked guns follow the strict donor rules described in the [Kitbashing guide](kitbashing.md).
 
-The companion mod is required; existing tiered guns remain recognized after companion updates.
+The companion mod is required. Existing tiered guns remain recognized after companion updates.
 
 ## Attachment tiers (A-UF / A-PF)
 
 Loose attachments from the attachment pool use their own separate tier markers:
 
-- **A-UF (`A-UF-...`)** — the common tiered attachment; fuses with other A-UF attachments. Base cap 2, max 7, 32 stored layers.
-- **A-PF (`A-PF-...`)** — rare (about 1.5%); starts at level 1; fuses with A-UF or unmarked attachments (never another A-PF); base cap 2, max 4, 16 stored layers; two dragon-head upgrades.
-- **Unmarked** — crafted and older attachments; fuse with other unmarked attachments.
+- **A-UF (`A-UF-...`)** --> the common tiered attachment. Fuses with other A-UF attachments. Base cap 2, max 7, 32 stored layers.
+- **A-PF (`A-PF-...`)** --> rare (about 1.5%). starts at level 1. Fuses with A-UF or unmarked attachments (never another A-PF). Base cap 2, max 4, 16 stored layers. Two dragon-head upgrades.
+- **Unmarked** --> crafted and older attachments. Fuse with other unmarked attachments.
 
-Tiered attachments have a small baked bonus: A-UF improves helpful modifiers by 5–10% and softens harmful penalties by the same percentage; A-PF does the same at 20–35%. Numeric special effects (explosion, movement speed, recoil push) are also improved; boolean specials are unchanged. Attachments with no numeric modifiers are never tiered. Fresh loot shows `A-UF Baked:` / `A-PF Baked:` and a serial badge prefix in the item title.
+Tiered attachments have a small baked bonus: A-UF improves helpful modifiers by 5–10% and softens harmful penalties by the same percentage. A-PF does the same at 20–35%. Numeric special effects (explosion, movement speed, recoil push) are also improved. Boolean specials are unchanged. Attachments with no numeric modifiers are never tiered. Fresh loot shows `A-UF Baked:` / `A-PF Baked:` and a serial badge prefix in the item title.
 
 ## Why some sidearms look more "fully kitted"
 
-TaCZ has six attachment slot types, but each gun enables only a subset. The generator rolls a count from 0 to 6 (defaults: 0 `50%`, 1 `20%`, 2 `15%`, 3 `7.5%`, 4 `5%`, 5 `2%`, 6 `0.5%`) and clamps it to the gun's actual editable slots; rolls above the slot cap fold into the maximum. A 1-slot pistol ends up fully fitted 50% of the time when rolled, while a 6-slot rifle is fully fitted only 0.5% of the time. This is intended.
+TaCZ has six attachment slot types, but each gun enables only a subset. The generator rolls a count from 0 to 6 (defaults: 0 `50%`, 1 `20%`, 2 `15%`, 3 `7.5%`, 4 `5%`, 5 `2%`, 6 `0.5%`) and clamps it to the gun's actual editable slots. Rolls above the slot cap fold into the maximum. A 1-slot pistol ends up fully fitted 50% of the time when rolled, while a 6-slot rifle is fully fitted only 0.5% of the time. This is intended.
 
 ## ALI and EMI odds
 
@@ -60,7 +60,7 @@ Each filled slot has an independent 20% chance to roll an off-spec locked part (
 
 - A single container gets one 10% roll. A double chest whose halves generate separately gets two rolls (about 19% for at least one gun). Lootr generates an independent first-open roll per player.
 - The loose attachment pool is a second independent roll inside the same 10% gate (default 50% chance, so about 5% of eligible containers overall) and only appears alongside a wildcard gun.
-- On first install or after changing gun packs/tier settings, loot tables are generated for the **next** launch. Close the world and restart once after installing; do not use `/reload` with enchanted guns loaded.
+- On first install or after changing gun packs/tier settings, loot tables are generated for the **next** launch. Close the world and restart once after installing. Do not use `/reload` with enchanted guns loaded.
 - The required companion mod injects containers live, so new containers in the current session are ready right away without a mid-session reload.
 
 ## Practical tips
@@ -70,5 +70,5 @@ Each filled slot has an independent 20% chance to roll an off-spec locked part (
 - Inspect unusual guns before scrapping: attachments and Jury-Rigged parts can make them valuable.
 - On a UF gun, fuse UF donors to build stats while keeping its baked bonus.
 - PF guns are strong long-term projects: raise their cap with dragon heads.
-- Tiered loot uses the companion mod; crafted and older attachments remain unmarked.
+- Tiered loot uses the companion mod. Crafted and older attachments remain unmarked.
 - Shared loot questions (Luck/Looting, ALI odds) are covered in [Good to Know](../good-to-know.md).
