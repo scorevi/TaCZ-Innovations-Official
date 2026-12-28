@@ -5,7 +5,7 @@ Every editable `CONFIG` value shipped with TaCZ Innovations.
 - Defaults are the values in the v2.0.0 release build.
 - Paths use dots for nested objects.
 - Kitbashing, wildcard loot, loot tiers, and abilities are configured in the `CONFIG` block in `tacz_core.js`. The standalone modules keep their own config blocks (`tacz_mob_ammo_drops.js`, `tacz_ammo_fusion.js`, `tacz_compats/tacz_ali_compat.js`).
-- The required **KB Helper companion mod** (`tacz_innovations_kbhelper`, contract API v1, latest `0.2.31`) owns gun-tier settings (`unfusedGuns` / `prefusedGuns`) and capacity/handling/magazine caps through its own server settings screen/config file; those values are read live and mirrored for fallback. Missing/outdated companion disables the scripts with one clear log error.
+- The required **KB Helper companion mod** (`tacz_innovations_kbhelper`, contract API v1, latest `0.2.31`) owns gun-tier settings (`unfusedGuns` / `prefusedGuns`) and capacity/handling/magazine caps through its own server settings screen/config file. those values are read live and mirrored for fallback. Missing/outdated companion disables the scripts with one clear log error.
 
 > **Note:** `writeDataPackToDisk` and the wildcard cache are advanced options. Leave them at their defaults unless you are diagnosing ALI or a dedicated-server data-pack issue. The companion's Debug > Rebuild Wildcard Loot tool is single-player/integrated-server only.
 
@@ -20,7 +20,7 @@ Where: the `CONFIG` block in `tacz_core.js`.
 | `enabled` | `true` | Master switch. |
 | `serialSalt` | `'tacz_kitbash_v1'` | Salt used in generated serial numbers. |
 | `lorePrefix` | `'[KB] '` | Prefix for the generated tooltip block. |
-| `maxLoreLines` | `20` | Tooltip line cap; ability and hint lines are kept when trimming. |
+| `maxLoreLines` | `20` | Tooltip line cap. Ability and hint lines are kept when trimming. |
 | `loreDetail` | `'compact'` | Compact summary or `full` detailed breakdown. |
 | `loreVersion` | `14` | Tooltip format version. |
 | `migrateLegacyNames` | `true` | Migrates old kitbash names. |
@@ -42,7 +42,7 @@ Where: the `CONFIG` block in `tacz_core.js`.
 | Key | Default | Meaning |
 |---|---:|---|
 | `history.enabled` / `history.limit` | `true` / `64` | Build history on/off and max stored events. |
-| `history.tooltipLines` / `history.chatPageSize` | `2` / `8` | Recent events in full tooltips; events per chat page. |
+| `history.tooltipLines` / `history.chatPageSize` | `2` / `8` | Recent events in full tooltips. Events per chat page. |
 | `history.recursiveDepth` / `history.childEntriesMax` | `1` / `3` | Donor event snapshot depth and cap. |
 | `history.compactDeltaTokens` | `3` | Stat tokens shown per event in compact display. |
 | `history.inspect.enabled` | `true` | Enable the anvil build-record gesture. |
@@ -74,7 +74,7 @@ Where: the `CONFIG` block in `tacz_core.js`.
 | `gunFusion.ejectOverflowAttachments` | `true` | Return overflow/unsupported donor parts when the result is taken. |
 | `gunFusion.levelScaledStatCap` | `true` | Scales stat ceilings with fusion level. |
 | `gunFusion.curveBaseCapShare` | `0.60` | Early-cap vs overall progress mixture. |
-| `gunFusion.statCurveExponent` | `0.70` | Stat growth curve; below 1 grows faster early. |
+| `gunFusion.statCurveExponent` | `0.70` | Stat growth curve. Below 1 grows faster early. |
 | `gunFusion.guaranteedStatShare` | `0.30` | Share of remaining headroom gained per fusion. |
 | `gunFusion.immutableStatReductions.*` | reload `0.35`, bolt `0.30`, sprint `0.35`, draw `0.30` | Companion timing reduction caps (`0..0.9`). |
 
@@ -232,8 +232,8 @@ elemental.effects = {
 
 - `attachmentFusion.maxLayers` counts stored composite modifier layers, not fusion levels.
 - A donor composite contributes its whole layer list, so the count can exceed the fusion cap.
-- At the layer cap, attachment + attachment fusion is rejected and the log prints the exact count; raise this value for deeper chains.
-- `MULTIPLICATIVE` pre-composes layers into one; `CUMULATIVE` keeps them separate.
+- At the layer cap, attachment + attachment fusion is rejected and the log prints the exact count. raise this value for deeper chains.
+- `MULTIPLICATIVE` pre-composes layers into one. `CUMULATIVE` keeps them separate.
 - Stat magnitude is still bounded by `attachmentFusion.statCeilings`.
 
 ```js
@@ -282,13 +282,13 @@ chamberReturnByBolt = { OPEN_BOLT: 0.00, CLOSED_BOLT: 0.06, MANUAL_ACTION: 0.10 
 ```
 
 - `minGrowth` is the helpful-reduction floor and can apply in both directions for composite stats.
-- `minGrowth 0.10` = at most 90% recoil reduction; `0.05` = at most 95% spread reduction; `0.25` = at most 75% faster ADS; RPM `minGrowth 0.5` = cannot drop below half effective base.
+- `minGrowth 0.10` = at most 90% recoil reduction. `0.05` = at most 95% spread reduction. `0.25` = at most 75% faster ADS. RPM `minGrowth 0.5` = cannot drop below half effective base.
 - `attachmentFusion.rpmMinRatio` provides an additional RPM floor check (`1` disables).
 - `attachmentFusion.inaccuracyZeroAddendThreshold` treats extreme zeroing values (e.g. `-4096`) as an exact zero-inaccuracy lock (`0` disables).
 - `1.0` disables a floor.
 - Floors apply only to composites, not to standalone native attachments.
-- `direction: 'positive'` caps increases; decrease penalties remain unclamped unless otherwise noted.
-- `attachmentFusion.magazineCapacityPercentPerTier` / `magazineCapacityPercentCap` / `magazineCapacityMinFloor` tune hybrid magazine capacity through the companion; `0` cap defers to the companion config.
+- `direction: 'positive'` caps increases. Decrease penalties remain unclamped unless otherwise noted.
+- `attachmentFusion.magazineCapacityPercentPerTier` / `magazineCapacityPercentCap` / `magazineCapacityMinFloor` tune hybrid magazine capacity through the companion. `0` cap defers to the companion config.
 
 ### Limits, catalysts, and modes
 
@@ -320,12 +320,12 @@ chamberReturnByBolt = { OPEN_BOLT: 0.00, CLOSED_BOLT: 0.06, MANUAL_ACTION: 0.10 
 | `itemIds.gun` | `'tacz:modern_kinetic_gun'` |
 | `itemIds.attachment` | `'tacz:attachment'` |
 
-- `fusionModes.attachmentUpgrade` enables in-place upgrades of locked/welded mounted parts; natively supported parts are redirected to refit.
+- `fusionModes.attachmentUpgrade` enables in-place upgrades of locked/welded mounted parts. Natively supported parts are redirected to refit.
 - Composite XP increases with inherited complexity: `compositeXpCost` plus a premium based on donor layer count and stat terms (`compositeTermWeight`), scaled by `compositeXpGrowth`.
 - The final anvil cost is `limits.maxXpCost` (`39`) normally.
 - If any mod id in `limits.anvilCostUncapMods` is loaded (default `easyanvils` and `apothic_enchanting`), it is raised to `limits.maxXpCostWithEasyAnvils` (`300`). Add other anvil-uncapper mod ids to the list if needed.
 - Gun+gun multi-attachment transfer charges `weldXpCost` per transferred part and `multiAttachmentLayerXpCost` per stored composite layer.
-- Dragon heads are the special catalyst for PF guns (up to cap 7) and A-PF attachments (up to cap 4); see the Loot tiers section.
+- Dragon heads are the special catalyst for PF guns (up to cap 7) and A-PF attachments (up to cap 4). See the Loot tiers section.
 
 ```js
 catalyst.items = {
@@ -368,10 +368,10 @@ File: `tacz_core.js` (`CONFIG.wildcard`).
 
 | Key | Default | Meaning |
 |---|---|---:|
-| `wildcard.writeDataPackToDisk` | `'auto'` | Controls whether generated loot files are written to `kubejs/data`. `'auto'` = when Advanced Loot Info is installed; `true`/`false` force on/off. |
-| `wildcard.chestDropChance` | `0.10` | Gate per matching container loot-table generation; `0` disables all wildcard loot. |
+| `wildcard.writeDataPackToDisk` | `'auto'` | Controls whether generated loot files are written to `kubejs/data`. `'auto'` = when Advanced Loot Info is installed. `true`/`false` force on/off. |
+| `wildcard.chestDropChance` | `0.10` | Gate per matching container loot-table generation. `0` disables all wildcard loot. |
 | `wildcard.attachmentPoolChance` | `0.5` | Loose-attachment roll chance inside the container gate (requires `chestDropChance > 0`). |
-| `wildcard.rareAttachmentWeight` | `0.025` | Relative weight of built-in/uncraftable attachments in the loose pool (`1` = craftable; `0` removes them). |
+| `wildcard.rareAttachmentWeight` | `0.025` | Relative weight of built-in/uncraftable attachments in the loose pool (`1` = craftable. `0` removes them). |
 | `wildcard.excludeUntranslatedAttachments` | `false` | Opt-in: skip attachments whose display name key has no translation. |
 | `wildcard.excludeMissingTextureAttachments` | `false` | Opt-in: skip attachments whose client slot icon/display definition is missing. |
 | `wildcard.lootTablePathFilters` | `['chests/','chest/','barrels/','barrel/','crates/','crate/','shulkers/','shulker/','shulker_box/','shulker_boxes/']` | Container path prefixes (fallback when companion scanning is unavailable). |
@@ -459,7 +459,7 @@ File: `tacz_mob_ammo_drops.js`.
 | `stockedReserveMags` | `12.0` | Stocked threshold in magazines. |
 | `stockedReserveStacks` | `1.5` | Stocked threshold in stacks (larger wins). |
 | `stockedWeightMultiplier` | `0.2` | Stocked penalty. |
-| `hotbarPriority` | `2.0` | Additional hotbar multiplier; combined total is 8× not stocked / 3× stocked. |
+| `hotbarPriority` | `2.0` | Additional hotbar multiplier. Combined total is 8× not stocked / 3× stocked. |
 | `generalPoolFallback` | `false` | Non-gun kills use a general pool. |
 | `craftCostBalancer` | `true` | Scales drop rate by recipe cost. |
 | `craftCostReference` | `2.0` | Per-round value treated as normal. |
@@ -477,15 +477,15 @@ File: `tacz_ammo_fusion.js` (requires the matching KB Helper companion contract 
 | `enabled` | `true` | Master switch. |
 | `debug` | `false` | Verbose ammo fusion logging. |
 | `stations.fletchingTable` | `true` | Enables the Fletching Table station. |
-| `stations.fletchingTableSneakOnly` | `false` | Always require sneak; auto-enabled by a GUI mod. |
+| `stations.fletchingTableSneakOnly` | `false` | Always require sneak. Auto-enabled by a GUI mod. |
 | `compat.fletchingTableMenuMods` | `['confluence']` | Mods that own the plain right-click. |
-| `compat.fletchingTableTopFace` | `'bulk'` | Top face is bulk; sides are single. |
+| `compat.fletchingTableTopFace` | `'bulk'` | Top face is bulk. Sides are single. |
 | `fletching.gunAsTarget` | `true` | Offhand gun selects its caliber. |
 | `fletching.loadoutTargeting` | `true` | Auto-target the biggest carried deficit. |
 | `fletching.loadoutTargetMags` | `6` | Target reserve in magazines. |
 | `fletching.loadoutExcludeBelowMultiplier` | `0.75` | Skip heavily penalized groups in auto mode. |
 | `fletching.ignoreInfiniteReloadGuns` | `true` | Skip infinite-reload calibers. |
-| `fletching.scanBackpacksAndCurios` | `true` | Count/draw carried backpacks and shulkers; Curios are not counted. |
+| `fletching.scanBackpacksAndCurios` | `true` | Count/draw carried backpacks and shulkers. Curios are not counted. |
 | `fletching.sneakSelectsBulk` | `true` | Sneak = bulk. |
 | `fletching.allowSingle` | `true` | Enables single mode. |
 | `fletching.allowBulk` | `true` | Enables bulk mode. |
@@ -525,12 +525,12 @@ materialWeights = {
 }
 ```
 
-- Recipe-less or custom ammo is blocked unless the pack supplies `valueOverrides` or matching material/category pricing; guessed heuristic values were removed.
-- Stack sizes above 99 are not convertible; output stacks are capped at 99.
+- Recipe-less or custom ammo is blocked unless the pack supplies `valueOverrides` or matching material/category pricing. Guessed heuristic values were removed.
+- Stack sizes above 99 are not convertible. Output stacks are capped at 99.
 
 ## Compatibility Modules and Diagnostics
 
-The KB Helper companion mod is required for the addon; the only remaining optional JS compat module is the ALI diagnostic. Old v1 `tacz_enchant_compat.js` / `tacz_amr_compat.js` are removed (enchantment stability is owned by the companion).
+The KB Helper companion mod is required for the addon. The only remaining optional JS compat module is the ALI diagnostic. Old v1 `tacz_enchant_compat.js` / `tacz_amr_compat.js` are removed (enchantment stability is owned by the companion).
 
 | File | Key | Default |
 |---|---|---:|
