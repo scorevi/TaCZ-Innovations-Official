@@ -9,7 +9,7 @@ Check `latest.log` and if it keeps on reloading, causes the game to freeze for a
 ---------------------------------
 Q: Do I need the **KB Helper companion mod**? Why did the addon disable itself?
 
-A: Yes, KB Helper (`tacz_innovations_kbhelper`) is **required** for v2.0.0+. Every shipped script checks for the companion and its contract API at startup; if it is missing or outdated, the main script logs one `REQUIRED DEPENDENCY` error and all addon scripts disable themselves cleanly instead of running with partial/unsafe behavior. Install the matching companion jar (`0.2.31` or newer with contract API v1) in `mods/` and restart. GitHub bundles include the matching companion jar and `INSTALL.txt`; on CurseForge it is a separate download marked as a required dependency. The companion itself can be used standalone (its client/HUD settings remain available and script-only sections hide automatically).
+A: Yes, KB Helper (`tacz_innovations_kbhelper`) is **required** for v2.0.0+. Every shipped script checks for the companion and its contract API at startup; If it is missing or outdated, the main script logs one `REQUIRED DEPENDENCY` error and all addon scripts disable themselves cleanly instead of running with partial/unsafe behavior. Install the matching companion jar (`0.2.31` or newer with contract API v1) in `mods/` and restart. GitHub bundles include the matching companion jar and `INSTALL.txt`. On CurseForge it is a separate download marked as a required dependency. The companion itself can be used standalone (its client/HUD settings remain available and script-only sections hide automatically).
 
 ---------------------------------
 Q: Will you upload this addon to **CurseForge** or Modrinth?
@@ -40,7 +40,7 @@ A: Check the welding and kitbashing documentation before opening an issue, unles
 
 Glitching attachment models are normal and expected when you weld a non-native or unsupported attachment onto a gun.
 
-Issues caused by gunpacks themselves (errors that still occur without this addon) are outside the scope of this project—report those to the respective gunpack authors. This addon only provides the foundation.
+Issues caused by gunpacks themselves (errors that still occur without this addon) are outside the scope of this project. Report those to the respective gunpack authors. This addon only provides the foundation.
 
 ---
 
