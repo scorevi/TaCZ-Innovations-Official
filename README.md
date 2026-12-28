@@ -66,7 +66,7 @@ For v2.0.0 and later - The configurations' baselines are balanced around multipl
 
 ### Gun Pack Compatibility
 
-* **Inclusions:** The GitHub bundled archive (`[TaCZ Innovations] <version> - Bundled.zip`) contains the KubeJS scripts, the matching required companion jar, and `INSTALL.txt`. Third-party TaCZ gun packs are not bundled in the download. On CurseForge, the script package (`[TaCZ Innovations] <version> - Scripts.zip`) and companion package (`[TaCZ Innovations] <version> - Companion.zip` / companion jar) are separate downloads with the companion marked as a required dependency.
+* **Inclusions:** The GitHub bundled archive (`[TaCZ Innovations] <version> - Bundled.zip`) contains the KubeJS scripts, the matching required companion jar, and `INSTALL.txt`. Third-party TaCZ gun packs are not bundled in the download. On CurseForge, the script package and companion package are separate downloads with the companion marked as a required dependency.
 * **Default support:** Works out of the box with the built-in **Timeless and Classics Zero** gun pack.
 * **Additional gun packs:** The modules detect loaded TaCZ firearms automatically, so any extra gun packs you add to your instance will work without extra setup.
 
