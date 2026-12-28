@@ -1,127 +1,123 @@
 # Kitbashing for Players
 
-Kitbashing turns the anvil into a gun workshop. Put compatible items in the two input slots and take the result. Both inputs are consumed.
+Kitbashing turns the anvil into a gun workshop. Put compatible items in the two input slots and take the result.
+
+**The one-sentence rule:** the left item is the base, the right item is the donor, both are used up, and the output gains stats, levels, or an attachment from the inputs.
 
 ## At a glance
 
-| Thing | Default |
-|---|---:|
-| Gun base fusion cap | `3` |
-| Gun hard cap | `20` |
-| Attachment base cap | `2` |
-| Attachment hard cap | `7` |
-| Fusion XP | `10` base, `+2` per level |
-| Weld XP | `10` |
-| Composite XP | `15` |
-| XP cap | `39` (`300` with Easy Anvils or Apothic Enchanting) |
-| Smart Lock unlock | level `1` |
-| Elemental Rounds unlock | level `9` |
-| Explosive Rounds unlock | level `15` |
+| You put in | You get |
+|---|---|
+| Two guns | Stats, fusion levels, and eligible donor attachments transfer to the left gun |
+| Gun + attachment | Welds an off-list attachment, or upgrades a locked/welded part in place |
+| Two attachments of the same type | One layered composite attachment |
+| Fused item + catalyst | Raises the fusion cap once the item is at its current cap |
+
+- The **left gun** is the one that survives; the donor is consumed.
+- Both inputs are consumed, so keep backups on a test world while experimenting.
+- All modes are enabled by default; a pack or server config can turn some off.
+- **Gunsmith Lib 7.x is required for abilities** (Smart Lock, Explosive Rounds, Elemental Rounds). **AMR (Apotheosis: Modern Ragnarok)** is not required for abilities; it only affects gun enchantments and Projection Magic.
 
 ## What you can do
 
-| Left | Right | Result |
-|---|---|---|
-| Gun | Gun | Transfers effective donor stats and levels into the chassis. A high-level donor carries over 75% of its fusion levels. Eligible donor attachments also transfer from Fusion 10 (on the donor or chassis) or with a persisted unlock. |
-| Gun | Attachment | Welds the attachment into an open slot, including off-whitelist parts. |
-| Attachment | Attachment | Combines same-type attachments into a layered composite. |
-
-The left item is the base and the right item is the donor.
-
-**Donor attachments**
-
-- Carried-over parts fill open slots in standard priority: `SCOPE` → `MUZZLE` → `GRIP` → `STOCK` → `LASER` → `EXTENDED_MAG`.
-- At full multi-transfer, every eligible compatible part comes along with its stats.
-- At full or partial transfer, with overflow ejection enabled, parts that do not fit or are unsupported are returned when you take the result.
-- Occupied, locked, hidden-disallowed, and composite `EXTENDED_MAG` parts are skipped.
-- Each transferred part costs weld XP; composite parts add a per-layer surcharge.
-- Below the gate, only the first eligible part transfers unless the gun has a high enough cap for partial transfer, which moves a weighted subset.
-
-A loose ejected Jury-Rigged part cannot be re-welded with Mode B even if the target supports it. See the [Glossary](../glossary.md).
-
-- A pack creator can disable gun+gun fusion, gun+attachment welding, or attachment+attachment composites independently.
-- Disabling a mode only stops new operations; items already made with it keep working.
-- Extended magazines cannot be combined into composites. A magazine's capacity comes from TaCZ's native level data, not from fusion.
+- **Gun + gun:** transfer damage, armor pierce, headshot damage, pierce, ammo speed, spread, recoil, and chamber return, and advance the fusion level. Donor enchantments merge (donor-only enchantments are added; shared enchantments sum up to their maximum).
+- **Gun + attachment:** weld an off-list attachment into an open slot, or upgrade an existing locked/welded part in place. Normally mountable attachments (including scope riser/grip adapter parts) should be installed at the refit screen instead.
+- **Attachment + attachment:** combine two same-type attachments into one layered composite, including extended magazines.
+- **Catalyst:** raise the fusion cap of a fused gun or attachment. Catalysts only work when the item is **already at its current cap**, and raising a cap never lowers existing bonuses.
+- **Loot-tier donor rules:** looted guns and attachments carry **UF/PF** and **A-UF/A-PF** tier markers that restrict which donors can combine (see below).
 
 ## Fusion level and caps
 
-- Guns start with a fusion cap of `3`; attachments start at `2`.
-- Default hard caps are `20` for guns and `7` for attachments.
-- Fusing at the current cap stops until you use a catalyst.
-- Catalysts are applied with the fused item on the left and the catalyst on the right.
+- Guns start with a fusion cap of **3** and can reach **20**.
+- Unmarked and A-UF attachments start at **2** and can reach **7**; rare A-PF attachments start at **2** and can reach **4**.
+- PF guns start at fusion level 1 with cap 3 and can reach cap **7**.
+- Fusion stops at the current cap until you add a catalyst.
 
 ### Gun catalysts
 
-| Catalyst | Cap gain | XP | Rule |
-|---|---|---:|---|
-| Netherite Scrap | `+1` | `10` | Only below cap `10`, and cannot raise it beyond `10` |
-| End Crystal | `+3` | `20` | Up to hard cap `20` |
-| Netherite Block | `+5` | `28` | Up to hard cap `20` |
-| Beacon | `+10` | `39` | Up to hard cap `20` |
+| Catalyst | Cap increase | XP cost | Notes |
+|---|---:|---:|---|
+| Netherite Scrap | +1 | 10 | Only up to cap 10 |
+| End Crystal | +3 | 20 | Up to cap 20 |
+| Netherite Block | +5 | 28 | Up to cap 20 |
+| Beacon | +10 | 39 | Up to cap 20 |
 
 ### Attachment catalysts
 
-| Catalyst | Cap gain | XP | Rule |
-|---|---|---:|---|
-| Netherite Scrap | `+1` | `10` | Up to cap `4` |
-| Netherite Ingot | `+2` | `25` | Up to cap `7` |
+| Catalyst | Cap increase | XP cost | Notes |
+|---|---:|---:|---|
+| Netherite Scrap | +1 | 10 | Up to cap 4 |
+| Netherite Ingot | +2 | 25 | Up to cap 7 |
 
-- Block, beacon, and end crystal are gun-only.
-- If a catalyst would overshoot the cap, only the useful portion applies and the XP cost is prorated.
-- Since v1.0, catalysts work **only when the item is already at its current cap**; you cannot pre-invest cap increases. Fuse to the cap first, then apply a catalyst.
+**Dragon heads** are the special catalyst for **Pre-Fused (PF) guns** and **A-PF attachments**: they raise their tier caps (PF up to 7, A-PF up to 4; 39 XP levels each by default). If a catalyst would go past the cap, only the useful part is applied and the XP cost is prorated.
 
 ### Composite layer cap
 
-- A composite attachment stores each inherited stat modifier as a **layer**.
-- The `Layers: current/32` lore line is that stored-layer count, separate from `Fusion: current/cap`.
-- Fusing composite attachments adds the donor's entire layer list, so the count can jump by several layers at once.
-- At `Layers: 32/32`, attachment + attachment fusion stops producing output even if `Fusion` still has room. The anvil logs the exact layer count when this happens.
-- This is a safety limit on stored layers and item data, not a stat cap; stat magnitude is limited separately by the composite stat ceilings.
-- A pack creator can raise `attachmentFusion.maxLayers`. `MULTIPLICATIVE` pre-composes layers into one and grows the list more slowly than `CUMULATIVE`.
-- Composite lore also shows `Inherited: +N donor layers` and a `Stats:` line with the composed recoil, spread, weight, ADS, or damage change.
-- Gun + gun fusion and gun + attachment welding do not use this cap.
+- Each inherited modifier becomes a stored **layer**. The tooltip shows `Layers: current/max` separately from `Fusion: current/cap`.
+- Unmarked and A-UF attachments can hold up to **32** layers; A-PF attachments hold up to **16** layers.
+- At the layer cap, attachment fusion is rejected and the log shows the count; a pack can raise the limit.
+- Composite stats have their own safety limits: recoil reduction tops out at 90%, spread at 95%, ADS speed-up at 75%, and RPM changes cannot drop below half of the effective base value. Composites also cap range/ammo speed/RPM/knockback.
+- Composite XP rises with the number of inherited layers and stat terms.
 
-### Inheritance, floors, and cost
+## Loot tiers and donor rules
 
-- A donor's native attachment stats become inherited layers; a donor composite contributes its entire stored layer list.
-- Composite stats are bounded in both directions. Penalty growth is capped, and helpful reductions have a floor: recoil can reach at most `85%` reduction, spread at most `90%`, and ADS at most `50%` faster. Standalone attachments are not affected.
-- `effective_range`, `ammo_speed`, `rpm`, and `knockback` also have composite ceilings; previously they could stack without a bound.
-- Composite XP grows with inherited layers and stat terms. A high-layer donor costs more than a single-layer donor. The anvil caps at `39` levels without an uncapper or `300` with Easy Anvils/Apothic Enchanting. Beyond that, the layer cap and stat floors are the remaining safety bounds.
-- If Easy Anvils or Apothic Enchanting is installed, the anvil maximum rises to `300` automatically. Add similar mod ids to `limits.anvilCostUncapMods` if needed.
-- A fully maxed multi-slot composite build can approach display-zero recoil/spread and very high accuracy. That is the intended late-endgame single-player outcome, not a multiplayer balance target.
-- A multiplayer-specific variant with aggregate stat floors is separate v2/v3 scope.
+Looted guns and attachments can carry tiers:
+
+- **Unfused (UF / A-UF)** — the common tiered loot item with a small baked bonus (guns: 2–5% of base stats; attachments: 5–10%). UF guns fuse with UF guns; A-UF attachments fuse with A-UF attachments.
+- **Pre-Fused (PF / A-PF)** — rarer loot with a larger baked bonus (guns: 6–12%; attachments: 20–35%). PF guns start at level 1/cap 3, always come with attachments, and use dragon heads up to cap 7. A-PF attachments start at level 1, fuse with A-UF or unmarked attachments (never another A-PF), and use a smaller cap/layer track (cap 2→4, 16 layers).
+- **Unmarked** — crafted and older attachments; they fuse with other unmarked attachments.
+
+**Strict donor rules:**
+
+- A PF gun accepts UF or unmarked donors; a UF gun accepts only UF donors; an unmarked gun accepts only unmarked donors.
+- PF guns and legacy pre-v2 fused guns cannot be used as donors.
+- Attachment pairs: unmarked + unmarked, A-UF + A-UF, A-PF + A-UF/unmarked; **A-PF + A-PF is never allowed**.
+- Blocked pairs show a short reason hint over the anvil.
+
+These rules only affect future fusions; existing guns and attachments keep their stats and history. Tiered attachments have baked bonuses: helpful modifier sides get stronger, harmful penalties become less severe, numeric special effects improve, and boolean specials stay unchanged. A composite keeps the left shell's tier bonus plus a share of the donor's baked bonus.
+
+## Inheritance, floors, and cost
+
+- Fusion XP cost is `baseXpCost (10) + outputCount × xpPerFusion (2)`, capped at 39 levels normally, or 300 with Easy Anvils / Apothic Enchanting.
+- Welding costs 10 levels per transferred part plus 1 per stored composite layer.
+- Composite fusion costs 15 levels plus a compounding premium for inherited layers and stat terms.
+- A high-level donor (default 75% level inheritance) gives the result a head start; a donor with weaker base stats still passes on half of its earned bonus.
+- At fusion **10** (on the donor, the base, or once unlocked on the gun), all compatible donor attachments transfer. Below that, only the first compatible part transfers and the rest are used up; high-cap guns below 10 can partially transfer a weighted selection.
+- Extra donor parts that do not fit or are unsupported are returned to your inventory when you take the result. Returned Jury-Rigged parts are salvage and cannot be re-welded, though an existing mounted locked/Jury-Rigged part can be upgraded in place.
 
 ## What fusion improves
 
-- Transfers damage, armor pierce, headshot damage, pierce, spread, recoil, and chamber return.
-- Stats grow toward level-scaled ceilings, not instantly to the absolute maximum.
-- Each fusion also adds a guaranteed portion of the remaining headroom.
-- Existing stats above the current level ceiling are kept; they wait for the ceiling to rise.
-- A heavily fused donor can raise the output's starting level, so high-end donors are useful on a base gun.
-- A donor with no transferable gain still advances the level and can roll abilities, showing `Level-up`.
-- Enchantments merge: donor-only enchantments are added, and shared enchantments stack up to the enchantment's maximum level (chassis Looting III + donor Looting II = Looting V, capped at Looting VIII with Apotheosis).
+Gun + gun fusion can transfer **damage, armor pierce, headshot damage, pierce, ammo speed, spread, recoil, and chamber return**. Stats grow gradually toward level-based ceilings; early fusions feel meaningful and later ones taper off. Existing stats above a ceiling are kept until the ceiling rises.
+
+The required **KB Helper companion mod** adds extra rewards on top of normal fusion:
+
+- Extra magazine capacity from gun fusion (`Capacity:` line).
+- Permanent reload, bolt, sprint, and draw/holster speed-ups (`Handling:` line).
+- Hybrid magazine upgrades for fused extended magazines, using the higher tier's capacity and reload behavior.
+- Anvil preview hints when a combination is blocked.
+- Dynamic wildcard loot injection, loot-tier serials/stamping, HUD readability options, slot borders, and settings screens.
+
+The companion is required for the addon to run; missing or outdated companion versions disable the scripts with a clear log message. Existing companion bonuses on your items are preserved across companion updates.
 
 ## Abilities
 
-> **Gunsmith Lib 7.x is required for abilities.** Without it, fusion, welding, composites, catalysts, and stats still work, but Smart Lock, Explosive Rounds, and Elemental Rounds never appear. **AMR (Apotheosis: Modern Ragnarok)** is **not** required. It is an Apotheosis addon for gun enchantments and only affects enchantment compatibility and Projection Magic ammo behavior.
+Fused guns can roll abilities, but they are not guaranteed:
 
-- **Smart Lock**: curves bullets toward a target. `aim` favors the crosshair while `nearest` favors the closest hostile. Available from the first fusion.
-- **Explosive Rounds**: adds an impact explosion. Unlocks at fusion level `15`. A natively explosive donor can also roll for it once that level is reached.
-- **Elemental Rounds**: adds on-hit effects such as fire, poison, weakness, slowness, or glowing. Unlocks at fusion level `9` and arrives with a set of effects.
-- Each ability is decided **once**, at the fusion that reaches its unlock level, and is final.
-- A gun that misses never gets it, and reloading cannot reroll it.
-- Rarer abilities make each fused gun's identity matter.
-- Abilities grow stronger with fusion level: Explosive radius and damage scale with level, and Elemental Rounds gain one extra effect at unlock and another every `4` levels up to `5`.
-- If the output is natively explosive (including through an explosive attachment such as a welded magazine), emulated Explosive Rounds are removed.
-- Elemental Rounds skip incendiary effects when the gun already ignites targets natively.
+- **Smart Lock** — from the first fusion; bullets curve toward a target. `aim` mode favors the crosshair, `nearest` favors the closest hostile.
+- **Elemental Rounds** — unlock at fusion level **9**; adds on-hit effects such as fire, poison, weakness, slowness, or glowing.
+- **Explosive Rounds** — unlock at fusion level **15**; adds an impact explosion. A natively explosive donor can also grant it once you reach that level.
+
+Each ability is rolled **once** when its unlock level is reached and is permanent; reloading or rejoining cannot reroll it. Higher fusion levels make abilities stronger (bigger explosions, more elemental effects). Some abilities conflict or share groups; up to three can be active.
 
 ## Tooltip
 
-- Fused gear shows a compact `[KB]` block with chassis, donor, offense, chamber, spread, recoil, welded part, fusion level/cap, catalyst XP, and abilities.
-- Older items restyle once when moved in an inventory.
+Fused gear shows a compact `[KB]` block by default: serial/identity, a combined bonus summary, build summary, `Fusion: level/cap` (or `Level:` for PF gear), layers, abilities, and a hint. A pack can switch the tooltip to a detailed breakdown (`loreDetail: 'full'`, best with scrollable tooltips). Hovering the anvil or holding Sneak there prints the paginated build record in chat.
 
 ## Practical tips
 
-- Use a weak donor to level cheaply, and a strong donor when you want a real stat jump.
-- Check the `Fusion: x/y` line before adding catalysts. Use scrap to reach gun cap `10`, then end crystals, blocks, or beacons for the final push (netherite ingots are for attachment composites).
-- Keep a backup test world: fusion consumes both inputs.
+- Fuse to your current cap first, then use a catalyst — catalysts do nothing early.
+- Use common ammo/parts donors for cheap levels, and save strong donors for a big stat jump.
+- Fuse unmarked with unmarked, A-UF with A-UF, and A-PF with A-UF or unmarked. Use dragon heads to raise PF and A-PF caps.
+- Enchantments merge on gun fusion; the anvil preview may not show merged enchantments until you take the result.
+- Check an old item's build record at an anvil if you are unsure where its stats came from.
+- Keep a backup test world: fusion consumes both input items.

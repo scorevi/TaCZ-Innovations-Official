@@ -2,9 +2,14 @@
 
 Q: Loading takes so much time after install (on larger packs like ATM 10, TNP LL8, etc.)
 
-A: The addon is performing a cache update via reload to make sure the global loot table loaded properly and prevent race conditions or missing intended loot. Certain scripts from the pack may prioritize their scripts first before everything else. 
+A: On a fresh install or after gun packs, loot settings, or tier settings change, the addon may briefly generate/refresh the wildcard loot cache and write generated tables for the next launch. The required KB Helper companion injects containers live so the current session is ready without needing `/reload`. Certain scripts from the pack may prioritize their scripts first before everything else.
 
-Check `latest.log` and if it keeps on reloading, causes game to freeze for unusually long time, report it to the Issues tracker and give the debug lines out there.
+Check `latest.log` and if it keeps on reloading, causes the game to freeze for an unusually long time, or the companion contract guard reports a missing/outdated companion, report it to the Issues tracker and include the relevant debug lines.
+
+---------------------------------
+Q: Do I need the **KB Helper companion mod**? Why did the addon disable itself?
+
+A: Yes, KB Helper (`tacz_innovations_kbhelper`) is **required** for v2.0.0+. Every shipped script checks for the companion and its contract API at startup; if it is missing or outdated, the main script logs one `REQUIRED DEPENDENCY` error and all addon scripts disable themselves cleanly instead of running with partial/unsafe behavior. Install the matching companion jar (`0.2.31` or newer with contract API v1) in `mods/` and restart. GitHub bundles include the matching companion jar and `INSTALL.txt`; on CurseForge it is a separate download marked as a required dependency. The companion itself can be used standalone (its client/HUD settings remain available and script-only sections hide automatically).
 
 ---------------------------------
 Q: Will you upload this addon to **CurseForge** or Modrinth?
@@ -14,7 +19,7 @@ A: Already available on CurseForge. Meanwhile for Modrinth, I'll upload it when 
 ---------------------------------
 Q: Can you **port** this as a Java mod or do a backport?
 
-A: Eventually but no guarantee for a port since it might break the addon's **KubeJS modularity**. And for backports, no. Only recent and later versions are strictly supported. For multiplayer though, not at the moment.
+A: The stability/settings support layer already ships as the required Java companion mod (KB Helper), while the gameplay systems remain KubeJS scripts to preserve the addon's **KubeJS modularity**. A full Java port is not planned and backports are not supported. Only current and future TaCZ 1.2.x / Minecraft 1.21.1 versions are supported. Multiplayer is not supported at the moment.
 
 ---------------------------------
 Q: Do you have discord server? Where do I send bug reports, compats or feature ideas?
@@ -41,7 +46,7 @@ Issues caused by gunpacks themselves (errors that still occur without this addon
 
 Q: Will it conflict with 'x' mod?
 
-A: Generally no, since this is a KubeJS addon rather than a Java mod. However, conflicts can still happen with a pack's KubeJS scripts, other TaCZ addons, or untested third-party extensions (such as extra *Apotheosis* addons) that modify the same item data or mechanics. Support is not provided for those conflicts.
+A: Generally no, since the gameplay is implemented as KubeJS scripts and the required KB Helper companion is intentionally narrow/read-only for world data. However, conflicts can still happen with a pack's KubeJS scripts, other TaCZ addons, Java mods that rewrite the same item data/mechanics, or untested third-party extensions (such as extra *Apotheosis* addons). Support is not provided for those conflicts.
 
 ---
 

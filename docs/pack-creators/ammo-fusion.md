@@ -7,11 +7,12 @@ Full key-by-key defaults: [Configuration Reference](config-reference.md#ammo-fus
 ## What it does
 
 - A standalone Fletching Table station that converts surplus ammo into a chosen or needed caliber.
-- Independent of kitbash, wildcard loot, and mob drops.
+- Its own module; requires the KB Helper companion mod like every shipped addon script.
 
 ## Requirements
 
-- TaCZ 1.21.1 (1.2.0+) and KubeJS on NeoForge.
+- TaCZ 1.21.1 (1.2.x LTS) and KubeJS on NeoForge 21.1.x.
+- **Required companion mod:** `tacz_innovations_kbhelper` (contract API v1, latest `0.2.31`) installed and version-matched; missing/outdated companion disables the scripts with one clear log error.
 - Optional: **Sophisticated Backpacks/Storage** or another supported carried container for reserve scanning and source drawing. Without one, only the main inventory and vanilla shulkers are scanned. **Curios are not counted or drawn from** by ammo fusion. No new mods are required.
 
 ## Interaction
@@ -82,12 +83,10 @@ Keys here and under Preview and feedback are nested under `fletching` (for examp
 |---|---:|---|
 | `materialWeights` | see below | Relative weight of each material tag when pricing ammo recipes. |
 | `materialWeightDefault` | `1` | Weight for unknown materials. |
-| `nominalStack` / `minValue` | `60` / `0.05` | Heuristic scale and floor for recipe-less ammo. |
-| `categoryBaseValue` | pistol `1`, smg `1.2`, rifle `2`, dmr `3`, mg `3`, shotgun `1.5`, sniper `6`, rpg `24`, special `8` | Heuristic base per category. |
-| `valueOverrides` | `{}` | Pin per-round values which win over recipes and heuristics. |
+| `minValue` | `0.05` | Minimum per-round value floor. |
+| `valueOverrides` | `{}` | Pin per-round values which win over recipes and material pricing. |
 | `categoryOverrides` | `{}` | Force a category for an ammo id. |
 | `excludeAmmoIds` / `excludeAmmoNames` | `[]` | Hard-exclude ammo by id or case-insensitive display-name substring. |
-| `allowHeuristicAmmo` | `true` | Allow recipe-less ammo to convert; `false` limits conversion to recipe-priced or overridden ammo. |
 
 Default `materialWeights` (tag paths, not namespaced ids):
 
@@ -107,12 +106,12 @@ Weights apply across namespaces, so `forge:` and `c:` tags are priced the same.
 ## How values are chosen
 
 - An ammo's per-round value comes from the pack's own `tacz:gun_smith_table_crafting` ammo recipes. When several recipes produce it, the cheapest wins.
-- Ammo without a resolvable recipe uses the category/stack heuristic unless `allowHeuristicAmmo` is off. `valueOverrides` always wins.
+- Ammo without a resolvable recipe or matching material/category pricing is blocked unless the pack adds a `valueOverrides` entry. `valueOverrides` always wins.
 
 ## Auto-target selection
 
 - Offhand ammo takes priority, then offhand gun, then auto-targeting.
-- Auto skips the source caliber, excluded ammo, heuristic ammo when disabled, steep groups below `loadoutExcludeBelowMultiplier`, and calibers whose only carried guns are infinite-reload. A creative all-type ammo box disables auto-targeting entirely.
+- Auto skips the source caliber, excluded ammo, unpriceable ammo, steep groups below `loadoutExcludeBelowMultiplier`, and calibers whose only carried guns are infinite-reload. A creative all-type ammo box disables auto-targeting entirely.
 - If no caliber is below target, the preview shows the offhand hint. That is expected, not a detection failure. Overstacked backpack ammo counts fully toward reserve and can suppress auto-targeting by design. Use explicit offhand targeting to convert surplus.
 
 ## Reserve scope
@@ -134,7 +133,7 @@ Weights apply across namespaces, so `forge:` and `c:` tags are priced the same.
 - Fletching-table GUI mods are detected via `compat.fletchingTableMenuMods`; the face modes are covered in the Interaction section above.
 - Add other mod ids to `compat.fletchingTableMenuMods` if they open their own fletching-table GUI. Set `stations.fletchingTableSneakOnly: true` when automatic detection is not possible.
 - Set `compat.fletchingTableTopFace: 'single'` to make the top face single and the sides bulk.
-- Works alongside kitbash, wildcard loot, and mob drops independently.
+- Works alongside kitbash, wildcard loot, and mob drops as separate modules; all shipped scripts require the companion mod.
 - Optional **Sophisticated Backpacks/Storage** or another supported carried container provides reserve scanning and source drawing. See [Compatibility](compatibility.md) for module-level integration details.
 
 ## Troubleshooting

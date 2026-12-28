@@ -1,4 +1,4 @@
-# Upgrading to v1.0.0
+# Upgrading to v2.0.0
 
 Back up the world before upgrading. The addon migrates item data, but it cannot move script files for you.
 
@@ -6,7 +6,7 @@ Back up the world before upgrading. The addon migrates item data, but it cannot 
 
 | From | Status |
 |---|---|
-| `v0.9.2.2-beta` | **Primary supported path** |
+| `v1.0.0` | **Primary supported path** |
 | `v0.9.x` | Supported, best-effort |
 | `v0.8.x` | Supported, best-effort |
 | `v0.7.x` | Best-effort. Older cache and tooltip formats are rebuilt |
@@ -14,50 +14,56 @@ Back up the world before upgrading. The addon migrates item data, but it cannot 
 
 If you are on `v0.6.x`, upgrade through `v0.8`/`v0.9` first, or start a fresh world. Test on a copy and report the exact item if something fails.
 
-## Flat install to pack folder
+## Clean script-folder upgrade
 
-Versions up to `v0.9.2.2-beta` used root-level scripts. v1.0.0 uses the `[TaCZ Innovations]/` folder.
+Versions up to `v0.9.2.2-beta` used root-level scripts. v1.0.0 used the `[TaCZ Innovations]/` folder with separate kitbash/wildcard/compat scripts. v2.0.0 replaces them with a consolidated `tacz_core.js` and removes the old enchantment-repair compat modules.
 
 1. Close the world and the game.
 2. Back up the world and the current `kubejs/server_scripts/` directory.
-3. Remove these old root-level files:
-   - `tacz_kitbash_fusion.js`
-   - `tacz_wildcard_loot.js`
-   - `tacz_mob_ammo_drops.js`
-   - `tacz_ammo_fusion.js`
-   - `tacz_ali_compat.js`
-   - `tacz_enchant_compat.js`
-   - `tacz_amr_compat.js`
-4. Copy the new `[TaCZ Innovations]/` folder into `kubejs/server_scripts/`.
-5. Do not keep both the old flat files and the new folder. KubeJS will load both and register duplicate handlers.
-6. Start the game, then load the world.
+3. Remove the old scripts completely:
+   - **From v1.0.0:** delete the entire old `[TaCZ Innovations]/` folder. Do not merge over it; old `tacz_kitbash_fusion.js`, `tacz_wildcard_loot.js`, `tacz_compats/tacz_enchant_compat.js`, and `tacz_compats/tacz_amr_compat.js` must not remain.
+   - **From pre-v1 flat installs:** remove these old root-level files:
+     - `tacz_kitbash_fusion.js`
+     - `tacz_wildcard_loot.js`
+     - `tacz_mob_ammo_drops.js`
+     - `tacz_ammo_fusion.js`
+     - `tacz_ali_compat.js`
+     - `tacz_enchant_compat.js`
+     - `tacz_amr_compat.js`
+4. Copy the new `[TaCZ Innovations]/` folder into `kubejs/server_scripts/`. Its main script is now `tacz_core.js`.
+5. Install the **required** companion mod: place the matching `tacz_innovations_kbhelper-0.2.31.jar` (or newer with contract API v1) into your instance's `mods/` folder. v1.0.0 did not use a companion; install it before rejoining. Keep only one companion jar.
+6. Copy your customized `CONFIG` values from the old v1 kitbash/wildcard scripts into the new config blocks in `tacz_core.js` (and the standalone mob/ammo scripts). Settings are not migrated automatically.
+7. Do not keep both the old files and the new folder. KubeJS will load both and register duplicate handlers.
+8. Start the game, then load the world.
 
 ## What migrates automatically
 
 - Existing guns and attachments in inventories, chests, and containers.
-- Fusion count, cap, catalysts, welded parts, donor data, and composite layers.
+- Fusion count, cap, catalysts, welded parts, donor data, composite layers, and abilities.
 - Legacy `[KB]` tooltips and names: restyled once when the item is moved or the inventory updates.
-- Enchanted and AMR guns: enchantment compatibility is repaired automatically.
-- Wildcard cache/data: Stale caches rebuild. Old caches are read once or replaced.
+- Build history and inspect records: old items migrate on first interaction; pre-tier attachments behave as unmarked.
+- Enchanted and AMR guns: the companion's serialization-boundary fixes protect stale references during save/sync; the old KubeJS repair scripts are removed.
+- Wildcard cache/data: stale caches rebuild. Old caches are read once or replaced.
 
-No world reset is required.
+No world reset is required. Existing items do not receive new companion capacity/handling data retroactively; those bonuses roll on the next fusion.
 
 ## Important
 
+- The companion mod is **required**. On CurseForge the addon script archive and companion jar are separate downloads with the companion marked as a required dependency; GitHub bundles include the matching companion jar and `INSTALL.txt`.
 - Do not run `/reload` while enchanted guns are loaded. Install with the world closed and restart.
-- If you use the old flat layout, removing the old TACZ scripts is mandatory.
+- Removing the old scripts is mandatory; leaving v1 compat scripts behind reintroduces removed workarounds and duplicate handlers.
 - `TaczCharm` adds a `CHARM` slot that is not part of the kitbash six-slot transfer.
-- Multiplayer/dedicated servers are not supported in v1.0.0.
+- Multiplayer/dedicated servers are not supported in v2.0.0.
 
 ## Verify after upgrading
 
-- Load a legacy fused gun and open its tooltip. The tooltip should restyle once without duplicates.
-- Fuse a legacy enchanted gun with the donor that previously caused a disconnect.
-- Save, quit, rejoin, and move a legacy gun through a chest/container.
+- Load a legacy fused gun and open its tooltip; it should restyle once without duplicates, and the anvil build record should show history.
+- Fuse a legacy enchanted gun with a donor, save, quit, rejoin, and move it through a chest/container.
+- Open a fresh chest and confirm tiered UF/PF and A-UF/A-PF loot appears and blocked donor pairs show the anvil hint.
 - Check `latest.log` for:
-  - no container-sync errors
-  - no enchantment-reference errors
-  - no registry errors
-- Check that wildcard loot still generates and the cache is rebuilt.
+  - companion contract API startup line and no `REQUIRED DEPENDENCY` error
+  - no container-sync / enchantment-reference / registry errors
+  - no duplicate-handler or removed-v1-file errors
+- Verify none of the removed v1 files (`tacz_kitbash_fusion.js`, `tacz_wildcard_loot.js`, old enchantment compat scripts) remain.
 
-Related: [Compatibility modules](players/compatibility.md) and [Good to know](good-to-know.md).
+Related: [Compatibility and Companion Mod](players/compatibility.md) and [Good to know](good-to-know.md).

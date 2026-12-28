@@ -5,6 +5,7 @@ Mob Ammo Drops keeps you fighting by making hostile mobs drop ammo for the guns 
 ## When it triggers
 
 - A hostile mob dies, and the kill is credited to you. Deaths from fire, falling, lava, thorns with no attacker, or other mobs do not drop ammo for you.
+- The weapon that lands the kill does not matter. A sword, another mod's gun, a spell, or your fists can still trigger drops for the TaCZ gun you carry.
 - You are carrying at least one TaCZ gun with a real ammunition type.
 - Normal mob loot is enabled (the `doMobLoot` game rule is on).
 - Each kill has a `20%` chance to drop ammo for one of your carried calibers.
@@ -18,7 +19,7 @@ Mob Ammo Drops keeps you fighting by making hostile mobs drop ammo for the guns 
 - **Magazine counts as supply.** Rounds loaded in a gun count as partial reserve, so a gun with a full magazine and no spare ammo counts as low, not empty.
 - **Backpacks, shulkers, and Curios** count toward carried guns and reserves when scanning is enabled. Curios worn-slot scanning requires the Curios mod; carried-container scanning works with Sophisticated Backpacks/Storage and other supported containers. Without those optional mods, only the main inventory and vanilla shulkers are scanned.
 - **Infinite-reload guns** are treated as self-sustaining and do not hog the ammo pool.
-- **Special weapons are skipped.** Melee gear, throwables, and device-style weapons are not real firearms, so their ammo never drops. This includes grapple hooks, energy cells, flare/fuel gadgets, and magazine-count curios like the Opti.
+- **Special weapons are skipped.** Melee gear, throwables, and device-style weapons are not real firearms, so their ammo never drops as loose rounds. This includes grapple hooks, energy cells, flare gadget ammo, and magazine-count curios like the Opti. Fuel-fed blaster ammo drops as a single item per successful drop.
 - **Projection Magic.** A caliber stops dropping when every gun you carry of it has **Projection Magic** from **Apotheosis: Modern Ragnarok (AMR)** (it recycles its own bullets). A second gun of the same caliber without Projection Magic keeps the caliber in the pool.
 - **Expensive calibers are rarer.** Hard-to-craft ammunition (snipers, anti-materiel rounds, explosives, rockets) drops less often than common pistol and rifle rounds. Mob ammo should top you up, not replace ammo crafting.
 
@@ -34,7 +35,8 @@ Mob Ammo Drops keeps you fighting by making hostile mobs drop ammo for the guns 
 ## Killing without a gun
 
 - Ammo drops come from the calibers your carried guns use.
-- Killing with a melee weapon, a spell, or your fists does not drop ammo by default.
+- You do not need to hold the gun or land the kill with it — carrying a TaCZ gun anywhere is enough.
+- If you carry no TaCZ gun, kills do not drop ammo by default.
 - A pack creator can enable a filtered general pool, but even then it never drops placeholder or device ammo.
 
 ## Practical tips

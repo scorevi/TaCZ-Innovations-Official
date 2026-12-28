@@ -3,7 +3,7 @@
 Anvil inputs consume both items and produce one output:
 
 - Gun+gun transfers stats and levels.
-- Gun+attachment welds.
+- Gun+attachment welds or upgrades a locked part in place.
 - Attachment+attachment composites.
 - Catalysts raise the fusion cap.
 
@@ -13,23 +13,24 @@ Full key-by-key defaults: [Configuration Reference](config-reference.md#kitbashi
 
 - Minecraft 1.21.1 / NeoForge 21.1.x
 - KubeJS 2101.7.x
-- Native TaCZ 1.21.1, 1.2.0+
+- Native TaCZ 1.21.1, 1.2.x LTS (1.2.0+)
+- **Required companion mod:** `tacz_innovations_kbhelper` (contract API v1, latest `0.2.31`) — needed for capacity/handling/hybrid magazines, anvil preview hints, tiered loot, and stability; the scripts fail closed if it is missing or outdated.
 - **Required for abilities:** Gunsmith Lib 7.x for Smart Lock, Explosive Rounds, and Elemental Rounds. Without it, fusion, welding, composites, catalysts, and stats still work, but ability rolls are unavailable. **AMR (Apotheosis: Modern Ragnarok)** is not required for abilities; it is an Apotheosis addon for gun enchantments.
 
-No TaCZ JS dependency. Loot and mob-drop scripts are independent and optional.
+No TaCZ JS dependency. Loot and mob-drop scripts are independent modules, but all shipped scripts require the companion mod.
 
 ## Baseline rules
 
-- Gun fusion starts at `3` with a hard cap of `20`; composite attachments start at `2` with a hard cap of `7`.
-- The composite layer safety cap defaults to `32` and is auto-raised to at least `maxAttachmentFusionCap + 1` when needed. It counts stored modifier layers, not fusion levels: a donor composite contributes its entire layer list, so repeated composite fusion can exceed the fusion cap in stored layers. At the cap, attachment+attachment fusion is rejected and the anvil logs the exact count; raise `attachmentFusion.maxLayers` for deeper chains.
-- Composite lore shows `Layers: current/32` separately from `Fusion: current/cap`, plus `Inherited: +N donor layers` and a `Stats:` delta for the composed recoil/spread/weight/ADS/damage contribution.
-- A donor's native stats become one inherited layer, and a donor composite contributes its whole stored layer list. Stat ceilings clamp the composed result, not a standalone attachment; calibrate them above the strongest native single-attachment values so intended attachment behavior is preserved.
-- Helpful reductions have a floor as well as the penalty ceiling, so beneficial stacking cannot become infinite: recoil stops at `85%` reduction, spread at `90%`, and ADS at `50%` faster. Both are configurable under `attachmentFusion.statCeilings` and apply only to composites; standalone attachments keep their native values.
-- `effective_range`, `ammo_speed`, `rpm`, and `knockback` now have composite ceilings too; previously they were uncapped.
-- The layer cap is a safety/performance bound on stored modifier descriptors and item data, not a stat cap. Composite stat magnitude is still bounded by `attachmentFusion.statCeilings`. `MULTIPLICATIVE` pre-composes layers into one while `CUMULATIVE` keeps them separate and grows the list faster.
-- Mode C rejects `EXTENDED_MAG`: extended magazines cannot be fused into composites because capacity follows TaCZ's native level data.
-- Fusion XP cost is `limits.baseXpCost + outputCount * limits.xpPerFusion`, clamped to `limits.maxXpCost` (`39` by default, `300` with Easy Anvils or Apothic Enchanting). Welding costs `weldXpCost 10` per transferred part plus `multiAttachmentLayerXpCost 1` per stored composite layer. Attachment composites cost `compositeXpCost 15` plus a compounding premium based on donor layers and stat terms (`compositeXpGrowth 1.08`, `compositeTermWeight 0.25`).
-- If an uncapper mod is loaded (default detection: `easyanvils`, `apothic_enchanting`), `limits.maxXpCost` rises to `limits.maxXpCostWithEasyAnvils` (`300`). Add other uncapper mod ids to `limits.anvilCostUncapMods`. High-layer composites reach the available cap while the layer cap and stat floors remain the safety bounds beyond it.
+- Gun fusion starts at `3` with a hard cap of `20`.
+- Attachment caps and layer limits come from the tier settings (`tiers.attachments`): unmarked and A-UF start at `2`, hard cap `7`, `32` layers; A-PF starts at `2`, hard cap `4`, `16` layers. Legacy fallbacks live under `limits` / `attachmentFusion`.
+- The layer cap counts stored modifier layers, not fusion levels: a donor composite contributes its entire layer list, so repeated composite fusion can exceed the fusion cap in stored layers. At the cap, attachment+attachment fusion is rejected and the log shows the exact count; raise the tier's `maxLayers` for deeper chains.
+- Composite lore shows `Layers: current/max` separately from `Fusion: current/cap`, plus `Inherited: +N donor layers` and a `Stats:` delta for the composed contribution.
+- A donor's native stats become one inherited layer, and a donor composite contributes its whole stored layer list. Stat ceilings clamp the composed result, not a standalone attachment; calibrate them above the strongest native single-attachment values.
+- Helpful reductions have a floor as well as the penalty ceiling so stacking cannot become infinite: recoil stops at `90%` reduction, spread at `95%`, ADS at `75%` faster, and RPM reductions cannot drop below `50%` of effective base (`attachmentFusion.statCeilings` / `rpmMinRatio`). Composite ceilings also cover `effective_range`, `ammo_speed`, `knockback`, explosion/movement/recoil-push specials, and more.
+- The layer cap is a safety/performance bound on stored modifier descriptors and item data, not a stat cap. `MULTIPLICATIVE` pre-composes layers into one while `CUMULATIVE` keeps them separate and grows the list faster.
+- **Extended magazines can now be welded and composited** (real mags, stat-only level-0 conversion kits/ammo mods, and hybrids). Hybrid capacity percent/tier is applied through the required companion mod using the higher tier's capacity table and reload scripts.
+- Fusion XP cost is `limits.baseXpCost + outputCount * limits.xpPerFusion`, clamped to `limits.maxXpCost` (`39` by default, `300` with Easy Anvils or Apothic Enchanting). Welding costs `weldXpCost 10` per transferred part plus `multiAttachmentLayerXpCost 1` per stored composite layer. Attachment composites cost `compositeXpCost 15` plus a compounding premium (`compositeXpGrowth 1.08`, `compositeTermWeight 0.25`).
+- If an uncapper mod is loaded (default detection: `easyanvils`, `apothic_enchanting`), `limits.maxXpCost` rises to `300`. Add other uncapper mod ids to `limits.anvilCostUncapMods`.
 
 ## Fusion modes
 
@@ -39,27 +40,35 @@ Each anvil input combination is toggled independently under `CONFIG.fusionModes`
 |---|---|---|
 | `gunGun` | A: gun + gun | `true` |
 | `gunAttachment` | B: gun + attachment weld | `true` |
+| `attachmentUpgrade` | In-place upgrade of a locked/welded mounted part | `true` |
 | `attachmentAttachment` | C: attachment + attachment composite | `true` |
 
-- All three modes ship enabled and stable. Setting a key to `false` disables that combination for new operations only; existing items keep their stored data and remain catalyst-upgradable.
+- All modes ship enabled; setting a key to `false` disables that combination for new operations only. Existing items keep working.
 - Mode D (cap catalysts) is gated separately by `CONFIG.catalyst.enabled`.
 
 ### Donor attachment welding (Mode A)
 
 - Donor attachments carry over in standard slot order: `SCOPE` → `MUZZLE` → `GRIP` → `STOCK` → `LASER` → `EXTENDED_MAG`.
-- Locked, occupied, hidden/disallowed, dummy, and composite `EXTENDED_MAG` parts are skipped.
+- Locked, occupied, hidden/disallowed, and dummy parts are skipped. Extended magazines (including composites) are eligible for donor carry-over and composites; hybrid capacity percent/tier is handled by the companion.
 - Multi-attachment transfer unlocks when the donor or chassis reaches Fusion `10`, or when the gun has already earned the persistent unlock (which survives later fusion).
 - At full unlock, every eligible compatible part transfers into an open slot and keeps its full stats.
 - Below the gate, only the first eligible part transfers unless the gun's cap is high enough for `multiAttachmentPartialFallback`, which transfers a weighted subset based on fusion progress and returns the rest.
 - At full or partial transfer, with `ejectOverflowAttachments` enabled, overflow or unsupported parts are returned to the player inventory when the result is taken; otherwise unpicked parts are consumed.
 - Each transferred part costs `weldXpCost`; composite parts add `multiAttachmentLayerXpCost` per stored layer.
-- The donor gun is consumed. Gun-level stats transfer separately from donor attachments so a transferred part is not double-counted; use Mode B if you want to keep a part on the chassis without consuming the donor gun.
-- A Jury-Rigged or welded overflow item is salvage only: Mode B rejects it as a new weld input. See [Glossary](../glossary.md).
-- Built-in attachment data does not automatically block a type: TaCZ also lists replaceable OEM/default parts there (for example, the AK-74M factory stock). Welds are gated by attachment type, not by the gun's item allow-list, so intentional off-whitelist welding still works.
+- The donor gun is consumed. Gun-level stats transfer separately from donor attachments so a transferred part is not double-counted.
+- **Strict tier donor rules** (below) apply to future fusions and are enforced for both guns and attachments; blocked pairs show hints.
+
+## Loot tiers (UF/PF and A-UF/A-PF)
+
+- Gun tier defaults are read live from the required companion's config (`unfusedGuns` / `prefusedGuns`) and mirrored in `tiers.unfusedGuns` / `tiers.prefusedGuns`; KubeJS reads them via companion getters at call time.
+- Attachment tier settings live in `tiers.attachments` (serial salt/prefixes, enabling, chance, caps, layers, dragon-head cost, baked bonus ranges).
+- **Baked attachment bonuses:** helpful modifier sides are amplified and harmful penalty sides are reduced toward neutral by the rolled percentage; numeric special effects are enhanced; boolean specials stay unchanged. A composite keeps the left shell's tier/baked bonus plus a share of the donor's baked terms.
+- **Strict donor rules:** PF gun chassis accepts UF or unmarked donors; UF chassis accepts UF only; unmarked chassis accepts unmarked only; PF and legacy pre-v2 donors are blocked everywhere. Attachment pairs: unmarked+unmarked, A-UF+A-UF, A-PF+A-UF/unmarked; never A-PF+A-PF.
+- Existing items are not rewritten by tier-rule changes.
 
 ## Catalyst configuration
 
-`CONFIG.catalyst.items` is gun-only while `CONFIG.catalyst.attachmentItems` is composite-only.
+`CONFIG.catalyst.items` is gun-only while `CONFIG.catalyst.attachmentItems` is composite-only (unmarked/A-UF). Dragon heads (`catalyst.dragonHeadItemId`) are the special catalyst for PF guns and A-PF attachments.
 
 | Catalyst | Gun yield | Gun XP | Attachment yield | Attachment XP |
 |---|---:|---:|---:|---:|
@@ -68,19 +77,20 @@ Each anvil input combination is toggled independently under `CONFIG.fusionModes`
 | Netherite Block | `+5` | `28` | not allowed | - |
 | Beacon | `+10` | `39` | not allowed | - |
 | Netherite Ingot | not allowed | - | `+2`, max cap `7` | `25` |
+| Dragon Head | PF guns up to cap `7` | `39` | A-PF up to cap `4` | `39` |
 
 - Full cap gains cost the listed XP; partial gains prorate XP. Catalyst lore shows the actual XP cost.
-- `requireAtCap` (default `true`): catalysts are only usable once the item is at its current fusion cap. Set `false` to allow pre-investing cap increases at any count (the pre-v1.0 behaviour).
+- `requireAtCap` (default `true`): catalysts are only usable once the item is at its current fusion cap. Set `false` to allow pre-investing cap increases at any count.
 
 ## Stat progression
 
 `gunFusion.statCurveExponent` controls how quickly stats approach the level-scaled ceiling.
 
-- Default exponent `0.72`: Lv. 10/20 is about 61% of the ceiling, and Lv. 20/20 reaches the full ceiling.
-- Default `statTargets` (damage `80`, armor ignore `0.8`, headshot `2.75`, pierce `5.5`) are calibrated to the default TaCZ gun pack, so a fully fused gun lands just above the pack's best-in-class. Retune per pack by setting each target above that pack's highest bare value so no gun is left without headroom.
-- `guaranteedStatShare` (default `0.25`) adds a floor per fusion.
+- Default exponent `0.70` with `curveBaseCapShare 0.60`: growth is smooth early and full ceiling at max level.
+- Default `statTargets` (`damage 50`, `armorIgnore 0.90`, `headshot 3.5`, `pierce 4.0`, `ammoSpeed 1000`) plus `relativeGains` / `baseGrants` / `categoryMultipliers` are calibrated around multiple gun packs; set targets above your pack's highest bare value so no gun is left without headroom.
+- `guaranteedStatShare` (default `0.30`) adds a floor per fusion.
 - `donorLevelInheritance` default `0.75`: a maxed `20/20` donor pushes a base chassis toward `15/20` before catalysts instead of stopping at `10/20`.
-- `donorBonusShare` default `0.50`: when the donor's effective stat is lower than the chassis, the output still inherits half of the donor's earned Kitbash bonus for damage, AP, headshot, and pierce. This prevents a maxed donor from being wasted on a higher-base chassis such as the M95. Base-stat advantage uses `statShare`; the earned-bonus path does not double-count when the donor is already higher.
+- `donorBonusShare` default `0.50`: when the donor's effective stat is lower than the chassis, the output still inherits half of the donor's earned Kitbash bonus for damage, AP, headshot, pierce, ammo speed, and composite donor baked terms.
 - `levelScaledStatCap: false` restores absolute ceilings.
 - Existing bonuses above the current ceiling are never reduced.
 
@@ -104,25 +114,32 @@ Each anvil input combination is toggled independently under `CONFIG.fusionModes`
 - `explosive.donorChance` (`0.35`): a separate donor path. Fusing a natively explosive donor rolls for Explosive Rounds at the shared level 15 gate, independent of the identity roll.
 - Potency scales with the gun's **current** fusion level and is recalculated on every fusion (`abilities.powerScaling.perLevel` `0.05`, `maxMultiplier` `2.5`): Explosive radius/damage grow from their stored base. Elemental effect count grows with fusion level, adding one effect per `levelsPerExtraEffect` levels up to `maxEffects`; a placed effect set only gains effects as the gun levels.
 - `smartLock`: categories, mode roll, range curve, target priority, hostiles-only, native skip IDs.
-
 - If the output becomes natively explosive, emulated Explosive Rounds are removed.
 - Elemental Rounds skip incendiary effects when the gun already ignites targets natively.
 
+## Tooltip, history, and inspect
+
+- `loreDetail`: `compact` (default) shows a readable summary; `full` shows the detailed breakdown (best with scrollable tooltips).
+- `maxLoreLines` caps tooltip lines; important ability/hint lines are preserved when trimming.
+- `history.*` controls stored build history, recent tooltip lines, chat page size, donor snapshots, and anvil inspect gestures (`history.inspect.*`).
+- Changing `loreDetail` restyles existing items on their next inventory update.
+
 ## Compatibility notes
 
-- Pin TaCZ (and AMR, if used) to known-good versions and test before pack release.
-- Standard six attachment slots only.
+- Pin TaCZ (and AMR, if used) to a supported 1.2.x LTS version and test before pack release.
+- Standard six attachment slots only; TaczCharm adds a seventh slot not included.
 - Smart Lock can be configured to skip guns with native fire control.
 - Gunsmith Lib airburst, proximity fuse, potion clouds, shields, and fire-control attachments are not yet inherited.
 - TaCZ Attributes is not integrated yet.
 - Single-player is the tested scope and this module is guarded off on dedicated servers by default.
-- A fully maxed multi-slot composite build may approach display-zero recoil/spread and very high accuracy. This is intended late-endgame single-player progression after hundreds of fusion levels, not a multiplayer balance baseline. A multiplayer variant with aggregate per-gun stat floors is separate v2/v3 scope.
+- A fully maxed multi-slot composite build may approach display-zero recoil/spread and very high accuracy. This is intended late-endgame single-player progression after hundreds of fusion levels, not a multiplayer balance baseline.
 
 ## Verification checklist
 
-1. Reload or restart with the world closed and check `latest.log` for errors.
-2. Fuse a base gun with a low donor.
+1. Install the matching companion jar, restart with the world closed, and check `latest.log` for no dependency/contract errors.
+2. Fuse a base gun with a low donor and inspect the build record.
 3. Fuse a base gun with a heavily fused donor and verify `Inherited:`.
-4. Test scrap stopping at cap `10`, end crystal/block/beacon gun caps, and attachment scrap/ingot caps.
-5. Fire each ability and check `Ability:` lore.
-6. Restart and verify levels, stats, abilities, and lore persist.
+4. Test scrap stopping at cap `10`, end crystal/block/beacon gun caps, attachment scrap/ingot caps, and dragon-head PF/A-PF caps.
+5. Open a fresh chest and confirm UF/PF and A-UF/A-PF tiered loot; test blocked donor hints.
+6. Fire each ability and check `Ability:` lore.
+7. Restart and verify levels, stats, abilities, history, and lore persist.

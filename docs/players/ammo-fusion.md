@@ -27,7 +27,7 @@ When your offhand is empty, auto mode picks the caliber you are most short on:
 ## What to expect
 
 - Every conversion is **lossy**: you always get slightly less value than you put in.
-- The conversion rate follows the pack's own ammo recipes, so expensive calibers take much more source ammo.
+- The conversion rate follows the pack's own ammo crafting recipes, so expensive calibers take much more source ammo. Custom/unpriced ammo is blocked unless the pack explicitly sets a value for it.
 - It uses your **whole stockpile** of the held caliber: main inventory first, then backpacks and shulkers carried in your inventory. Curios are **not** counted as ammo stock.
 - Optional: Sophisticated Backpacks/Storage (or another supported carried container) enables carried-container scanning; without it, only the main inventory and vanilla shulkers are scanned.
 - TaCZ ammo boxes count as stock, but ammo is not drawn out of them.
@@ -36,6 +36,7 @@ When your offhand is empty, auto mode picks the caliber you are most short on:
 - Turning special/explosive ammo into normal rounds is expensive while auto mode skips those calibers, but you can still choose them explicitly in the offhand.
 - Only the **main-hand** interaction is consumed; right-clicking with the offhand is ignored.
 - Auto mode never targets the caliber you are holding, calibers whose only carried guns are infinite-reload, steep/forbidden groups, or excluded ammo.
+- Ammo types with a stack size above 99 are not convertible; produced stacks are capped to stay save-safe.
 
 ## Tips
 

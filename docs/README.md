@@ -1,6 +1,6 @@
 # Documentation
 
-The modules are highly customizable, so feel free to configure whatever's the right balance for you or your pack. Baselines are balanced around TaCZ's default gun pack and config.
+The modules are highly customizable, so feel free to configure whatever's the right balance for you or your pack. v2.0.0 baselines are balanced around multiple gunpacks and the required KB Helper companion mod; see [Good to Know](good-to-know.md) and the [Configuration Reference](pack-creators/config-reference.md) for details.
 
 ## Players
 
@@ -8,7 +8,7 @@ The modules are highly customizable, so feel free to configure whatever's the ri
 - [Wildcard Loot](players/wildcard-loot.md)
 - [Mob Ammo Drops](players/mob-drops.md)
 - [Ammo Fusion](players/ammo-fusion.md)
-- [Compatibility Modules](players/compatibility.md)
+- [Compatibility and Companion Mod](players/compatibility.md)
 
 ## Pack Creators
 
@@ -17,10 +17,10 @@ The modules are highly customizable, so feel free to configure whatever's the ri
 - [Wildcard Loot](pack-creators/wildcard-loot.md)
 - [Mob Ammo Drops](pack-creators/mob-drops.md)
 - [Ammo Fusion](pack-creators/ammo-fusion.md)
-- [Compatibility Modules](pack-creators/compatibility.md)
+- [Compatibility and Companion Mod](pack-creators/compatibility.md)
 
 ## Shared
 
 - [Glossary](glossary.md)
 - [Good to Know](good-to-know.md)
-- [Upgrading to v1.0.0](upgrading.md)
+- [Upgrading to v2.0.0](upgrading.md)

@@ -4,7 +4,7 @@ Short answers to the questions that come up most often. These apply to both play
 
 ## No Luck or Looting scaling
 
-- Fixed numbers: the wildcard **10% chest gate**, the **0.5% non-gun equipment bonus** (5% inside that gate), and the **20% mob ammo check**.
+- Fixed numbers: the wildcard **10% chest gate**, the **0.5% non-gun equipment bonus** and **0.5% loose attachment pool** overall (each 5% inside that gate), and the **20% mob ammo check**.
 - Luck potions, Luck attributes, and Looting swords do not multiply them.
 
 ## Container rolls
@@ -24,11 +24,17 @@ Short answers to the questions that come up most often. These apply to both play
 ## Why sidearms look more "fully kitted"
 
 - TaCZ has six attachment slot types, but each gun enables only a subset.
-- The generator rolls a count from 0 to 6 and clamps it to the gun's actual editable slots; rolls above the slot cap fold into the maximum.
-- A **1-slot** gun is fully fitted **28.5%** of the time when rolled.
-- A **2-slot** gun is fully fitted **16.0%** of the time.
-- A **6-slot** rifle is bare **71.5%** of the time and fully fitted only **0.5%** of the time.
+- The generator rolls a count from 0 to 6 (defaults: 0 `50%`, 1 `20%`, 2 `15%`, 3 `7.5%`, 4 `5%`, 5 `2%`, 6 `0.5%`) and clamps it to the gun's actual editable slots; rolls above the slot cap fold into the maximum.
+- A **1-slot** gun is fully fitted **50%** of the time when rolled.
+- A **2-slot** gun is fully fitted **30%** of the time.
+- A **6-slot** rifle is bare **50%** of the time and fully fitted only **0.5%** of the time.
 - This is intended, not a bug: a sidearm has fewer places to put parts, so its high-count rolls collapse into its maximum.
+
+## Loot tiers (UF/PF and A-UF/A-PF)
+
+- New wildcard guns and loose attachments are tiered by the **required companion mod**: most are **Unfused (UF / A-UF)** with a small baked bonus; rare rolls become **Pre-Fused (PF / A-PF)** with a larger bonus and their own dragon-head upgrade track.
+- **Strict donor rules:** PF guns accept UF or unmarked donors; UF guns accept UF only; unmarked guns accept unmarked only; PF/legacy pre-v2 donors are blocked. Attachment pairs: unmarked+unmarked, A-UF+A-UF, A-PF+A-UF/unmarked; never A-PF+A-PF.
+- Existing items from older versions are untouched and behave as unmarked; tier rules only affect future fusions.
 
 ## Jury-Rigged parts
 
@@ -53,35 +59,35 @@ Short answers to the questions that come up most often. These apply to both play
 - Fusion abilities (Smart Lock, Explosive Rounds, Elemental Rounds) require **Gunsmith Lib 7.x**, not AMR.
 - A pack with Gunsmith Lib but no AMR still gets every fusion ability.
 
-## Optional integrations: Gunsmith Lib, Curios, Sophisticated Backpacks
+## Optional integrations: Companion, Gunsmith Lib, Curios, Sophisticated Backpacks
 
 | Integration | What it enables | Without it |
 |---|---|---|
+| **KB Helper companion mod** | Capacity/handling/hybrid magazines, anvil hints, tiered loot, live wildcard injection, enchantment stability, HUD/settings screens | **Required for the addon** — missing/outdated companion disables the scripts with one clear log error (companion can still run standalone with script-only sections hidden) |
 | **Gunsmith Lib 7.x** | Fusion abilities: Smart Lock, Explosive Rounds, Elemental Rounds | Fusion, welding, composites, catalysts, and stats still work, but ability lines never appear |
 | **Curios** | Mob ammo drops scan worn Curios for carried guns and reserves | Mob drops scan only the main inventory and carried containers. Ammo fusion never counts Curios ammo either way |
 | **Sophisticated Backpacks/Storage** (or another supported carried container) | Mob ammo drops and ammo fusion scan and draw from carried backpacks and shulkers | Only the main inventory and vanilla shulkers are available |
 
 ## Are the modules independent?
 
-Yes. The four main gameplay modules are separate and can be installed individually:
+Each shipped script is its own module and can be installed individually as a subset, but **all shipped scripts require the companion mod** and verify its contract at startup:
 
-- `tacz_wildcard_loot.js` -> independent wildcard loot.
+- `tacz_core.js` -> compiled runtime for kitbashing, wildcard loot, loot tiers, and abilities (replaces the old kitbash/wildcard scripts).
 - `tacz_mob_ammo_drops.js` -> independent mob ammo drops.
 - `tacz_ammo_fusion.js` -> independent Fletching Table ammo fusion.
-- `tacz_kitbash_fusion.js` -> Anvil fusion, welding, composites, catalysts, and abilities.
-- `tacz_compats/*` -> optional compatibility modules. Install only what your pack needs.
+- `tacz_compats/tacz_ali_compat.js` -> optional ALI diagnostic module. Install only if your pack needs it.
 
-Each module has its own config:
+Each module has its own config (the kitbash/wildcard/tiers settings live in `tacz_core.js`):
 
 - Changing one module's balance values does not change another module's behavior.
 - Configure each module separately.
 
 ## First launch and `kubejs/data`
 
-- On a fresh install or after the cache becomes stale, the addon writes generated loot tables into `kubejs/data` so the next launch loads the complete pool natively.
+- On a fresh install or after the cache becomes stale, the addon generates loot tables; restart once after installing so the tables are ready for the next launch.
 - `writeDataPackToDisk: 'auto'` also mirrors them during data generation when Advanced Loot Info is installed.
-- A one-time reload can refresh the current session.
-- Normal startup reloads wait until no player is connected, or until the next launch/world reload.
+- The required companion mod injects containers live, so new containers in the current session are ready without needing `/reload`.
+- Legacy startup reload settings remain only as offline/fallback safeguards. Do not run `/reload` with enchanted guns loaded; use a full restart.
 
 ## Fletching Table sneak-clicking
 

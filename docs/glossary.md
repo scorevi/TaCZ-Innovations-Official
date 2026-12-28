@@ -4,7 +4,9 @@ Short definitions for the terms that show up in TaCZ Innovations tooltips, guide
 
 ## Anvil and fusion
 
-- **Anvil kitbashing** -> using the anvil to fuse guns, weld attachments onto a gun, or fuse two attachments. The left item is the base while the right item is the donor.
+- **Anvil kitbashing** -> using the anvil to fuse guns, weld attachments onto a gun, upgrade a locked/welded part in place, or fuse two attachments. The left item is the base while the right item is the donor. Both are consumed.
+- **Origin serial** -> a permanent identity code assigned to a fused item.
+- **Build history** -> a saved log of fusions, welds, upgrades, and catalysts shown in the anvil build record (hold Sneak at an anvil or inspect via chat).
 - **Mode A / Mode B / Mode C / Mode D** -> the anvil fusion operations: gun+gun, gun+attachment, attachment+attachment, and catalyst cap increases.
 - **Chassis** -> the left-hand gun in gun+gun fusion. It is the gun that survives.
 - **Donor** -> the right-hand input. It is consumed.
@@ -20,7 +22,10 @@ Short definitions for the terms that show up in TaCZ Innovations tooltips, guide
 
 - **Composite attachment** -> an attachment made by fusing two attachments of the same type. It stores inherited layers.
 - **Layer** -> one stored modifier/stat entry inside a composite. `Layers: x/y` is a count of layers, not fusion levels.
-- **Layer cap** -> a safety/performance limit on stored composite layers, separate from the fusion cap.
+- **Layer cap** -> a safety/performance limit on stored composite layers, separate from the fusion cap. Defaults to 32 layers for unmarked/A-UF attachments and 16 for A-PF attachments.
+- **Hybrid magazine** -> a fused extended magazine that can gain capacity percent and/or use a higher capacity tier (requires the companion mod). Capacity uses TaCZ's native tier table plus companion bonuses.
+- **Loot tier markers** -> **UF / PF** for wildcard guns and **A-UF / A-PF** for loose attachments; see Loot tiers below.
+- **Strict donor rules** -> tier compatibility rules for fusion: PF accepts UF or unmarked donors; UF accepts UF only; unmarked accepts unmarked only; PF and legacy pre-v2 donors are never accepted. Attachment pairs: unmarked+unmarked, A-UF+A-UF, A-PF+A-UF/unmarked; never A-PF+A-PF.
 - **Supported slot/type** -> the gun accepts that attachment **type** in its refit slots. Transfer respects this.
 - **Item support list** -> the attachment's own "supported guns" list. Gun+gun donor transfer intentionally allows off-whitelist items when the **type** is supported.
 - **Off-whitelist weld** -> welding an attachment whose item is not on the gun's normal allow-list. Mode B intentionally permits this.
@@ -35,7 +40,14 @@ Short definitions for the terms that show up in TaCZ Innovations tooltips, guide
 - **Jury-Rigged** -> an off-spec part installed on a wildcard gun or attachment. It is marked as locked/one-way.
 - **Ejected part** -> an overflow donor attachment returned to the inventory.
 - **Important Jury-Rigged rule:** a Jury-Rigged part can be returned as salvage, but once it is a loose ejected item it **cannot be re-welded** onto another gun with Mode B, even if the target gun supports the type and has a free slot. The red X is intentional. A normal attachment is different.
-- **Normal vs composite extended mag:** a normal extended magazine can weld only if the target has native extended-mag capacity. A composite extended magazine is rejected.
+- **Extended magazine fusion:** extended magazines can now be welded/fused into composites; hybrid capacity percent/tier is applied through the required companion mod. A normal extended magazine can weld if the target has native extended-mag capacity; a composite extended magazine is accepted as a donor under normal composite rules.
+
+## Loot tiers
+
+- **Unfused (UF / A-UF)** -> the common tiered loot item with a small baked bonus. UF guns use `UF-...` serials; A-UF attachments use `A-UF-...` serials.
+- **Pre-Fused (PF / A-PF)** -> rarer tiered loot with a larger baked bonus and its own progression track (`PF-...` / `A-PF-...`). PF guns start at fusion level 1/cap 3 and can reach cap 7 with dragon heads; A-PF attachments start at level 1, max cap 4, 16 layers, and two dragon-head upgrades.
+- **Unmarked** -> a crafted or older attachment with no tier marker.
+- **Baked bonus** -> a small permanent bonus rolled at tier stamping. For attachments, helpful modifier sides are boosted and harmful penalty sides are reduced toward neutral by the same percentage; numeric special effects are enhanced and boolean specials stay unchanged. Shown as `A-UF Baked:` / `A-PF Baked:`.
 
 ## Multi-transfer and returns
 
@@ -57,6 +69,7 @@ Short definitions for the terms that show up in TaCZ Innovations tooltips, guide
 
 ## Compatibility and safety
 
+- **KB Helper companion mod (`tacz_innovations_kbhelper`)** -> required Java companion for the addon (contract API v1, latest `0.2.31`). Provides capacity/handling upgrades, hybrid magazines, anvil hints, tiered loot, dynamic wildcard injection, enchantment save/sync stability, HUD options, and responsive settings screens. It can run standalone with script-only sections hidden.
 - **Gunsmith Lib** -> optional library required for fusion abilities.
 - **AMR / Apotheosis: Modern Ragnarok** -> optional enchantment ecosystem compatibility. Not required for abilities.
 - **Apothic Enchanting** -> Apotheosis-family module that also removes the vanilla anvil cost cap.
@@ -69,4 +82,5 @@ Short definitions for the terms that show up in TaCZ Innovations tooltips, guide
 ## Migration and data
 
 - **Legacy item** -> an item from an older addon version that predates the current tooltip or data format; it restyles automatically.
-- **Cache rebuild** -> wildcard loot tables regenerate automatically when your gun packs change or the addon updates. No manual cache editing is needed.
+- **Cache rebuild** -> wildcard loot tables regenerate automatically when your gun packs, tier settings, or the addon update. No manual cache editing is needed.
+- **Required companion guard** -> every shipped script checks the companion contract at startup; missing/outdated companion logs one `REQUIRED DEPENDENCY` error and disables addon behavior cleanly.

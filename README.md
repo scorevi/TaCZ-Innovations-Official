@@ -6,17 +6,17 @@
 
 Now available on **[CurseForge](https://www.curseforge.com/minecraft/customization/tacz-innovations)**! 
 
-What started as a **personal** mod of mine, now a highly modular bundle of mods for **Minecraft NeoForge 1.21.1** and **TaCZ 1.2.0+**, exclusively made for **single-player / LAN** only. 
+What started as a **personal** mod of mine, now a highly modular bundle of mods for **Minecraft 1.21.1 (NeoForge 21.1.x)** and **TaCZ 1.2.x LTS**, exclusively made for **single-player / LAN** only. 
 
 ## Why I've built this 
 The sole reason why I made these mods is because I've long wanted to explore the true untapped, a bit unconventional and full-potential capabilities of TaCZ that can be adapted anywhere with various gunpacks, wherein it actually improves the gun and attachment stats natively as well as **giving each weapon its own identity**, something the existing addons/mods in the modding platforms are currently lacking.
 
 ## Core Concepts Behind the Project
-- **Modularity:** All systems work as individual entities rather than a monolithic package. Each loot generation, ammo drop, weapon kit bashing, and ammo conversion does its job and stays configurable. Players and pack creators have full control to adjust the balance to the particular world. The companion mod remains modular to the main modules.
+- **Modularity:** All systems work as individual entities rather than a monolithic package. Each loot generation, ammo drop, weapon kit bashing, and ammo conversion does its job and stays configurable. Players and pack creators have full control to adjust the balance to the particular world. The KB Helper companion mod is required for v2.0.0+ and follows the addon's contract handshake, while remaining usable standalone with script-only settings hidden.
 
 - **Agnostic-driven:** All systems are made to be adaptable to whatever is currently installed, not based on hard-coded list of weapons, pack names, or folder naming guesses. The addon reads live guns, attachments and container tables dynamically and performant. It fully functions with minimal setups as well as with various gunpacks without any need for individual pack patching.
 
-- **Reliability and integrity:** Fully constructed using only those features that TaCZ offers natively, leaving intact all aspects of base mod mechanics and animations. Stat limits prevent over-upgrades from turning each gun into something else, and random loot chances don't take into account any additional luck and modifiers. Existing loot is kept safe for further updates, and in case some optional part is not available, only that part gets disabled while everything else keeps working.
+- **Reliability and integrity:** Fully constructed using only those features that TaCZ offers natively, leaving intact all aspects of base mod mechanics and animations. Stat limits prevent over-upgrades from turning each gun into something else, and random loot chances don't take into account any additional luck and modifiers. Existing loot is kept safe for further updates, and enchantment references are stabilized at save/sync boundaries by the companion mod. Every shipped script independently checks the required companion contract at startup and fails closed with one clear log error if it is missing or outdated, instead of running with partial or unsafe behavior.
 
 - **Experience-driven:** The addon emphasizes the way the experience feels through the first hours and throughout the whole game, rather than adding additional options like crafting, recipe restrictions, or stat overgearing. Loot will remain interesting, every gun will retain unique characteristics and tradeoffs, and nobody will dictate how you should play the game. The addon is backed up by clear documentation to ensure the understanding of every mechanic.
 
@@ -24,24 +24,25 @@ The sole reason why I made these mods is because I've long wanted to explore the
 
 ## Features
 
-- **[MODULE] Global Loot Tables:** randomized TaCZ guns, attachments, spare ammo, and rare Jury-Rigged parts in dungeon, crate, and barrel containers. Supports **most** structures from **vanilla** and **modded** loot tables.
+- **[MODULE] Global Loot Tables:** randomized TaCZ guns, attachments, spare ammo, rare Jury-Rigged parts, and tiered **Unfused (UF)** / **Pre-Fused (PF)** guns plus **A-UF / A-PF** loose attachments in dungeon, crate, and barrel containers. Supports **most** structures from **vanilla** and **modded** loot tables.
 - **[MODULE] Smart Mob Ammo Drops:** hostile mobs can drop ammo for the calibers you actually carry, favoring your held gun and calibers running low.
-- **[MODULE] Anvil Kitbashing:** fuse guns, weld attachments onto guns, and build attachment composites at an anvil into a leveled, identity-bearing equipment with optional level-scaled abilities.
-  - **[CORE] Weapon Progression:** catalysts, donor-level inheritance, level-scaled stats, and one-shot ability identity rolls. Give every weapon its own unique identity.
+- **[MODULE] Anvil Kitbashing:** fuse guns, weld attachments onto guns, upgrade locked parts in place, and build attachment composites (including hybrid extended magazines) at an anvil into leveled, identity-bearing equipment with one-shot level-scaled abilities and permanent build history/inspect records.
+  - **[CORE] Weapon Progression:** catalysts, donor-level inheritance, level-scaled stats and ammo speed, strict loot-tier donor rules, and one-shot ability identity rolls. Give every weapon its own unique identity.
 - **[MODULE] Ammo Fusion:** converts surplus ammo into a chosen or currently-needed caliber at a lossy, recipe-derived rate via the Fletching Table.
+- **[COMPANION] KB Helper (required):** fusion magazine capacity (`Capacity:`), permanent handling speed-ups (`Handling:`), hybrid magazine percent/tier, anvil preview hints, dynamic wildcard container injection, enchantment save/sync stability, optional HUD readability and tier slot borders, and responsive server/client settings screens with a single-player Debug > Rebuild Wildcard Loot tool.
 
 **BALANCING DISCLAIMER**: 
 
 For v1.0.0 and below - The configurations' baselines are balanced around TaCZ's default gun pack and config. So barebones and no 3rd-party gun packs.
 
-For post-v1.0.0 version updates, the baselines are balanced around multiple, various gunpacks (pre-1.2.0/1.20.1) installed from CurseForge and their latest configurations in extensive playtesting and used the TaCZ's built-in gunpack compat conversion tool. The addon **scales seamlessly** whether you remove or add more gunpacks.
+For v2.0.0 and later - The configurations' baselines are balanced around multiple, various gunpacks (1.21.1 conversions of pre-1.2.0/1.20.1 packs) installed from CurseForge and their latest configurations in extensive playtesting and used the TaCZ's built-in gunpack compat conversion tool. The addon **scales seamlessly** whether you remove or add more gunpacks.
 
 ## Requirements
 
-- Minecraft NeoForge 1.21.1
+- Minecraft 1.21.1 with NeoForge 21.1.x
 - KubeJS 2101.7.x
-- Official TaCZ 1.21.1 (1.2.0+)
-- KB Helper companion mod (for v2.0.0 and later - to ensure stability and compatiblity)
+- Official TaCZ 1.21.1 (1.2.x LTS, 1.2.0+)
+- **Required for v2.0.0+:** **KB Helper companion mod** (`tacz_innovations_kbhelper`, contract API v1, latest `0.2.31`) — install the matching jar in your instance's `mods/` folder. Missing or outdated companion disables the addon scripts with one clear log error. GitHub bundles include the companion jar and `INSTALL.txt`; on CurseForge the companion is a separate download marked as a required dependency.
 - At least one gun pack (Note: TaCZ already includes a default pack)
 
 ### Optional:
@@ -50,30 +51,34 @@ For post-v1.0.0 version updates, the baselines are balanced around multiple, var
 - Gunsmith Lib 7.x for **fusion abilities** 
   * Fusion and loot still work without it
   * If you have AMR (Apotheosis Modern Ragnarok) mod, it already comes with Gunsmith Lib 7.0.1 so no further installation required.
+- Advanced Loot Info (ALI) for loot-viewer integration (the optional ALI diagnostic module logs drift)
  
 > [!IMPORTANT]
-> No external dependencies since TaCZ currently doesn't natively support KubeJS integration. This addon does not **depend** on the [TaCZ JS](https://www.curseforge.com/minecraft/mc-mods/tacz-js) mod, no references are mentioned.
+> The only external dependency is the **required KB Helper companion mod** for v2.0.0+. TaCZ itself still has no native KubeJS integration. This addon does not **depend** on the [TaCZ JS](https://www.curseforge.com/minecraft/mc-mods/tacz-js) mod, and no references are mentioned.
 
 ## Compatibility
 
-- **Compatibility modules** are now optionally available for certain mods and a general enchantment compatibility from other mods. With the companion mod, these modules will be deprecated permanently.
+- **Compatibility modules:** the old enchantment/AMR repair compat scripts were removed in v2.0.0 — enchantment holder stability is handled directly by the required companion mod at save/sync boundaries. Only the optional `tacz_ali_compat.js` diagnostic module remains; its config and behavior are optional and inert without ALI.
 - Single-player and LAN scope. No plans for multiplayer support, unless you pay me well enough to do so.
 - TaCZ APIs are version-sensitive, test before updating a pack.
-- The core scripts are independent. You may use any subset.
-- Only current and upcoming future TaCZ versions will be supported!
+- Each shipped script is its own independent module, but all shipped scripts require the companion mod and verify its contract version at startup.
+- Only current and upcoming future TaCZ 1.2.x versions will be supported! No backports are planned.
 
 ### Gun Pack Compatibility
 
-* **Inclusions:** The release archive contains only the KubeJS scripts. Third-party TaCZ gun packs are not bundled in the download.
+* **Inclusions:** The GitHub bundled archive contains the KubeJS scripts, the matching required companion jar, and `INSTALL.txt`. Third-party TaCZ gun packs are not bundled in the download. On CurseForge, the script package and companion jar are separate downloads with the companion marked as a required dependency.
 * **Default support:** Works out of the box with the built-in **Timeless and Classics Zero** gun pack.
 * **Additional gun packs:** The modules detect loaded TaCZ firearms automatically, so any extra gun packs you add to your instance will work without extra setup.
 
 ## Install
 
-1. **Download** the latest release from the right sidebar on this page.
-2. **Extract and merge** the contents directly into your instance's **`kubejs/`** folder.
-   * *Optional:* Remove the script files for any module you do not want to use.
-3. **Restart** your game or run **`/reload`** in-game to load the scripts.
+1. **Download** the latest release from the right sidebar on this page (or the bundled archive with the companion jar from GitHub).
+2. **Close Minecraft fully** and back up your world.
+3. **Install the companion mod:** copy the matching `tacz_innovations_kbhelper-0.2.31.jar` into your instance's **`mods/`** folder. Keep only one companion jar in `mods/`. On CurseForge, install the companion file from its separate project.
+4. **Install the scripts:** copy the contents of the archive's **`kubejs/`** folder into your instance's **`kubejs/`** folder, keeping the **`[TaCZ Innovations]/`** folder intact (it contains `tacz_core.js`, `tacz_mob_ammo_drops.js`, `tacz_ammo_fusion.js`, and `tacz_compats/tacz_ali_compat.js`).
+   * *Upgrading from v1.0.0?* Delete the entire old `kubejs/server_scripts/[TaCZ Innovations]/` folder first (and old root-level TaCZ scripts from pre-v1 installs) so removed v1 files (`tacz_kitbash_fusion.js`, `tacz_wildcard_loot.js`, old enchantment-repair compat scripts) do not remain. Copy custom `CONFIG` values into the new config blocks manually — they are not migrated automatically.
+   * *Optional:* Remove the script files for any module you do not want to use if you do not need that feature.
+5. **Restart** your game. Do not hot-reload with `/reload` while enchanted guns are loaded — use a full restart, and on first install let the loot tables generate for the next launch.
 
 ## Documentation (must read!)
 

@@ -1,12 +1,20 @@
-# Compatibility modules for pack creators
+# Compatibility and Companion Mod for Pack Creators
 
-The compat modules are optional compatibility bridges. They never change loot, fusion, or mob-drop balance.
+The **KB Helper companion mod** is a required dependency for v2.0.0+. It is a separate Java project (`tacz_innovations_kbhelper`, contract API v1, latest `0.2.31`) installed in `mods/`; the optional compat modules still ship as small JS bridges alongside the scripts.
 
-Full config defaults: [Configuration Reference](config-reference.md#compatibility-modules).
+Full config defaults: [Configuration Reference](config-reference.md#compatibility-modules-and-diagnostics).
+
+## Required companion mod
+
+- Every shipped script checks for the companion mod and its contract API at startup (build-time parity is verified against `CompanionContract.java`).
+- Missing or outdated companion: the central script logs one `REQUIRED DEPENDENCY` error and all shipped scripts register no behavior. Standalone scripts exit silently after the same check.
+- The companion works standalone without the script addon: script-only settings categories (`unfusedGuns`, `prefusedGuns`) and the Debug tab are hidden automatically (title-screen scan validates the script's contract constant too), stored values stay preserved, companion-only settings stay editable, one info log plus a screen status note report the state, and Reset Defaults resets only visible catalog entries. The HUD Slot Borders tab stays available for existing tiered items with a note that new tiered items will not be generated.
+- The companion's settings screens are responsive with a fixed panel/row/preview/footer layout across tabs; title-screen server values show saved TOML read-only; fraction options show percentage hints; Debug > Rebuild Wildcard Loot is single-player/integrated-server only, is consumed even while startup readiness is pending, re-arms readiness, and syncs live companion tier config before rebuilding.
+- GitHub bundled archive includes the matching companion jar plus root `INSTALL.txt`; CurseForge publishes the scripts-only archive and companion jar separately (companion marked as a Required Dependency on the addon project; no instruction files inside either CF archive).
 
 ## Modules
 
-TaCZ Innovations ships its optional third-party integrations as separate modules alongside the gameplay scripts.
+TaCZ Innovations ships one optional third-party diagnostic module alongside the required companion:
 
 - Each compat module is inert unless its target mod is loaded.
 - Each carries no gameplay logic of its own.
@@ -15,28 +23,14 @@ TaCZ Innovations ships its optional third-party integrations as separate modules
 | Module | Targets | Responsibility |
 |---|---|---|
 | `tacz_ali_compat.js` | Advanced Loot Info | Verifies wildcard loot is present for ALI and logs drift. No drop logic. |
-| `tacz_enchant_compat.js` | Any enchantment | Repairs stale enchantment references on enchanted items so network sync and world saves do not fail. |
-| `tacz_amr_compat.js` | Apotheosis: Modern Ragnarok (AMR) | Repairs stale AMR enchantment references on TaCZ guns promptly after item changes, on login/reload, and on a periodic pass. **Not required for fusion abilities.** |
 
-- All three check for their dependency at load and log once if it is absent.
-- None are required; install only the ones your pack needs.
+- The old v1 `tacz_enchant_compat.js` and `tacz_amr_compat.js` repair scripts were removed. Enchantment stability is owned by the companion mod's serialization-boundary fixes.
 
 > **Abilities are separate.**
 >
 > - Smart Lock, Explosive Rounds, and Elemental Rounds require **Gunsmith Lib 7.x**, not AMR.
 > - **AMR (Apotheosis: Modern Ragnarok)** is an Apotheosis addon that makes TaCZ guns enchantable.
-> - The AMR module only affects enchantment stability and Projection Magic ammo behavior.
 > - A pack with Gunsmith Lib and no AMR still gets every fusion ability.
-
-## Why enchantment compatibility exists
-
-- Enchantments on saved items can become stale when the game reloads its data, such as after a `/reload` or a script change.
-- The next inventory sync can then disconnect the client, or saving can fail with a registry error.
-- This is registry hygiene, not a bug in any one mod.
-
-- `tacz_enchant_compat.js` is the general guard. It detects broken enchantment references and repairs them while preserving every enchantment and level exactly. It runs on login, after a reload, and on a short timer.
-- `tacz_amr_compat.js` is the faster AMR-focused pass. It repairs a gun when its stack changes and also runs on login, reload, and a short fallback interval. It only touches TaCZ guns carrying AMR enchantments.
-- Removing `tacz_amr_compat.js` leaves `tacz_enchant_compat.js` as the slower fallback; removing both returns the raw platform behavior.
 
 ## AMR integration notes
 
@@ -46,13 +40,13 @@ TaCZ Innovations ships its optional third-party integrations as separate modules
 
 ## Configuration surface
 
-- `tacz_enchant_compat.js`: `enabled`, `repairTickInterval`, `debug`.
-- `tacz_amr_compat.js`: `enabled`, `amrNamespace`, `gunItems`, `sweepIntervalTicks`, `verbose`, `debug`.
 - `tacz_ali_compat.js`: `enabled`, `expectedFamilies`, `requireModifier`, `requireTable`, `debug`.
+- Companion server config: `unfusedGuns`, `prefusedGuns`, capacity/magazine/handling caps, and HUD/client options are edited through the companion's in-game settings screens or config files.
 
 ## Integration notes
 
-- Pin TaCZ (and AMR, if used) versions and test before release.
-- `tacz_amr_compat.js` only helps with AMR's enchantment support; without AMR the module is inert.
+- Pin TaCZ (and AMR, if used) versions and test before release; supported line is TaCZ 1.2.x LTS.
+- The companion is required for the addon; it does not require KubeJS directly and can run standalone.
 - Never hot-reload scripts into a live world while enchanted items are loaded; install with the world closed and restart.
+- Do not use `/reload` with enchanted guns loaded; the companion's stability fixes protect save/sync boundaries, but a full restart is always safer.
 - See [Good to Know](../good-to-know.md) for common questions.
