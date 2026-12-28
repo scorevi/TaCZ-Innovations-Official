@@ -15,9 +15,9 @@ Mob Ammo Drops keeps you fighting by making hostile mobs drop ammo for the guns 
 
 - **Carried guns anywhere in the inventory count.** A gun in a backpack still supplies its caliber.
 - **Hotbar guns get a big lean.** Hotbar calibers weigh `8×` while not overstocked (`heldGunWeightMultiplier 4×` × `hotbarPriority 2×`) and `3×` when stocked.
-- **What you actually need.** A caliber you are running low on (including rounds loaded in the magazine) is prioritized; a stockpiled caliber is deprioritized. A nearly empty gun is the most likely to receive a drop.
+- **What you actually need.** A caliber you are running low on (including rounds loaded in the magazine) is prioritized. A stockpiled caliber is deprioritized. A nearly empty gun is the most likely to receive a drop.
 - **Magazine counts as supply.** Rounds loaded in a gun count as partial reserve, so a gun with a full magazine and no spare ammo counts as low, not empty.
-- **Backpacks, shulkers, and Curios** count toward carried guns and reserves when scanning is enabled. Curios worn-slot scanning requires the Curios mod; carried-container scanning works with Sophisticated Backpacks/Storage and other supported containers. Without those optional mods, only the main inventory and vanilla shulkers are scanned.
+- **Backpacks, shulkers, and Curios** count toward carried guns and reserves when scanning is enabled. Curios worn-slot scanning requires the Curios mod. Carried-container scanning works with Sophisticated Backpacks/Storage and other supported containers. Without those optional mods, only the main inventory and vanilla shulkers are scanned.
 - **Infinite-reload guns** are treated as self-sustaining and do not hog the ammo pool.
 - **Special weapons are skipped.** Melee gear, throwables, and device-style weapons are not real firearms, so their ammo never drops as loose rounds. This includes grapple hooks, energy cells, flare gadget ammo, and magazine-count curios like the Opti. Fuel-fed blaster ammo drops as a single item per successful drop.
 - **Projection Magic.** A caliber stops dropping when every gun you carry of it has **Projection Magic** from **Apotheosis: Modern Ragnarok (AMR)** (it recycles its own bullets). A second gun of the same caliber without Projection Magic keeps the caliber in the pool.
@@ -35,7 +35,7 @@ Mob Ammo Drops keeps you fighting by making hostile mobs drop ammo for the guns 
 ## Killing without a gun
 
 - Ammo drops come from the calibers your carried guns use.
-- You do not need to hold the gun or land the kill with it — carrying a TaCZ gun anywhere is enough.
+- You do not need to hold the gun or land the kill with it. Carrying a TaCZ gun anywhere is enough.
 - If you carry no TaCZ gun, kills do not drop ammo by default.
 - A pack creator can enable a filtered general pool, but even then it never drops placeholder or device ammo.
 
@@ -44,5 +44,5 @@ Mob Ammo Drops keeps you fighting by making hostile mobs drop ammo for the guns 
 - Carry the gun whose ammo you want and keep it in your hotbar for the weighting bonus.
 - If a caliber is already well stocked, expect other calibers to drop instead.
 - Keep an eye on your reserve: the emptiest gun gets helped first.
-- Fused guns count as normal carried guns; their ammo type is read from the chassis.
+- Fused guns count as normal carried guns. Their ammo type is read from the chassis.
 - Sniper, anti-materiel, and explosive ammo is intentionally rarer from mobs. Craft these for reliable supply.
