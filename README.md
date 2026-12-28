@@ -6,7 +6,7 @@
 
 Now available on **[CurseForge](https://www.curseforge.com/minecraft/customization/tacz-innovations)**! 
 
-What started as a **personal** mod of mine, now a highly modular bundle of mods for **Minecraft 1.21.1 (NeoForge 21.1.x)** and **TaCZ 1.2.x LTS**, exclusively made for **single-player / LAN** only. 
+What started as a **personal** mod of mine, now a highly modular bundle of mods for **Minecraft 1.21.1 (NeoForge 21.1.x)** and **TaCZ 1.2.x**, exclusively made for **single-player / LAN** only. 
 
 ## Why I've built this 
 The sole reason why I made these mods is because I've long wanted to explore the true untapped, a bit unconventional and full-potential capabilities of TaCZ that can be adapted anywhere with various gunpacks, wherein it actually improves the gun and attachment stats natively as well as **giving each weapon its own identity**, something the existing addons/mods in the modding platforms are currently lacking.
@@ -41,7 +41,7 @@ For v2.0.0 and later - The configurations' baselines are balanced around multipl
 
 - Minecraft 1.21.1 with NeoForge 21.1.x
 - KubeJS 2101.7.x
-- Official TaCZ 1.21.1 (1.2.x LTS, 1.2.0+)
+- Official TaCZ 1.21.1 (1.2.x+)
 - **Required for v2.0.0+:** **KB Helper companion mod** (`tacz_innovations_kbhelper`, contract API v1, latest `0.2.31`) — install the matching jar in your instance's `mods/` folder. Missing or outdated companion disables the addon scripts with one clear log error. GitHub bundles include the companion jar and `INSTALL.txt`; on CurseForge the companion is a separate download marked as a required dependency.
 - At least one gun pack (Note: TaCZ already includes a default pack)
 
