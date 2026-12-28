@@ -12,7 +12,7 @@ What started as a **personal** mod of mine, now a highly modular bundle of mods 
 The sole reason why I made these mods is because I've long wanted to explore the true untapped, a bit unconventional and full-potential capabilities of TaCZ that can be adapted anywhere with various gunpacks, wherein it actually improves the gun and attachment stats natively as well as **giving each weapon its own identity**, something the existing addons/mods in the modding platforms are currently lacking.
 
 ## Core Concepts Behind the Project
-- **Modularity:** All systems work as individual entities rather than a monolithic package. Each loot generation, ammo drop, weapon kit bashing, and ammo conversion does its job and stays configurable. Players and pack creators have full control to adjust the balance to the particular world. Any companion mod remains modular to the main modules.
+- **Modularity:** All systems work as individual entities rather than a monolithic package. Each loot generation, ammo drop, weapon kit bashing, and ammo conversion does its job and stays configurable. Players and pack creators have full control to adjust the balance to the particular world. The companion mod remains modular to the main modules.
 
 - **Agnostic-driven:** All systems are made to be adaptable to whatever is currently installed, not based on hard-coded list of weapons, pack names, or folder naming guesses. The addon reads live guns, attachments and container tables dynamically and performant. It fully functions with minimal setups as well as with various gunpacks without any need for individual pack patching.
 
