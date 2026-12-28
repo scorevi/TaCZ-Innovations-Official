@@ -42,7 +42,7 @@ For v2.0.0 and later - The configurations' baselines are balanced around multipl
 - Minecraft 1.21.1 with NeoForge 21.1.x
 - KubeJS 2101.7.x
 - Official TaCZ 1.21.1 (1.2.x+)
-- **Required for v2.0.0+:** **KB Helper companion mod** (`tacz_innovations_kbhelper`, contract API v1, latest `0.2.31`) — install the matching jar in your instance's `mods/` folder. Missing or outdated companion disables the addon scripts with one clear log error. GitHub bundles include the companion jar and `INSTALL.txt`; on CurseForge the companion is a separate download marked as a required dependency.
+- **Required for v2.0.0+:** **KB Helper companion mod** (`tacz_innovations_kbhelper`, contract API v1, latest `0.2.31`) --> install the matching jar in your instance's `mods/` folder. Missing or outdated companion disables the addon scripts with one clear log error. GitHub bundles include the companion jar and `INSTALL.txt`. On CurseForge the companion is a separate download marked as a required dependency.
 - At least one gun pack (Note: TaCZ already includes a default pack)
 
 ### Optional:
@@ -58,7 +58,7 @@ For v2.0.0 and later - The configurations' baselines are balanced around multipl
 
 ## Compatibility
 
-- **Compatibility modules:** the old enchantment/AMR repair compat scripts were removed in v2.0.0 — enchantment holder stability is handled directly by the required companion mod at save/sync boundaries. Only the optional `tacz_ali_compat.js` diagnostic module remains; its config and behavior are optional and inert without ALI.
+- **Compatibility modules:** the old enchantment/AMR repair compat scripts were removed in v2.0.0 — enchantment holder stability is handled directly by the required companion mod at save/sync boundaries. Only the optional `tacz_ali_compat.js` diagnostic module remains. Its config and behavior are optional and inert without ALI.
 - Single-player and LAN scope. No plans for multiplayer support, unless you pay me well enough to do so.
 - TaCZ APIs are version-sensitive, test before updating a pack.
 - Each shipped script is its own independent module, but all shipped scripts require the companion mod and verify its contract version at startup.
