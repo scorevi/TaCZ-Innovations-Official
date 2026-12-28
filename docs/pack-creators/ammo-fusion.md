@@ -7,18 +7,18 @@ Full key-by-key defaults: [Configuration Reference](config-reference.md#ammo-fus
 ## What it does
 
 - A standalone Fletching Table station that converts surplus ammo into a chosen or needed caliber.
-- Its own module; requires the KB Helper companion mod like every shipped addon script.
+- Its own module. Requires the KB Helper companion mod like every shipped addon script.
 
 ## Requirements
 
 - TaCZ 1.21.1 (1.2.x LTS) and KubeJS on NeoForge 21.1.x.
-- **Required companion mod:** `tacz_innovations_kbhelper` (contract API v1, latest `0.2.31`) installed and version-matched; missing/outdated companion disables the scripts with one clear log error.
+- **Required companion mod:** `tacz_innovations_kbhelper` (contract API v1, latest `0.2.31`) installed and version-matched. Missing/outdated companion disables the scripts with one clear log error.
 - Optional: **Sophisticated Backpacks/Storage** or another supported carried container for reserve scanning and source drawing. Without one, only the main inventory and vanilla shulkers are scanned. **Curios are not counted or drawn from** by ammo fusion. No new mods are required.
 
 ## Interaction
 
 - Main hand = source ammo (consumed). Offhand ammo = target caliber (kept). Offhand gun = its caliber (kept). Offhand empty = auto-target.
-- Plain right-click = one small step; sneak + right-click = bulk (both configurable).
+- Plain right-click = one small step. Sneak + right-click = bulk (both configurable).
 - When a fletching-table GUI mod is loaded (see `compat.fletchingTableMenuMods`), the plain click belongs to that mod. Ammo Fusion then uses sneak + right-click, with the block face selecting the mode (top = bulk, sides = single by default).
 
 ## General configuration
@@ -34,7 +34,7 @@ Full key-by-key defaults: [Configuration Reference](config-reference.md#ammo-fus
 
 ## Fletching station
 
-Keys here and under Preview and feedback are nested under `fletching` (for example `fletching.gunAsTarget`); Economy and Value derivation keys are top-level.
+Keys here and under Preview and feedback are nested under `fletching` (for example `fletching.gunAsTarget`). Economy and Value derivation keys are top-level.
 
 | Key | Default | Meaning |
 |---|---:|---|
@@ -122,18 +122,18 @@ Weights apply across namespaces, so `forge:` and `c:` tags are priced the same.
 
 ## Balance guidance
 
-- `loadoutTargetMags` sets how much auto mode wants; `6` is a full loadout's worth.
+- `loadoutTargetMags` sets how much auto mode wants. `6` is a full loadout's worth.
 - Lower `loadoutExcludeBelowMultiplier` to let specials into auto-targeting, or leave it at `0.75` to keep them manual.
-- `loss` is the main dial; `0.15` is a fair default, raise it for scarcity.
-- Material ammo such as Octarium should usually stay a crafting currency; exclude it with `excludeAmmoNames: ['octarium']`.
+- `loss` is the main dial. `0.15` is a fair default, raise it for scarcity.
+- Material ammo such as Octarium should usually stay a crafting currency. Exclude it with `excludeAmmoNames: ['octarium']`.
 - On large packs, raise `previewIntervalTicks` or set `livePreview: false`. `scanBackpacksAndCurios` adds scanning and drawing cost.
 
 ## Compatibility and integration
 
-- Fletching-table GUI mods are detected via `compat.fletchingTableMenuMods`; the face modes are covered in the Interaction section above.
+- Fletching-table GUI mods are detected via `compat.fletchingTableMenuMods`. The face modes are covered in the Interaction section above.
 - Add other mod ids to `compat.fletchingTableMenuMods` if they open their own fletching-table GUI. Set `stations.fletchingTableSneakOnly: true` when automatic detection is not possible.
 - Set `compat.fletchingTableTopFace: 'single'` to make the top face single and the sides bulk.
-- Works alongside kitbash, wildcard loot, and mob drops as separate modules; all shipped scripts require the companion mod.
+- Works alongside kitbash, wildcard loot, and mob drops as separate modules. All shipped scripts require the companion mod.
 - Optional **Sophisticated Backpacks/Storage** or another supported carried container provides reserve scanning and source drawing. See [Compatibility](compatibility.md) for module-level integration details.
 
 ## Troubleshooting
