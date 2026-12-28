@@ -21,7 +21,7 @@ Versions up to `v0.9.2.2-beta` used root-level scripts. v1.0.0 used the `[TaCZ I
 1. Close the world and the game.
 2. Back up the world and the current `kubejs/server_scripts/` directory.
 3. Remove the old scripts completely:
-   - **From v1.0.0:** delete the entire old `[TaCZ Innovations]/` folder. Do not merge over it; old `tacz_kitbash_fusion.js`, `tacz_wildcard_loot.js`, `tacz_compats/tacz_enchant_compat.js`, and `tacz_compats/tacz_amr_compat.js` must not remain.
+   - **From v1.0.0:** delete the entire old `[TaCZ Innovations]/` folder. Do not merge over it, old `tacz_kitbash_fusion.js`, `tacz_wildcard_loot.js`, `tacz_compats/tacz_enchant_compat.js`, and `tacz_compats/tacz_amr_compat.js` must not remain.
    - **From pre-v1 flat installs:** remove these old root-level files:
      - `tacz_kitbash_fusion.js`
      - `tacz_wildcard_loot.js`
@@ -31,7 +31,7 @@ Versions up to `v0.9.2.2-beta` used root-level scripts. v1.0.0 used the `[TaCZ I
      - `tacz_enchant_compat.js`
      - `tacz_amr_compat.js`
 4. Copy the new `[TaCZ Innovations]/` folder into `kubejs/server_scripts/`. Its main script is now `tacz_core.js`.
-5. Install the **required** companion mod: place the matching `tacz_innovations_kbhelper-0.2.31.jar` (or newer with contract API v1) into your instance's `mods/` folder. v1.0.0 did not use a companion; install it before rejoining. Keep only one companion jar.
+5. Install the **required** companion mod: place the matching `tacz_innovations_kbhelper-0.2.31.jar` (or newer with contract API v1) into your instance's `mods/` folder. v1.0.0 did not use a companion. Install it before rejoining. Keep only one companion jar.
 6. Copy your customized `CONFIG` values from the old v1 kitbash/wildcard scripts into the new config blocks in `tacz_core.js` (and the standalone mob/ammo scripts). Settings are not migrated automatically.
 7. Do not keep both the old files and the new folder. KubeJS will load both and register duplicate handlers.
 8. Start the game, then load the world.
@@ -41,23 +41,23 @@ Versions up to `v0.9.2.2-beta` used root-level scripts. v1.0.0 used the `[TaCZ I
 - Existing guns and attachments in inventories, chests, and containers.
 - Fusion count, cap, catalysts, welded parts, donor data, composite layers, and abilities.
 - Legacy `[KB]` tooltips and names: restyled once when the item is moved or the inventory updates.
-- Build history and inspect records: old items migrate on first interaction; pre-tier attachments behave as unmarked.
-- Enchanted and AMR guns: the companion's serialization-boundary fixes protect stale references during save/sync; the old KubeJS repair scripts are removed.
+- Build history and inspect records: old items migrate on first interaction. Pre-tier attachments behave as unmarked.
+- Enchanted and AMR guns: the companion's serialization-boundary fixes protect stale references during save/sync. The old KubeJS repair scripts are removed.
 - Wildcard cache/data: stale caches rebuild. Old caches are read once or replaced.
 
-No world reset is required. Existing items do not receive new companion capacity/handling data retroactively; those bonuses roll on the next fusion.
+No world reset is required. Existing items do not receive new companion capacity/handling data retroactively. Those bonuses roll on the next fusion.
 
 ## Important
 
-- The companion mod is **required**. On CurseForge the addon script archive (`[TaCZ Innovations] <v> - Scripts.zip`) and companion package (`[TaCZ Innovations] <v> - Companion.zip` / companion jar) are separate downloads with the companion marked as a required dependency; GitHub official releases provide `[TaCZ Innovations] <v> - Bundled.zip` with the matching companion jar and `INSTALL.txt`.
+- The companion mod is **required**. On CurseForge the addon script archive (`[TaCZ Innovations] <v> - Scripts.zip`) and companion package (`[TaCZ Innovations] <v> - Companion.zip` / companion jar) are separate downloads with the companion marked as a required dependency. GitHub official releases provide `[TaCZ Innovations] <v> - Bundled.zip` with the matching companion jar and `INSTALL.txt`.
 - Do not run `/reload` while enchanted guns are loaded. Install with the world closed and restart.
-- Removing the old scripts is mandatory; leaving v1 compat scripts behind reintroduces removed workarounds and duplicate handlers.
+- Removing the old scripts is mandatory. Leaving v1 compat scripts behind reintroduces removed workarounds and duplicate handlers.
 - `TaczCharm` adds a `CHARM` slot that is not part of the kitbash six-slot transfer.
 - Multiplayer/dedicated servers are not supported in v2.0.0.
 
 ## Verify after upgrading
 
-- Load a legacy fused gun and open its tooltip; it should restyle once without duplicates, and the anvil build record should show history.
+- Load a legacy fused gun and open its tooltip. It should restyle once without duplicates, and the anvil build record should show history.
 - Fuse a legacy enchanted gun with a donor, save, quit, rejoin, and move it through a chest/container.
 - Open a fresh chest and confirm tiered UF/PF and A-UF/A-PF loot appears and blocked donor pairs show the anvil hint.
 - Check `latest.log` for:
