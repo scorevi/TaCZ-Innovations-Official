@@ -6,7 +6,7 @@
 
 TaCZ Innovations is now available on **[CurseForge](https://www.curseforge.com/minecraft/customization/tacz-innovations)**! 
 
-KB Helper is currently under approval on **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/tacz-innovations-kb-helper/)**, you can download it directly on the **[GitHub Releases](https://github.com/scorevi/tacz-innovations-kb-helper/releases)** page.
+The companion mod **TaCZ Innovations: KB Helper** is currently under approval on **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/tacz-innovations-kb-helper/)**, you can download it directly on the **[GitHub Releases](https://github.com/scorevi/tacz-innovations-kb-helper/releases)** page.
 
 What started as a **personal** mod of mine, now a highly modular bundle of mods for **Minecraft 1.21.1 (NeoForge 21.1.x)** and **TaCZ 1.2.x**, exclusively made for **single-player / LAN** only. 
 
