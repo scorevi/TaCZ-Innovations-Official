@@ -56,8 +56,8 @@ For post-v1.0.0 version updates, the baselines are balanced around multiple, var
 
 ## Compatibility
 
-- **Compatibility modules** are now optionally available for certain mods and a general enchantment compatibility from other mods 
-- Single-player and integrated-server scope. No plans for multiplayer support, unless you pay me well enough to do so.
+- **Compatibility modules** are now optionally available for certain mods and a general enchantment compatibility from other mods. With the companion mod, these modules will be deprecated permanently.
+- Single-player and LAN scope. No plans for multiplayer support, unless you pay me well enough to do so.
 - TaCZ APIs are version-sensitive, test before updating a pack.
 - The core scripts are independent. You may use any subset.
 - Only current and upcoming future TaCZ versions will be supported!
