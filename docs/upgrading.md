@@ -49,7 +49,7 @@ No world reset is required. Existing items do not receive new companion capacity
 
 ## Important
 
-- The companion mod is **required**. On CurseForge the addon script archive and companion jar are separate downloads with the companion marked as a required dependency; GitHub bundles include the matching companion jar and `INSTALL.txt`.
+- The companion mod is **required**. On CurseForge the addon script archive (`[TaCZ Innovations] <v> - Scripts.zip`) and companion package (`[TaCZ Innovations] <v> - Companion.zip` / companion jar) are separate downloads with the companion marked as a required dependency; GitHub official releases provide `[TaCZ Innovations] <v> - Bundled.zip` with the matching companion jar and `INSTALL.txt`.
 - Do not run `/reload` while enchanted guns are loaded. Install with the world closed and restart.
 - Removing the old scripts is mandatory; leaving v1 compat scripts behind reintroduces removed workarounds and duplicate handlers.
 - `TaczCharm` adds a `CHARM` slot that is not part of the kitbash six-slot transfer.

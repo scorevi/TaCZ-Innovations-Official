@@ -66,13 +66,13 @@ For v2.0.0 and later - The configurations' baselines are balanced around multipl
 
 ### Gun Pack Compatibility
 
-* **Inclusions:** The GitHub bundled archive contains the KubeJS scripts, the matching required companion jar, and `INSTALL.txt`. Third-party TaCZ gun packs are not bundled in the download. On CurseForge, the script package and companion jar are separate downloads with the companion marked as a required dependency.
+* **Inclusions:** The GitHub bundled archive (`[TaCZ Innovations] <version> - Bundled.zip`) contains the KubeJS scripts, the matching required companion jar, and `INSTALL.txt`. Third-party TaCZ gun packs are not bundled in the download. On CurseForge, the script package (`[TaCZ Innovations] <version> - Scripts.zip`) and companion package (`[TaCZ Innovations] <version> - Companion.zip` / companion jar) are separate downloads with the companion marked as a required dependency.
 * **Default support:** Works out of the box with the built-in **Timeless and Classics Zero** gun pack.
 * **Additional gun packs:** The modules detect loaded TaCZ firearms automatically, so any extra gun packs you add to your instance will work without extra setup.
 
 ## Install
 
-1. **Download** the latest release from the right sidebar on this page (or the bundled archive with the companion jar from GitHub).
+1. **Download** the latest release from the right sidebar on this page (or the GitHub bundled archive `[TaCZ Innovations] <version> - Bundled.zip` with the companion jar).
 2. **Close Minecraft fully** and back up your world.
 3. **Install the companion mod:** copy the matching `tacz_innovations_kbhelper-0.2.31.jar` into your instance's **`mods/`** folder. Keep only one companion jar in `mods/`. On CurseForge, install the companion file from its separate project.
 4. **Install the scripts:** copy the contents of the archive's **`kubejs/`** folder into your instance's **`kubejs/`** folder, keeping the **`[TaCZ Innovations]/`** folder intact (it contains `tacz_core.js`, `tacz_mob_ammo_drops.js`, `tacz_ammo_fusion.js`, and `tacz_compats/tacz_ali_compat.js`).
