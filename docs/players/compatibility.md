@@ -1,6 +1,6 @@
 # Compatibility and Companion Mod for Players
 
-TaCZ Innovations requires the **TaCZ Innovations - KB Helper** companion mod. A small optional ALI diagnostic module sits next to the main scripts; the companion is not optional.
+TaCZ Innovations requires the **TaCZ Innovations - KB Helper** companion mod. A small optional ALI diagnostic module sits next to the main scripts. The companion is **not optional**.
 
 ## Required companion mod
 
@@ -14,15 +14,15 @@ TaCZ Innovations requires the **TaCZ Innovations - KB Helper** companion mod. A 
 - HUD readability options, optional tier slot borders, and responsive in-game server/client settings screens.
 - Protection against enchantment-data reload glitches, so enchanted items keep saving and syncing cleanly.
 
-Install the companion jar in your instance's `mods/` folder and keep it version-matched with the script addon. The scripts check for the companion and its contract version at startup; if it is missing or outdated, the main script logs one clear `REQUIRED DEPENDENCY` error and all addon scripts disable themselves instead of running without safety guarantees.
+Install the companion jar in your instance's `mods/` folder and keep it version-matched with the script addon. The scripts check for the companion and its contract version at startup. If it is missing or outdated, the main script logs one clear `REQUIRED DEPENDENCY` error and all addon scripts disable themselves instead of running without safety guarantees.
 
-If you install the companion alone, companion-only settings remain available while script-only sections (UF/PF categories and the Debug tab) are hidden automatically; the HUD Slot Borders tab stays available for existing tiered items and shows a small note that new tiered items will not be generated. Outdated scripts are treated the same as missing scripts. The companion's settings screens are responsive and keep a stable layout across tabs; Debug > Rebuild Wildcard Loot is single-player only, works while startup readiness is pending, and syncs live tier settings before rebuilding.
+If you install the companion alone, companion-only settings remain available while script-only sections (UF/PF categories and the Debug tab) are hidden automatically. The HUD Slot Borders tab stays available for existing tiered items and shows a small note that new tiered items will not be generated. Outdated scripts are treated the same as missing scripts. The companion's settings screens are responsive and keep a stable layout across tabs. Debug > Rebuild Wildcard Loot is single-player only, works while startup readiness is pending, and syncs live tier settings before rebuilding.
 
 ## Compat module functions
 
 | Module | What it does |
 |---|---|
-| `tacz_compats/tacz_ali_compat.js` | Verifies the wildcard loot modifier and addon table are present for **Advanced Loot Info (ALI)** and logs drift. Diagnostic only; ALI itself does the display. |
+| `tacz_compats/tacz_ali_compat.js` | Verifies the wildcard loot modifier and addon table are present for **Advanced Loot Info (ALI)** and logs drift. Diagnostic only. ALI itself does the display. |
 
 - The ALI module quietly does nothing when ALI is not installed.
 - The old v1 `tacz_enchant_compat.js` and `tacz_amr_compat.js` repair scripts were removed in v2.0.0. Enchantment reference stability is now handled directly by the required companion mod at save/network-sync boundaries.
@@ -32,8 +32,8 @@ If you install the companion alone, companion-only settings remain available whi
 - Enchantments in modern Minecraft are stored by reference.
 - A `/reload` or script change can leave an already-loaded item pointing at an enchantment reference the game can no longer find.
 - The next inventory sync then fails with a message like `Failed to encode packet` or `Can't find id for 'Reference{...}'` and disconnects you, or saving fails with a registry error.
-- The companion now canonicalizes stale enchantment references during network encoding and accepts them on save when the live registry has the same key — without rewriting your items.
-- Install the companion before rejoining with old enchanted/AMR items; avoid `/reload` with enchanted guns loaded and use a full restart instead.
+- The companion now canonicalizes stale enchantment references during network encoding and accepts them on save when the live registry has the same key without rewriting your items.
+- Install the companion before rejoining with old enchanted/AMR items. Avoid `/reload` with enchanted guns loaded and use a full restart instead.
 
 > **AMR is not required for fusion abilities.**
 >
