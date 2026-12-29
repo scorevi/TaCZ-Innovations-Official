@@ -60,7 +60,7 @@ For v2.0.0 and later - The configurations' baselines are balanced around multipl
 
 ## Compatibility
 
-- **Compatibility modules:** the old enchantment/AMR repair compat scripts were removed in v2.0.0 — enchantment holder stability is handled directly by the required companion mod at save/sync boundaries. Only the optional `tacz_ali_compat.js` diagnostic module remains. Its config and behavior are optional and inert without ALI.
+- **Compatibility modules:** The old enchantment/AMR repair compat scripts were removed in v2.0.0. Enchantment holder stability is handled directly by the required companion mod at save/sync boundaries. Only the optional `tacz_ali_compat.js` diagnostic module remains. Its config and behavior are optional and inert without ALI.
 - Single-player and LAN scope. No plans for multiplayer support, unless you pay me well enough to do so.
 - TaCZ APIs are version-sensitive, test before updating a pack.
 - Each shipped script is its own independent module, but all shipped scripts require the companion mod and verify its contract version at startup.
@@ -80,7 +80,7 @@ For v2.0.0 and later - The configurations' baselines are balanced around multipl
 4. **Install the scripts:** copy the contents of the archive's **`kubejs/`** folder into your instance's **`kubejs/`** folder, keeping the **`[TaCZ Innovations]/`** folder intact (it contains `tacz_core.js`, `tacz_mob_ammo_drops.js`, `tacz_ammo_fusion.js`, and `tacz_compats/tacz_ali_compat.js`).
    * *Upgrading from v1.0.0?* Delete the entire old `kubejs/server_scripts/[TaCZ Innovations]/` folder first (and old root-level TaCZ scripts from pre-v1 installs) so removed v1 files (`tacz_kitbash_fusion.js`, `tacz_wildcard_loot.js`, old enchantment-repair compat scripts) do not remain. Copy custom `CONFIG` values into the new config blocks manually, they are not migrated automatically.
    * *Optional:* Remove the script files for any module you do not want to use if you do not need that feature.
-5. **Restart** your game. Do not hot-reload with `/reload` while enchanted guns are loaded — use a full restart, and on first install let the loot tables generate for the next launch.
+5. **Restart** your game. Do not hot-reload with `/reload` to avoid issues in loading the addon scripts and companion mod. Perform a full restart, and on first install let the loot tables generate for the next launch.
 
 ## Documentation (must read!)
 
