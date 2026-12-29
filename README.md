@@ -6,7 +6,9 @@
 
 What started as a **personal** mod of mine, now a highly modular bundle of mods for **Minecraft NeoForge 1.21.1** and **TaCZ 1.2.x**, exclusively made for **single-player / LAN** only. 
 
-**NOTICE**: The **required companion mod** for **v2.0.0 and later** is now available separately on [**CurseForge**](https://www.curseforge.com/minecraft/mc-mods/tacz-innovations-kb-helper) and [**GitHub**](https://github.com/scorevi/tacz-innovations-kb-helper/). Both scripts and companion mod are now strictly and exclusively bundled as a single package on this repository, scripts-only packages are no longer available here starting with v2.0.0 though you may get it separately via [**CurseForge**](https://www.curseforge.com/minecraft/customization/tacz-innovations). 
+**NOTICE**: The **required companion mod** for **v2.0.0 and later** is now available separately on [**CurseForge**](https://www.curseforge.com/minecraft/mc-mods/tacz-innovations-kb-helper) and [**GitHub**](https://github.com/scorevi/tacz-innovations-kb-helper/). 
+
+**Both scripts and companion mod are now strictly bundled as a single package** on this repository, **scripts-only** packages are no longer available here starting with v2.0.0 though you may get it separately via [**CurseForge**](https://www.curseforge.com/minecraft/customization/tacz-innovations). 
 
 ## Why I've built this 
 The sole reason why I made these mods is because I've long wanted to explore the true untapped, a bit unconventional and full-potential capabilities of TaCZ that can be adapted anywhere with various gunpacks, wherein it actually improves the gun and attachment stats natively as well as **giving each weapon its own identity**, something the existing addons/mods in the modding platforms are currently lacking.
