@@ -76,7 +76,7 @@ For v2.0.0 and later - The configurations' baselines are balanced around multipl
 
 1. **Download** the latest release from the right sidebar on this page (or the GitHub bundled archive `[TaCZ Innovations] <version> - Bundled.zip` with the companion jar).
 2. **Close Minecraft fully** and back up your world.
-3. **Install the companion mod:** copy the matching `tacz_innovations_kbhelper-0.2.31.jar` into your instance's **`mods/`** folder. Keep only one companion jar in `mods/`. On CurseForge, install the companion file from its separate project.
+3. **Install the companion mod:** copy the matching `tacz_innovations_kbhelper-#.#.#.jar` into your instance's **`mods/`** folder. Keep only one companion jar in `mods/`. On CurseForge, install the companion file from its separate project.
 4. **Install the scripts:** copy the contents of the archive's **`kubejs/`** folder into your instance's **`kubejs/`** folder, keeping the **`[TaCZ Innovations]/`** folder intact (it contains `tacz_core.js`, `tacz_mob_ammo_drops.js`, `tacz_ammo_fusion.js`, and `tacz_compats/tacz_ali_compat.js`).
    * *Upgrading from v1.0.0?* Delete the entire old `kubejs/server_scripts/[TaCZ Innovations]/` folder first (and old root-level TaCZ scripts from pre-v1 installs) so removed v1 files (`tacz_kitbash_fusion.js`, `tacz_wildcard_loot.js`, old enchantment-repair compat scripts) do not remain. Copy custom `CONFIG` values into the new config blocks manually — they are not migrated automatically.
    * *Optional:* Remove the script files for any module you do not want to use if you do not need that feature.
