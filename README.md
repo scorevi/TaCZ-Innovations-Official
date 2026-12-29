@@ -4,11 +4,9 @@
 
 **An addon containing unconventional QoL mods for Timeless and Classics Zero (TaCZ), powered by KubeJS and KB Helper.**
 
-TaCZ Innovations is now available on **[CurseForge](https://www.curseforge.com/minecraft/customization/tacz-innovations)**! 
+What started as a **personal** mod of mine, now a highly modular bundle of mods for **Minecraft NeoForge 1.21.1** and **TaCZ 1.2.x**, exclusively made for **single-player / LAN** only. 
 
-The companion mod **TaCZ Innovations: KB Helper** is currently under approval on **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/tacz-innovations-kb-helper/)**, you can download it directly on the **[GitHub Releases](https://github.com/scorevi/tacz-innovations-kb-helper/releases)** page.
-
-What started as a **personal** mod of mine, now a highly modular bundle of mods for **Minecraft 1.21.1 (NeoForge 21.1.x)** and **TaCZ 1.2.x**, exclusively made for **single-player / LAN** only. 
+**NOTICE**: The required companion mod for TaCZ Innovations v2.x.x and later is now available separately on **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/tacz-innovations-kb-helper) and **[GitHub](https://github.com/scorevi/tacz-innovations-kb-helper/). Both are strictly and exclusively bundled as a single package on this repository. 
 
 ## Why I've built this 
 The sole reason why I made these mods is because I've long wanted to explore the true untapped, a bit unconventional and full-potential capabilities of TaCZ that can be adapted anywhere with various gunpacks, wherein it actually improves the gun and attachment stats natively as well as **giving each weapon its own identity**, something the existing addons/mods in the modding platforms are currently lacking.
