@@ -2,7 +2,7 @@
 
 <p align="center"><img alt="th_b" src="https://i.ibb.co/j9jmzNyQ/th-b.png" /></p>
 
-**An addon containing unconventional QoL mods for Timeless and Classics Zero (TaCZ), powered by KubeJS.**
+**An addon containing unconventional QoL mods for Timeless and Classics Zero (TaCZ), powered by KubeJS and KB Helper.**
 
 TaCZ Innovations is now available on **[CurseForge](https://www.curseforge.com/minecraft/customization/tacz-innovations)**! 
 
