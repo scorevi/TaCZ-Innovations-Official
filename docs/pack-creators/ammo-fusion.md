@@ -12,7 +12,7 @@ Full key-by-key defaults: [Configuration Reference](config-reference.md#ammo-fus
 ## Requirements
 
 - TaCZ 1.21.1 (1.2.x LTS) and KubeJS on NeoForge 21.1.x.
-- **Required companion mod:** `tacz_innovations_kbhelper` (contract API v1, latest `0.2.31`) installed and version-matched. Missing/outdated companion disables the scripts with one clear log error.
+- **Required companion mod:** `tacz_innovations_kbhelper` (contract API v1, latest `0.2.33`) installed and version-matched. Missing/outdated companion disables the scripts with one clear log error.
 - Optional: **Sophisticated Backpacks/Storage** or another supported carried container for reserve scanning and source drawing. Without one, only the main inventory and vanilla shulkers are scanned. **Curios are not counted or drawn from** by ammo fusion. No new mods are required.
 
 ## Interaction

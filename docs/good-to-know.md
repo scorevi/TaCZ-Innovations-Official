@@ -4,7 +4,7 @@ Short answers to the questions that come up most often. These apply to both play
 
 ## No Luck or Looting scaling
 
-- Fixed numbers: the wildcard **10% chest gate**, the **0.5% non-gun equipment bonus** and **0.5% loose attachment pool** overall (each 5% inside that gate), and the **20% mob ammo check**.
+- Fixed numbers: the wildcard **10% chest gate**, the **0.5% non-gun equipment bonus** (5% inside that gate), the **5% loose attachment pool** (50% inside that gate), and the **20% mob ammo check**.
 - Luck potions, Luck attributes, and Looting swords do not multiply them.
 
 ## Container rolls

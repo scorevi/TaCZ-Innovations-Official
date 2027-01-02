@@ -1,6 +1,6 @@
 # Compatibility and Companion Mod for Pack Creators
 
-The **KB Helper companion mod** is a required dependency for v2.0.0+. It is a separate Java project (`tacz_innovations_kbhelper`, contract API v1, latest `0.2.31`) installed in `mods/`. the optional compat modules still ship as small JS bridges alongside the scripts.
+The **KB Helper companion mod** is a required dependency for v2.0.0+. It is a separate Java project (`tacz_innovations_kbhelper`, contract API v1, latest `0.2.33`) installed in `mods/`. The optional compat modules still ship as small JS bridges alongside the scripts.
 
 Full config defaults: [Configuration Reference](config-reference.md#compatibility-modules-and-diagnostics).
 

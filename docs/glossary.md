@@ -16,13 +16,13 @@ Short definitions for the terms that show up in TaCZ Innovations tooltips, guide
 - **Late-game multi-transfer gate** -> donor or chassis Fusion `10`, or a gun that has already earned the persistent multi-transfer unlock.
 - **Persistent multi-transfer unlock** -> once a gun reaches the multi-transfer gate, the unlock stays through later fusion even if the current count drops.
 - **Partial transfer** -> a high-cap gun below 10 can transfer a weighted subset of eligible donor attachments instead of only one.
-- **Weighted selection** -> partial transfer picks by slot priority plus stored composite layers; ties use slot order.
+- **Weighted selection** -> partial transfer picks by slot priority plus composite donor count (a composite counts as its donors + 1); ties use slot order.
 
 ## Attachment terms
 
-- **Composite attachment** -> an attachment made by fusing two attachments of the same type. It stores inherited layers.
-- **Layer** -> one stored modifier/stat entry inside a composite. `Layers: x/y` is a count of layers, not fusion levels.
-- **Layer cap** -> a safety/performance limit on stored composite layers, separate from the fusion cap. Defaults to 32 layers for unmarked/A-UF attachments and 16 for A-PF attachments.
+- **Composite attachment** -> an attachment made by fusing two attachments of the same type. It keeps the left shell and stores one combined stat block. The tooltip shows `Composite: <n> donors` separately from `Fusion: x/y`.
+- **Composite donors** -> the number of attachments merged into a composite (own donors + 1 + the donor's donors). It is not the fusion level or cap.
+- **Legacy layers** -> older composites before v2.1.0 stored modifiers as a list and showed `Layers: <count>`. Existing old items keep working and convert to the combined block on their next fusion, weld, or upgrade. New composites have no layer bar or layer cap; they are limited by the fusion cap.
 - **Hybrid magazine** -> a fused extended magazine that can gain capacity percent and/or use a higher capacity tier (requires the companion mod). Capacity uses TaCZ's native tier table plus companion bonuses.
 - **Loot tier markers** -> **UF / PF** for wildcard guns and **A-UF / A-PF** for loose attachments; see Loot tiers below.
 - **Strict donor rules** -> tier compatibility rules for fusion: PF accepts UF or unmarked donors; UF accepts UF only; unmarked accepts unmarked only; PF and legacy pre-v2 donors are never accepted. Attachment pairs: unmarked+unmarked, A-UF+A-UF, A-PF+A-UF/unmarked; never A-PF+A-PF.
@@ -45,7 +45,7 @@ Short definitions for the terms that show up in TaCZ Innovations tooltips, guide
 ## Loot tiers
 
 - **Unfused (UF / A-UF)** -> the common tiered loot item with a small baked bonus. UF guns use `UF-...` serials; A-UF attachments use `A-UF-...` serials.
-- **Pre-Fused (PF / A-PF)** -> rarer tiered loot with a larger baked bonus and its own progression track (`PF-...` / `A-PF-...`). PF guns start at fusion level 1/cap 3 and can reach cap 7 with dragon heads; A-PF attachments start at level 1, max cap 4, 16 layers, and two dragon-head upgrades.
+- **Pre-Fused (PF / A-PF)** -> rarer tiered loot with a larger baked bonus and its own progression track (`PF-...` / `A-PF-...`). PF guns start at fusion level 1/cap 3 and can reach cap 7 with dragon heads; A-PF attachments start at level 1, max cap 4, and two dragon-head upgrades.
 - **Unmarked** -> a crafted or older attachment with no tier marker.
 - **Baked bonus** -> a small permanent bonus rolled at tier stamping. For attachments, helpful modifier sides are boosted and harmful penalty sides are reduced toward neutral by the same percentage; numeric special effects are enhanced and boolean specials stay unchanged. Shown as `A-UF Baked:` / `A-PF Baked:`.
 
@@ -60,8 +60,8 @@ Short definitions for the terms that show up in TaCZ Innovations tooltips, guide
 
 ## Abilities
 
-- **One-shot ability roll** -> the ability chance is checked once at its level gate. A miss is permanent for that item.
-- **Smart Lock** -> a level 1 fire-control ability: fired bullets curve toward a target. Requires Gunsmith Lib. Its `aim` mode favors the crosshair while `nearest` favors the closest hostile.
+- **One-shot ability roll** -> the ability chance is checked once at its level gate. A miss is permanent for that item. Gun fusion and attachment welds both advance ability progression.
+- **Smart Lock** -> a level 1 fire-control ability: fired bullets curve toward a target. Requires Gunsmith Lib. Guns start in `aim` mode (favors the crosshair). The first time a gun reaches the nearest-mode level (`smartLock.modeRoll.nearestMinFusion`, default 2), its mode is rolled once: a success upgrades it to `nearest` (closest hostile) for good, and a miss keeps it in `aim` for good. Later fusions, welds, reloads, and donor guns never change a decided mode.
 - **Elemental Rounds** -> a level 9 on-hit ability: bullets apply elemental status effects such as fire, poison, weakness, slowness, or glowing. Requires Gunsmith Lib.
 - **Explosive Rounds** -> a level 15 impact ability: bullets detonate for area damage and knockback. Requires Gunsmith Lib. Emergent chance and the natively-explosive donor chance are separate paths.
 - **Emergent ability** -> the one-shot identity roll. Its chance comes from the config option `emergent.baseChance`, adjusted by category multipliers. This is not a typo in the tooltip.
@@ -69,7 +69,7 @@ Short definitions for the terms that show up in TaCZ Innovations tooltips, guide
 
 ## Compatibility and safety
 
-- **KB Helper companion mod (`tacz_innovations_kbhelper`)** -> required Java companion for the addon (contract API v1, latest `0.2.31`). Provides capacity/handling upgrades, hybrid magazines, anvil hints, tiered loot, dynamic wildcard injection, enchantment save/sync stability, HUD options, and responsive settings screens. It can run standalone with script-only sections hidden.
+- **KB Helper companion mod (`tacz_innovations_kbhelper`)** -> required Java companion for the addon (contract API v1, latest `0.2.33`). Provides capacity/handling upgrades, hybrid magazines, anvil hints, tiered loot, dynamic wildcard injection, enchantment save/sync stability, HUD options, and responsive settings screens. It can run standalone with script-only sections hidden.
 - **Gunsmith Lib** -> optional library required for fusion abilities.
 - **AMR / Apotheosis: Modern Ragnarok** -> optional enchantment ecosystem compatibility. Not required for abilities.
 - **Apothic Enchanting** -> Apotheosis-family module that also removes the vanilla anvil cost cap.

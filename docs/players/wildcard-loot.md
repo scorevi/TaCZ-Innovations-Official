@@ -38,11 +38,11 @@ The companion mod is required. Existing tiered guns remain recognized after comp
 
 Loose attachments from the attachment pool use their own separate tier markers:
 
-- **A-UF (`A-UF-...`)** --> the common tiered attachment. Fuses with other A-UF attachments. Base cap 2, max 7, 32 stored layers.
-- **A-PF (`A-PF-...`)** --> rare (about 1.5%). starts at level 1. Fuses with A-UF or unmarked attachments (never another A-PF). Base cap 2, max 4, 16 stored layers. Two dragon-head upgrades.
+- **A-UF (`A-UF-...`)** --> the common tiered attachment. Fuses with other A-UF attachments. Base cap 2, max 7.
+- **A-PF (`A-PF-...`)** --> rare (about 1.5%), starts at level 1. Fuses with A-UF or unmarked attachments (never another A-PF). Base cap 2, max 4. Two dragon-head upgrades.
 - **Unmarked** --> crafted and older attachments. Fuse with other unmarked attachments.
 
-Tiered attachments have a small baked bonus: A-UF improves helpful modifiers by 5–10% and softens harmful penalties by the same percentage. A-PF does the same at 20–35%. Numeric special effects (explosion, movement speed, recoil push) are also improved. Boolean specials are unchanged. Attachments with no numeric modifiers are never tiered. Fresh loot shows `A-UF Baked:` / `A-PF Baked:` and a serial badge prefix in the item title.
+Tiered attachments have a small baked bonus: A-UF improves helpful modifiers by 5–10% and softens harmful penalties by the same percentage. A-PF does the same at 20–35%. Numeric special effects (explosion, movement speed, recoil push) are also improved. Boolean specials are unchanged. Attachments with no numeric modifiers, untranslated names, or missing slot icons are skipped from wildcard loot by default. Fresh loot shows `A-UF Baked:` / `A-PF Baked:` and a serial badge prefix in the item title.
 
 ## Why some sidearms look more "fully kitted"
 

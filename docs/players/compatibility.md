@@ -4,7 +4,7 @@ TaCZ Innovations requires the **TaCZ Innovations - KB Helper** companion mod. A 
 
 ## Required companion mod
 
-**TaCZ Innovations - KB Helper** (`tacz_innovations_kbhelper`, contract API v1, latest `0.2.31`) is a separate Java mod that provides:
+**TaCZ Innovations - KB Helper** (`tacz_innovations_kbhelper`, contract API v1, latest `0.2.33`) is a separate Java mod that provides:
 
 - Extra magazine capacity and handling upgrades from fusion (`Capacity:` and `Handling:` tooltip lines).
 - Hybrid magazine upgrades for fused extended magazines.

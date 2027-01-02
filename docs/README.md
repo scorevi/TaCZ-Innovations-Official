@@ -1,6 +1,6 @@
 # Documentation
 
-The modules are highly customizable, so feel free to configure whatever's the right balance for you or your pack. v2.0.0 baselines are balanced around multiple gunpacks and the required KB Helper companion mod.
+The modules are highly customizable, so feel free to configure whatever's the right balance for you or your pack. v2.1.0 baselines are balanced around multiple gunpacks and the required KB Helper companion mod.
 
 See [Good to Know](good-to-know.md) and the [Configuration Reference](pack-creators/config-reference.md) for details.
 
@@ -25,4 +25,4 @@ See [Good to Know](good-to-know.md) and the [Configuration Reference](pack-creat
 
 - [Glossary](glossary.md)
 - [Good to Know](good-to-know.md)
-- [Upgrading to v2.0.0](upgrading.md)
+- [Upgrading to v2.1.0](upgrading.md)

@@ -27,7 +27,7 @@ Full key-by-key defaults: [Configuration Reference](config-reference.md#wildcard
 | `wildcard.minMagazines` / `maxMagazines` / `maxAmmoStacks` | `1` / `2` / `1` | Spare magazines and ammo stack caps |
 | `wildcard.lootTablePathFilters` | chest/barrel/crate/shulker prefixes | Eligible table paths (fallback when companion scanning is unavailable) |
 | `wildcard.scanStructureLootTables` | `true` | Auto-detect container tables inside structure templates even without container path prefixes |
-| `wildcard.excludeUntranslatedAttachments` / `excludeMissingTextureAttachments` | `false` / `false` | Opt-in exclusions for untranslated names or missing client slot icons. Hidden attachments always excluded |
+| `wildcard.excludeUntranslatedAttachments` / `excludeMissingTextureAttachments` / `excludeStatlessAttachments` | `true` / `true` / `true` | Opt-out exclusions for untranslated names, missing client slot icons, or attachments with no numeric stat attributes. Hidden attachments always excluded |
 | `wildcard.writeDataPackToDisk` | `'auto'` | Writes generated loot files to `kubejs/data`. `'auto'` = when Advanced Loot Info is installed |
 | `wildcard.autoReloadForLateGunPacks` / `maxAutoReloadAttempts` | `true` / `1` | Bounded offline startup reload when gun packs load late |
 | `wildcard.reloadFirstWorldOnce` / `firstWorldReloadDelayTicks` | `true` / `60` | One-time live reload fallback when live companion injection is unavailable |
@@ -45,8 +45,8 @@ Gun-tier settings (`unfusedGuns` / `prefusedGuns`, including chance, prefixes, c
 
 - The standalone pool can add one loose attachment alongside a wildcard gun inside the same roll.
 - Craftable attachments have weight `1`. Built-in/uncraftable attachments use `rareAttachmentWeight` (`0` removes them).
-- Tiered attachments stamp as **A-UF** by default (bonus `5–10%`. marker `A-UF-...`). A rare roll (default `1.5%`) becomes **A-PF** (Bonus `20–35%`. Marker `A-PF-...`. Base cap `2`, max `4`, 16 layers, two dragon-head upgrades).
-- Attachments with no numeric modifiers are excluded from tiering and drop unmarked.
+- Tiered attachments stamp as **A-UF** by default (bonus `5–10%`. marker `A-UF-...`). A rare roll (default `1.5%`) becomes **A-PF** (Bonus `20–35%`. Marker `A-PF-...`. Base cap `2`, max `4`, two dragon-head upgrades).
+- Attachments with no numeric modifiers are excluded from wildcard loot by default (`excludeStatlessAttachments`).
 
 ## Odds
 
